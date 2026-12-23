@@ -1,3 +1,3 @@
 # lykimq.github.io
 
-Trang cá nhân song ngữ (tiếng Anh và tiếng Việt) của Lý Kim Quyên tại https://lykimq.github.io, làm bằng Astro. Nội dung nằm trong `src/data/*.yaml` (kinh nghiệm, học vấn, bài báo, báo cáo, dự án), `src/content/blog/<en|vi>/` (blog) và `src/content/series/<id>/<en|vi>/` (series hướng dẫn, đánh số `01-`, `02-` theo thứ tự đọc); file PDF đặt trong `public/files/`, CV đặt tại `public/cv.pdf`. Bài có `draft: true` chỉ hiện khi chạy `npm run dev`. Hai bản dịch của một bài phải trùng tên file. Chạy thử (cần Node 20.3 trở lên) bằng `npm install` rồi `npm run dev`; `npm run build` kiểm tra lỗi; mỗi lần push lên `main`, GitHub Actions tự build và đăng trang.
+Personal Page.
