@@ -1,6 +1,6 @@
 ---
-// A timeline drawn like a stack of inference rules: each entry is a premise,
-// closed by a horizontal bar whose label (the period) sits where a rule name would.
+// A timeline drawn with inference-rule bars: each entry opens with a horizontal bar
+// whose label (the period) sits where a rule name would, so the dates are read first.
 export type Highlight = string | { text: string; links: { label: string; url: string }[] };
 
 export interface TimelineItem {
@@ -27,6 +27,7 @@ const { items } = Astro.props;
 <ol class="proof">
   {items.map((item) => (
     <li id={item.id}>
+      <div class="rule"><span class="label">{item.period}</span></div>
       <div class="premise">
         <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
         {item.about && <p class="about">{item.about}</p>}
@@ -50,7 +51,6 @@ const { items } = Astro.props;
           </ol>
         )}
       </div>
-      <div class="rule"><span class="label">{item.period}</span></div>
     </li>
   ))}
 </ol>
@@ -80,7 +80,7 @@ const { items } = Astro.props;
   .ref { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
   .highlights li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
 
-  .rule { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.7rem; }
+  .rule { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
   .rule::before { content: ''; flex: 1; height: 2px; background: var(--ink); }
   .label {
     font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);
