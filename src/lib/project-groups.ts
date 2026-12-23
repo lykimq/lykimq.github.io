@@ -1,6 +1,6 @@
 // Shared by the content schema and the Projects page, which shows the groups in this order.
 export const projectGroups = [
-  'telecom', 'past', 'mobile', 'apps', 'libraries', 'ai-tooling', 'learning',
+  'telecom', 'past', 'mobile', 'ai-tooling', 'apps', 'libraries', 'learning',
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
