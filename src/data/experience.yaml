@@ -30,6 +30,20 @@
     - Smart-rollup work in the protocol and its client.
     - Tests for Deku, Marigold's Tezos sidechain.
     - Technical writing and merge-request review.
+    - text: >-
+        Livestreams in July 2022 on Deku: an overview of the sidechain, then a two-part tutorial that
+        builds a hello-world dApp on Deku-P. One more stream learning Factori, a Tezos tool by Functori.
+      links:
+        - label: Deku overview
+          url: https://www.youtube.com/watch?v=Xg_srasNUDo
+        - label: Deku-P dApp, part 1
+          url: https://www.youtube.com/watch?v=pAamvJGtQbg
+        - label: Deku-P dApp, part 2
+          url: https://www.youtube.com/watch?v=XbLgPLYqf0s
+        - label: Learning Factori
+          url: https://www.youtube.com/watch?v=sPLAHbVcrpA
+        - label: All streams
+          url: https://www.youtube.com/@lykimquyen8644/streams
 
 - id: nomadic-labs
   org: Nomadic Labs
