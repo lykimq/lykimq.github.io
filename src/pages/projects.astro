@@ -1,26 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import GroupProjects from '../components/GroupProjects.astro';
 import PageHead from '../components/PageHead.astro';
-import { projectFamilies, projectGroups, projectGroupText, type ProjectFamily } from '../lib/project-groups';
-
-const projects = (await getCollection('projects')).sort(
-  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
-);
-const families = Object.keys(projectFamilies) as ProjectFamily[];
-
-// Each group lists its families first, each under its own heading, then its other projects.
-const groups = projectGroups.map((group) => {
-  const inGroup = projects.filter((project) => project.data.group === group);
-  return {
-    group,
-    families: families
-      .map((family) => ({ family, projects: inGroup.filter((project) => project.data.family === family) }))
-      .filter((entry) => entry.projects.length > 0),
-    rest: inGroup.filter((project) => !project.data.family),
-  };
-});
+import { projectGroups, projectGroupText } from '../lib/project-groups';
 ---
 <Base title="Projects">
   <PageHead
@@ -29,27 +11,15 @@ const groups = projectGroups.map((group) => {
     lede="Research tools from my work at Télécom Paris and before, apps, libraries and the code I write to learn. Private ones have a description but no link."
   />
 
-  {groups.map(({ group, families, rest }) => (
+  {projectGroups.map((group) => (
     <section class="section wrap" aria-labelledby={group}>
       <h2 id={group}>{projectGroupText[group].title}</h2>
       <p class="group-lede">{projectGroupText[group].lede}</p>
-      {families.map(({ family, projects }) => (
-        <div class="family">
-          <h3>
-            {projectFamilies[family].name}
-            <a class="meta" href={projectFamilies[family].site}>Website ↗</a>
-          </h3>
-          <ProjectGrid projects={projects} />
-        </div>
-      ))}
-      {rest.length > 0 && <ProjectGrid projects={rest} />}
+      <GroupProjects group={group} />
     </section>
   ))}
 </Base>
 
 <style>
   .group-lede { color: var(--ink-soft); max-width: 60ch; margin-bottom: 1.5rem; }
-  .family { margin-bottom: 2rem; }
-  .family h3 { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
-  .family h3 a { text-decoration: none; border-bottom: 1.5px solid var(--accent); }
 </style>

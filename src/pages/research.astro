@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import GroupProjects from '../components/GroupProjects.astro';
 import { byDateDesc, formatDate } from '../lib/content';
 
 const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
@@ -12,8 +13,14 @@ const events = byDateDesc(await getCollection('events'));
   <PageHead
     section="research"
     title="Research"
-    lede="Termination proofs, static analysis of rule-based models, and model checking of multi-agent systems."
+    lede="Model checking and simulation of multi-agent systems, mining the Software Heritage archive and low-power IoT sensing; before that, termination proofs and static analysis of rule-based models."
   />
+
+  <section class="section wrap" aria-labelledby="current">
+    <h2 id="current">Current work</h2>
+    <p class="current-lede">Projects I work on at Télécom Paris.</p>
+    <GroupProjects group="telecom" />
+  </section>
 
   <section class="section wrap" aria-labelledby="publications">
     <h2 id="publications">Publications</h2>
@@ -68,6 +75,7 @@ const events = byDateDesc(await getCollection('events'));
 </Base>
 
 <style>
+  .current-lede { color: var(--ink-soft); margin-bottom: 1.5rem; }
   .bib { list-style: none; margin: 0; padding: 0; }
   .bib li {
     display: grid; grid-template-columns: 4rem 1fr; gap: 1rem;
