@@ -2,7 +2,7 @@
 # family: vitamin shows the project in the VITAMIN block. year: last active year.
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # status: release state of an app, such as its Google Play stage.
-# pypi: the package name on PyPI, shown as a link on the card.
+# site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -23,7 +23,7 @@
   family: vitamin
   languages: [TypeScript, Python]
   year: 2026
-  private: true
+  site: https://vitamin.r2.enst.fr/
   featured: true
   role: Main developer and admin
   desc: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
