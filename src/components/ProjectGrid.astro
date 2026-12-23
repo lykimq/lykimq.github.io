@@ -12,17 +12,14 @@ const t = translator(lang);
 ---
 <ul class="grid">
   {projects.map(({ data }) => (
-    <li data-kind={data.kind}>
+    <li>
       <p class="meta top">
         <span>{data.languages.join(' · ')}</span>
         <span>{data.year}</span>
       </p>
       <h3>{data.repo ? <a href={data.repo}>{data.name}</a> : data.name}</h3>
       <p class="desc">{data.desc[lang]}</p>
-      <p class="foot">
-        <span class="tag">{t(`projects.${data.kind}`)}</span>
-        {data.private && <span class="tag private">{t('projects.private')}</span>}
-      </p>
+      {data.private && <p class="foot"><span class="tag private">{t('projects.private')}</span></p>}
     </li>
   ))}
 </ul>
@@ -39,7 +36,6 @@ const t = translator(lang);
     border-bottom: 1px solid var(--rule);
     display: flex; flex-direction: column;
   }
-  li[hidden] { display: none; }
   .top { display: flex; justify-content: space-between; margin: 0 0 0.6rem; }
   h3 { font-size: 1.25rem; margin-bottom: 0.3rem; overflow-wrap: anywhere; }
   h3 a { text-decoration: none; }

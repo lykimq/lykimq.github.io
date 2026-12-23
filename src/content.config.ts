@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { projectKinds } from './lib/project-kinds';
+import { projectFamilies, projectGroups, type ProjectFamily } from './lib/project-groups';
 
 // Every visible sentence exists in both languages; a missing one fails the build.
 const text = z.object({ en: z.string().min(1), vi: z.string().min(1) });
@@ -69,22 +69,13 @@ const events = defineCollection({
   }),
 });
 
-const software = defineCollection({
-  loader: yaml('software'),
-  schema: z.object({
-    name: z.string(),
-    desc: text,
-    language: z.string(),
-    url: z.string().url(),
-  }),
-});
-
 const projects = defineCollection({
   loader: yaml('projects'),
   schema: z.object({
     name: z.string(),
     desc: text,
-    kind: z.enum(projectKinds),
+    group: z.enum(projectGroups),
+    family: z.enum(Object.keys(projectFamilies) as [ProjectFamily, ...ProjectFamily[]]).optional(),
     languages: z.array(z.string()).min(1),
     year: z.number().int(),
     repo: z.string().url().optional(),
@@ -120,5 +111,5 @@ const series = defineCollection({
 });
 
 export const collections = {
-  experience, education, publications, talks, events, software, projects, seriesInfo, blog, series,
+  experience, education, publications, talks, events, projects, seriesInfo, blog, series,
 };

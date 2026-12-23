@@ -4,7 +4,6 @@ export const site = {
   email: 'lykimq@gmail.com',
   github: 'https://github.com/lykimq',
   linkedin: 'https://www.linkedin.com/in/ly-kimquyen-38236b94',
-  oldHomepage: 'https://www.di.ens.fr/~quyen/',
   cvPath: '/cv.pdf',
   // Postal address from https://www.telecom-paris.fr/fr/ecole/bref/acces-contact
   workplace: {

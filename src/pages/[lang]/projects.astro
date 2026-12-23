@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import PageHead from '../../components/PageHead.astro';
-import { projectKinds } from '../../lib/project-kinds';
+import { projectFamilies, projectGroups, type ProjectFamily } from '../../lib/project-groups';
 import { langPaths, parseLang, translator } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
@@ -13,42 +13,44 @@ const t = translator(lang);
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
 );
-const filters = (['all', ...projectKinds] as const).map((kind) => ({ kind, label: t(`projects.${kind}`) }));
+const families = Object.keys(projectFamilies) as ProjectFamily[];
+
+// Each group lists its families first, each under its own heading, then its other projects.
+const groups = projectGroups.map((group) => {
+  const inGroup = projects.filter((project) => project.data.group === group);
+  return {
+    group,
+    families: families
+      .map((family) => ({ family, projects: inGroup.filter((project) => project.data.family === family) }))
+      .filter((entry) => entry.projects.length > 0),
+    rest: inGroup.filter((project) => !project.data.family),
+  };
+});
 ---
 <Base lang={lang} title={t('projects.title')}>
   <PageHead section="projects" title={t('projects.title')} lede={t('projects.lede')} />
 
-  <section class="wrap">
-    <div class="filters" role="group" aria-label={t('projects.title')} hidden>
-      {filters.map((filter, index) => (
-        <button type="button" class="button" data-filter={filter.kind} aria-pressed={index === 0 ? 'true' : 'false'}>
-          {filter.label}
-        </button>
+  {groups.map(({ group, families, rest }) => (
+    <section class="section wrap" aria-labelledby={group}>
+      <h2 id={group}>{t(`projects.${group}`)}</h2>
+      <p class="group-lede">{t(`projects.${group}.lede`)}</p>
+      {families.map(({ family, projects }) => (
+        <div class="family">
+          <h3>
+            {projectFamilies[family].name}
+            <a class="meta" href={projectFamilies[family].site}>{t('projects.website')} ↗</a>
+          </h3>
+          <ProjectGrid lang={lang} projects={projects} />
+        </div>
       ))}
-    </div>
-    <ProjectGrid lang={lang} projects={projects} />
-  </section>
+      {rest.length > 0 && <ProjectGrid lang={lang} projects={rest} />}
+    </section>
+  ))}
 </Base>
 
-<script>
-  // Filters only work with JS, so they stay hidden without it and every project shows.
-  const group = document.querySelector<HTMLElement>('.filters');
-  if (group) {
-    group.hidden = false;
-    const buttons = group.querySelectorAll<HTMLButtonElement>('button');
-    const items = document.querySelectorAll<HTMLElement>('[data-kind]');
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const kind = button.dataset.filter;
-        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-        for (const item of items) item.hidden = kind !== 'all' && item.dataset.kind !== kind;
-      });
-    }
-  }
-</script>
-
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-  .filters[hidden] { display: none; }
-  .filters [aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .group-lede { color: var(--ink-soft); max-width: 60ch; margin-bottom: 1.5rem; }
+  .family { margin-bottom: 2rem; }
+  .family h3 { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
+  .family h3 a { text-decoration: none; border-bottom: 1.5px solid var(--accent); }
 </style>
