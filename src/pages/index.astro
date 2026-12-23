@@ -45,7 +45,7 @@ const areas = [
   },
   {
     name: 'Multi-agent simulation',
-    text: 'HerdSim, a research platform for multi-agent sheep herding, built to compare herding methods fairly and repeatably.',
+    text: 'A research platform for multi-agent sheep herding, built to compare herding methods fairly and repeatably.',
     href: pagePath('projects') + '#telecom',
   },
   {
@@ -65,7 +65,7 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
       <p class="section-mark">{site.role}</p>
       <h1>{site.name}</h1>
       <p class="name-note">Lý is my family name and Kim my middle name. Please call me Kim Quyên, or just Quyên (say "kwee-en").</p>
-      <p class="intro">{site.intro}</p>
+      {site.intro.map((paragraph) => <p class="intro">{paragraph}</p>)}
       <ContactLinks />
     </div>
     <div class="rule-box">
