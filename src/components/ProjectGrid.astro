@@ -16,7 +16,7 @@ const { projects, list = false, dense = false } = Astro.props;
   {projects.map(({ data }) => (
     <li class:list={{ wide: list || data.directions.length > 0 }}>
       <p class="meta top">
-        <span>{[...data.languages, data.platform ?? []].flat().join(' · ')}</span>
+        <span>{data.languages.map((language, index) => index === 0 && data.platform ? `${language} (${data.platform})` : language).join(' · ')}</span>
         <span>{data.since ? `${formatYearMonth(data.since, '')} – present` : data.year}</span>
       </p>
       <h3>{data.repo ? <a href={data.repo}>{data.name}</a> : data.name}</h3>
