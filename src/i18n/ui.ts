@@ -13,9 +13,12 @@ const en = {
     'theme.toggle': 'Switch light or dark theme',
     'post.draft': 'draft',
     'home.role': 'Research engineer in formal methods',
+    'home.nameNote':
+      'Lý is my family name and Kim my middle name. Please call me Kim Quyên, or just Quyên (say "kwee-en").',
     'home.intro':
       'I build tools that check programs and models: proof assistants, static analysers, model checkers. PhD in formal verification; Coq, OCaml, Rust and TypeScript day to day. Now at Télécom Paris.',
     'home.now': 'Now',
+    'home.since': 'since',
     'home.ruleConclusion': 'software you can trust',
     'home.latest': 'Latest writing',
     'home.selected': 'Selected projects',
@@ -87,9 +90,11 @@ const vi: Record<UiKey, string> = {
     'theme.toggle': 'Đổi giao diện sáng hoặc tối',
     'post.draft': 'nháp',
     'home.role': 'Kỹ sư nghiên cứu về phương pháp hình thức',
+    'home.nameNote': 'Lý là họ, Kim là tên đệm. Bạn có thể gọi tôi là Kim Quyên hoặc Quyên.',
     'home.intro':
       'Tôi xây dựng công cụ kiểm tra chương trình và mô hình: trợ lý chứng minh, bộ phân tích tĩnh, bộ kiểm chứng mô hình. Tiến sĩ về kiểm chứng hình thức; hằng ngày làm việc với Coq, OCaml, Rust và TypeScript. Hiện làm tại Télécom Paris.',
     'home.now': 'Hiện tại',
+    'home.since': 'từ',
     'home.ruleConclusion': 'phần mềm đáng tin cậy',
     'home.latest': 'Bài viết mới',
     'home.selected': 'Dự án tiêu biểu',

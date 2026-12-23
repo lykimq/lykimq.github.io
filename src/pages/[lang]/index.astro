@@ -8,7 +8,7 @@ import ProjectGrid from '../../components/ProjectGrid.astro';
 import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
 import { site } from '../../site';
 import { langPaths, parseLang, translator } from '../../i18n/ui';
-import { getBlogPosts, pagePath } from '../../lib/content';
+import { formatYearMonth, getBlogPosts, pagePath } from '../../lib/content';
 
 export const getStaticPaths = langPaths;
 
@@ -24,7 +24,8 @@ const latest = (await getBlogPosts(lang)).slice(0, LATEST_POST_COUNT);
   <section class="hero wrap">
     <div>
       <p class="section-mark">{t('home.role')}</p>
-      <h1>{site.name[lang]}</h1>
+      <h1>{site.name}</h1>
+      <p class="name-note">{t('home.nameNote')}</p>
       <p class="intro">{t('home.intro')}</p>
       <ContactLinks lang={lang} />
     </div>
@@ -39,7 +40,11 @@ const latest = (await getBlogPosts(lang)).slice(0, LATEST_POST_COUNT);
 
   {current && (
     <section class="section wrap now">
-      <h2><span class="section-mark">§0</span> {t('home.now')}</h2>
+      <p class="live meta">
+        <span class="dot" aria-hidden="true"></span>
+        {t('home.since')} {formatYearMonth(current.data.start, lang, '')}
+      </p>
+      <h2>{t('home.now')}</h2>
       <div class="now-grid">
         <div>
           <p class="role">{current.data.role[lang]}, <a href={current.data.orgUrl}>{current.data.org}</a></p>
@@ -77,8 +82,13 @@ const latest = (await getBlogPosts(lang)).slice(0, LATEST_POST_COUNT);
     font-size: clamp(3rem, 10vw, 7.5rem);
     line-height: 0.95;
     letter-spacing: -0.035em;
-    margin: 0.2em 0 0.35em;
+    margin: 0.2em 0 0.15em;
     font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  }
+  .name-note {
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);
+    max-width: 52ch; margin-bottom: 1.8rem;
+    padding-left: 0.9rem; border-left: 2px solid var(--accent);
   }
   .intro { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 40ch; color: var(--ink-soft); margin-bottom: 1.5rem; }
   .rule-box {
@@ -87,6 +97,20 @@ const latest = (await getBlogPosts(lang)).slice(0, LATEST_POST_COUNT);
     font-size: 1.15rem; margin-bottom: 1rem; justify-self: start;
   }
 
+  .live {
+    display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .dot {
+    width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  /* A soft ring that grows and fades: "this is happening now". Off under reduced motion (global.css). */
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--accent) 0%, transparent); }
+  }
   .now-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
   .role { font-weight: 600; }
   @media (max-width: 44rem) { .now-grid { grid-template-columns: 1fr; } }

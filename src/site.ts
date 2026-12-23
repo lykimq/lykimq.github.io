@@ -1,6 +1,6 @@
 // Identity and contact links shown in the header, footer and home page.
 export const site = {
-  name: { en: 'Ly Kim Quyen', vi: 'Lý Kim Quyên' },
+  name: 'Lý Kim Quyên',
   email: 'lykimq@gmail.com',
   github: 'https://github.com/lykimq',
   linkedin: 'https://www.linkedin.com/in/ly-kimquyen-38236b94',

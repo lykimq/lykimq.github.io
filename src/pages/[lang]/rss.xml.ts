@@ -16,7 +16,7 @@ export async function GET(context: APIContext) {
   const t = translator(lang);
   const posts = await getBlogPosts(lang);
   return rss({
-    title: `${site.name[lang]} · ${t('blog.title')}`,
+    title: `${site.name} · ${t('blog.title')}`,
     description: t('blog.lede'),
     site: requireSite(context.site),
     items: posts.map((post) => ({

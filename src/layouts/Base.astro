@@ -19,7 +19,7 @@ interface Props {
 
 const { lang, title, description, altPath } = Astro.props;
 const t = translator(lang);
-const name = site.name[lang];
+const name = site.name;
 const pageTitle = title ? `${title} · ${name}` : `${name} · ${t('home.role')}`;
 const pageDescription = description ?? t('home.intro');
 const other = otherLang(lang);
