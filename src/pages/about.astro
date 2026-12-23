@@ -17,7 +17,7 @@ const experience: TimelineItem[] = byStartDesc(await getCollection('experience')
   url: data.orgUrl,
   about: data.orgAbout,
   subtitle: data.role,
-  place: data.place,
+  place: data.workMode ? `${data.place} · ${data.workMode}` : data.place,
   period: period(data.start, data.end),
   body: data.summary,
   highlights: data.highlights,

@@ -21,6 +21,7 @@ const experience = defineCollection({
     start: yearMonth,
     end: yearMonth.nullable(),
     place: text,
+    workMode: z.enum(['On site', 'Hybrid', 'Fully remote']).optional(),
     summary: text.optional(),
     highlights: z.array(text).default([]),
   }),

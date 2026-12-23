@@ -1,4 +1,5 @@
 # Newest first. end: null means "present". Dates are YYYY-MM.
+# workMode: On site, Hybrid or Fully remote; shown after the place.
 - id: telecom-paris
   org: Télécom Paris
   orgUrl: https://aces.telecom-paris.fr/
@@ -7,6 +8,7 @@
   start: 2025-10
   end: null
   place: Palaiseau, France
+  workMode: Hybrid
   summary: ACES team (Autonomous and Critical Embedded Systems), LTCI lab, Institut Polytechnique de Paris. I support research on embedded and safety-critical systems and turn it into tools people can use.
   highlights:
     - Main developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench.
@@ -21,6 +23,7 @@
   start: 2021-08
   end: 2024-03
   place: Paris, France
+  workMode: Fully remote
   summary: One of the main developers of Marigold's protocol team, working on the Tezos protocol, its tests and its Layer 2 tooling.
   highlights:
     - Moved the protocol's Python and integration tests to the Tezt and Alcotezt frameworks.
@@ -36,6 +39,7 @@
   start: 2018-01
   end: 2021-06
   place: Paris, France
+  workMode: On site
   summary: One of the core developers of Tezos before its 2018 launch; the team became Nomadic Labs at the end of that year.
   highlights:
     - Brought formal methods into Tezos to strengthen its security.
@@ -51,6 +55,7 @@
   start: 2015-01
   end: 2017-12
   place: Paris, France
+  workMode: On site
   summary: Static analysis of biological networks. Main developer of KaSa, the static analyser for Kappa rule-based models, in OCaml, with Jérôme Feret.
 
 - id: inria-deducteam
