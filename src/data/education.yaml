@@ -6,7 +6,7 @@
   start: 2011-01
   end: 2014-10
   note: >-
-    Thesis "Automated verification of termination certificates", supervised by Frédéric Blanqui and Jean-François Monin.
+    Thesis "Automated verification of termination certificates", supervised by Frédéric Blanqui and Jean-François Monin, funded by a scholarship.
     Carried out in several labs in turn, starting at Tsinghua right after my research internship there.
   stages:
     - org: Tsinghua University, LIAMA
