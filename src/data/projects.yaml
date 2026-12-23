@@ -133,7 +133,7 @@
   languages: [TypeScript]
   year: 2026
   repo: https://github.com/lykimq/French_nationality_questions
-  desc: React Native app to prepare the French citizenship civic test, with exam simulation, flash cards and progress tracking.
+  desc: React Native app to learn the livret du citoyen questions for the French naturalisation interview, with exam simulation, flash cards and progress tracking.
 
 - id: moneywise
   name: MoneyWise
