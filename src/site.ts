@@ -9,6 +9,7 @@ export const site = {
   intro: [
     "I build tools that check programs and models. At Télécom Paris I am the main developer of VITAMIN, a model checker for multi-agent systems, and its web workbench; I also work on a research platform for multi-agent sheep herding, the Rocq Prover's bot, Software Heritage graph tools and a LoRaWAN garden sensor.",
     "Before that: six years on the Tezos blockchain, first as a core developer from before its 2018 launch, at what became Nomadic Labs, then in Marigold's protocol team; static analysis of Kappa models at ENS; and a PhD on verified termination certificates in Coq. Python, OCaml, Rust and TypeScript day to day.",
+    'On my own time I build offline mobile apps (a Bible reader in testing on Google Play, a study app for French naturalisation and a money manager), OCaml 5 libraries for parallel pipelines and effect-based I/O, small games and tools in OCaml and Rust, and the Claude Code setup I use for review and verification.',
   ],
   // Shown on the blog page and in the RSS feed.
   blogDescription: 'Notes on programming, proofs and the things I build.',
