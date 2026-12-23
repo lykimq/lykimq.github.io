@@ -23,7 +23,13 @@ const experience = defineCollection({
     place: text,
     workMode: z.enum(['On site', 'Hybrid', 'Fully remote']).optional(),
     summary: text.optional(),
-    highlights: z.array(text).default([]),
+    highlights: z.array(z.union([
+      text,
+      z.object({
+        text,
+        links: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1),
+      }),
+    ])).default([]),
   }),
 });
 

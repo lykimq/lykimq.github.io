@@ -46,6 +46,15 @@
     - Tests of the Michelson parser and macros, and fixes to the Michelson specification.
     - Tests, documentation and feature development in the Tezos node.
     - Training sessions, conferences and master classes.
+    - text: >-
+        Taught in the 2019 Tezos blockchain course at the Faculty of IT, VNU University of Engineering
+        and Technology in Hanoi, run with Tezos Southeast Asia: blockchains, Tezos and Michelson,
+        functional programming and formal verification tools, with exercises on node setup, RPC and smart contracts.
+      links:
+        - label: Course announcement
+          url: https://www.fit.uet.vnu.edu.vn/en/290-2/
+        - label: Course materials
+          url: https://www.tezoseducation.com/past-classes#h.bm99qzer0h8i
     - Community and open-source work.
 
 - id: inria-antique

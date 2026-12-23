@@ -1,6 +1,8 @@
 ---
 // A timeline drawn like a stack of inference rules: each entry is a premise,
 // closed by a horizontal bar whose label (the period) sits where a rule name would.
+export type Highlight = string | { text: string; links: { label: string; url: string }[] };
+
 export interface TimelineItem {
   id: string;
   title: string;
@@ -11,7 +13,7 @@ export interface TimelineItem {
   period: string;
   place?: string;
   body?: string;
-  highlights?: string[];
+  highlights?: Highlight[];
   /** Places the entry moved through in order, such as the labs of a PhD. */
   stages?: { title: string; about?: string; place: string; period: string }[];
 }
@@ -31,7 +33,11 @@ const { items } = Astro.props;
         <p class="subtitle">{item.subtitle}{item.place && <span class="meta"> · {item.place}</span>}</p>
         {item.body && <p class="body">{item.body}</p>}
         {item.highlights && item.highlights.length > 0 && (
-          <ul class="highlights">{item.highlights.map((line) => <li>{line}</li>)}</ul>
+          <ul class="highlights">
+            {item.highlights.map((line) => typeof line === 'string' ? <li>{line}</li> : (
+              <li>{line.text}{line.links.map((link) => <a class="ref" href={link.url}>{link.label} ↗</a>)}</li>
+            ))}
+          </ul>
         )}
         {item.stages && item.stages.length > 0 && (
           <ol class="stages">
@@ -70,6 +76,7 @@ const { items } = Astro.props;
   .stage-head { margin: 0; }
   .stage-title { font-weight: 600; }
   .stages .about { margin: 0.1em 0 0; }
+  .ref { margin-left: 0.6rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
   .highlights li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
 
   .rule { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.7rem; }
