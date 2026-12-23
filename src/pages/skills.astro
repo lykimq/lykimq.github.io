@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+// Markdown marks note collections, not code, so it is not listed as a language.
+const NOT_PROGRAMMING = new Set(['Markdown']);
+
+// Each language with the projects that use it, most used first.
+const projectsByLanguage = new Map<string, string[]>();
+for (const { data } of await getCollection('projects')) {
+  for (const language of data.languages.filter((l) => !NOT_PROGRAMMING.has(l))) {
+    projectsByLanguage.set(language, [...(projectsByLanguage.get(language) ?? []), data.name]);
+  }
+}
+const languages = [...projectsByLanguage].sort((a, b) => b[1].length - a[1].length);
+
+// Tools named here are in the CI files, package manifests or commits of the projects.
+const toolGroups = [
+  {
+    title: 'Formal methods',
+    items: [
+      ['Model checking', 'CTL, ATL, LTL and related logics for multi-agent systems (VITAMIN)'],
+      ['Static analysis', 'Abstract interpretation of Kappa rule-based models (KaSa)'],
+      ['Proof assistants', 'Coq / Rocq: termination certificates (Rainbow, CoLoR)'],
+      ['Smart-contract languages', 'Michelson: parser tests and specification fixes in Tezos'],
+    ],
+  },
+  {
+    title: 'Testing',
+    items: [
+      ['Python', 'pytest with coverage, mocks, timeouts and parallel runs'],
+      ['OCaml', 'Alcotest, QCheck property tests, ppx_expect; Tezt and Alcotezt in Tezos'],
+      ['TypeScript', 'Jest and Vitest'],
+      ['Benchmarks', 'Timed model-checking cases to catch slow-downs between versions'],
+    ],
+  },
+  {
+    title: 'Static checks',
+    items: [
+      ['Python', 'Ruff, Black, mypy, Pyright'],
+      ['TypeScript', 'tsc, ESLint, Prettier'],
+      ['Rust', 'Clippy'],
+      ['Hooks', 'pre-commit'],
+    ],
+  },
+  {
+    title: 'CI and delivery',
+    items: [
+      ['CI', 'GitHub Actions and GitLab CI'],
+      ['Containers', 'Docker images for the Rocq Prover bot'],
+      ['Mobile release', 'Google Play testing tracks'],
+    ],
+  },
+  {
+    title: 'Frameworks and platforms',
+    items: [
+      ['Web', 'FastAPI back ends, React front ends'],
+      ['Mobile', 'React Native with Expo'],
+      ['Embedded', 'Zephyr RTOS on STM32WL, LoRaWAN'],
+      ['AI-assisted development', 'Claude Code with review agents, verification skills and hooks'],
+    ],
+  },
+];
+---
+<Base title="Skills">
+  <PageHead
+    section="skills"
+    title="Skills"
+    lede="The languages, test tools and CI I use, taken from the projects on this site."
+  />
+
+  <section class="section wrap" aria-labelledby="languages">
+    <h2 id="languages">Programming languages</h2>
+    <ul class="rows">
+      {languages.map(([language, projects]) => (
+        <li>
+          <span class="name">{language}</span>
+          <span class="muted">{projects.join(', ')}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {toolGroups.map(({ title, items }) => (
+    <section class="section wrap">
+      <h2>{title}</h2>
+      <ul class="rows">
+        {items.map(([name, text]) => (
+          <li>
+            <span class="name">{name}</span>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li {
+    display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; align-items: baseline;
+    padding-block: 0.8rem; border-bottom: 1px dashed var(--rule);
+  }
+  .name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 560; }
+  .muted { color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 40rem) {
+    .rows li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>
