@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry, type CollectionKey } from 'astro:content';
 
 export type BlogPost = CollectionEntry<'blog'>;
 export type SeriesPart = CollectionEntry<'series'>;
@@ -6,6 +6,16 @@ export type SeriesInfo = CollectionEntry<'seriesInfo'>;
 export type SeriesWithParts = { series: SeriesInfo; parts: SeriesPart[] };
 
 const LOCALE = 'en-GB';
+
+/** All entries of a data collection; fails the build when it is empty. */
+export async function getDataCollection<C extends CollectionKey>(name: C): Promise<CollectionEntry<C>[]> {
+  // A YAML syntax error in the file loader only warns and leaves the collection empty.
+  const entries = await getCollection(name);
+  if (entries.length === 0) {
+    throw new Error(`Collection "${name}" is empty: check that src/data/${name}.yaml parses as YAML`);
+  }
+  return entries;
+}
 
 /** Site path of a page, with the trailing slash that astro.config.mjs requires. */
 export function pagePath(...segments: string[]): string {

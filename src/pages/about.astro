@@ -1,17 +1,17 @@
 ---
-import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
+import { getEntries, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProofTimeline, { type TimelineItem } from '../components/ProofTimeline.astro';
 import WorkplaceAddress from '../components/WorkplaceAddress.astro';
 import PageHead from '../components/PageHead.astro';
-import { byStartDesc, formatYearMonth } from '../lib/content';
+import { byStartDesc, formatYearMonth, getDataCollection } from '../lib/content';
 import { collaboratorGroups, collaboratorGroupTitles } from '../lib/collaborator-groups';
 import { projectFamilies } from '../lib/project-groups';
 
 const period = (start: string, end: string | null) =>
   `${formatYearMonth(start, '')} – ${formatYearMonth(end, 'present')}`;
 
-const experience: TimelineItem[] = byStartDesc(await getCollection('experience')).map(({ id, data }) => ({
+const experience: TimelineItem[] = byStartDesc(await getDataCollection('experience')).map(({ id, data }) => ({
   id,
   title: data.org,
   url: data.orgUrl,
@@ -23,7 +23,7 @@ const experience: TimelineItem[] = byStartDesc(await getCollection('experience')
   highlights: data.highlights,
 }));
 
-const education: TimelineItem[] = byStartDesc(await getCollection('education')).map(({ id, data }) => ({
+const education: TimelineItem[] = byStartDesc(await getDataCollection('education')).map(({ id, data }) => ({
   id,
   title: data.school,
   about: data.schoolAbout,
@@ -43,7 +43,7 @@ async function projectsOf(entry: CollectionEntry<'collaborators'>) {
 }
 
 const collaborators = await Promise.all(
-  (await getCollection('collaborators')).map(async (entry) => {
+  (await getDataCollection('collaborators')).map(async (entry) => {
     const projects = await projectsOf(entry);
     const families = [...new Set(projects.flatMap((project) => project.family ?? []))];
     return { ...entry.data, projects, families: families.map((family) => projectFamilies[family]) };
