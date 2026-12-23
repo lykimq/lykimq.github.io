@@ -2,7 +2,6 @@
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProofTimeline, { type TimelineItem } from '../components/ProofTimeline.astro';
-import ContactLinks from '../components/ContactLinks.astro';
 import WorkplaceAddress from '../components/WorkplaceAddress.astro';
 import PageHead from '../components/PageHead.astro';
 import { byStartDesc, formatYearMonth } from '../lib/content';
@@ -113,7 +112,6 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
   <section class="section wrap" aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
     <WorkplaceAddress />
-    <ContactLinks />
   </section>
 </Base>
 
