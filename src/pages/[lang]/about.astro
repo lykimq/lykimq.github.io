@@ -88,6 +88,7 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
                   <p class="project">
                     <span class="project-name">{project.repo ? <a href={project.repo}>{project.name}</a> : project.name}</span>
                     <span class="meta">{project.languages.join(' · ')}</span>
+                    {project.role && <span class="project-role">{project.role[lang]}</span>}
                     <span class="desc">{project.desc[lang]}</span>
                   </p>
                 ))}
@@ -136,6 +137,10 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
   .project-name { font-weight: 600; }
   .project-name a { text-decoration: none; }
   .project-name a::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
+  .project-role {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft);
+    border-left: 2px solid var(--accent); padding-left: 0.4rem;
+  }
   .project .desc { flex-basis: 100%; color: var(--ink-soft); font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
   @media (max-width: 40rem) {

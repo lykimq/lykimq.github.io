@@ -18,6 +18,7 @@ const t = translator(lang);
         <span>{data.year}</span>
       </p>
       <h3>{data.repo ? <a href={data.repo}>{data.name}</a> : data.name}</h3>
+      {data.role && <p class="role">{data.role[lang]}</p>}
       <p class="desc">{data.desc[lang]}</p>
       {data.private && <p class="foot"><span class="tag private">{t('projects.private')}</span></p>}
     </li>
@@ -41,6 +42,10 @@ const t = translator(lang);
   h3 a { text-decoration: none; }
   h3 a::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
   h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .role {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft);
+    border-left: 2px solid var(--accent); padding-left: 0.4rem; margin: 0 0 0.4rem;
+  }
   .desc { color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
   .foot { display: flex; gap: 0.4rem; margin: 0; }
   .private { border-style: dashed; }

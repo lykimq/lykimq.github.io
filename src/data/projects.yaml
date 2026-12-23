@@ -1,6 +1,6 @@
 # group: telecom | past-research | mobile | apps | libraries | learning (page order in src/lib/project-groups.ts).
 # family: vitamin shows the project in the VITAMIN block. year: last active year.
-# private: true shows the description only, with no link to the code.
+# private: true shows the description only, with no link to the code. role: my part in a team project.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -11,6 +11,9 @@
   year: 2026
   repo: https://github.com/VITAMIN-organisation/vitamin-model-checker
   featured: true
+  role:
+    en: Main developer and admin
+    vi: Lập trình viên chính và quản trị
   desc:
     en: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
     vi: Thư viện Python kiểm chứng mô hình cho hệ đa tác tử với CTL, ATL, LTL và các logic liên quan.
@@ -23,6 +26,9 @@
   year: 2026
   private: true
   featured: true
+  role:
+    en: Main developer and admin
+    vi: Lập trình viên chính và quản trị
   desc:
     en: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
     vi: Ứng dụng web để định nghĩa mô hình đa tác tử, viết công thức logic thời gian và chạy bộ kiểm chứng VITAMIN (giao diện React, backend FastAPI).
@@ -34,6 +40,9 @@
   languages: [Python, TypeScript]
   year: 2026
   private: true
+  role:
+    en: Main developer and admin
+    vi: Lập trình viên chính và quản trị
   desc:
     en: Tool that validates a new logic module (parser, checker, examples, tests) and wires it into the VITAMIN model checker.
     vi: Công cụ kiểm tra một module logic mới (parser, bộ kiểm chứng, ví dụ, test) và gắn nó vào bộ kiểm chứng VITAMIN.
@@ -45,6 +54,9 @@
   languages: [Python]
   year: 2026
   private: true
+  role:
+    en: Main developer and admin
+    vi: Lập trình viên chính và quản trị
   desc:
     en: Runs fixed model-checking cases and times each call, to see whether a new checker version changed the runtime.
     vi: Chạy các bài kiểm chứng cố định và đo thời gian từng lần gọi, để biết phiên bản mới của bộ kiểm chứng có làm thay đổi thời gian chạy không.
@@ -66,6 +78,9 @@
   languages: [OCaml]
   year: 2026
   repo: https://github.com/rocq-prover/bot
+  role:
+    en: Maintainer
+    vi: Người bảo trì
   desc:
     en: Bot used in the development of the Rocq Prover; it syncs GitHub pull requests to GitLab branches and reports CI results.
     vi: Bot dùng trong quá trình phát triển Rocq Prover; đồng bộ pull request GitHub sang nhánh GitLab và báo lại kết quả CI.
@@ -76,6 +91,9 @@
   languages: [Rust]
   year: 2026
   repo: https://gitlab.softwareheritage.org/swh/devel/swh-graph-libs
+  role:
+    en: Developer
+    vi: Lập trình viên
   desc:
     en: Rust libraries around swh-graph, the compressed graph of the Software Heritage archive.
     vi: Các thư viện Rust xoay quanh swh-graph, đồ thị nén của kho lưu trữ Software Heritage.
@@ -86,6 +104,9 @@
   languages: [Rust]
   year: 2026
   repo: https://gitlab.com/zacchiro/swh-repo-mining
+  role:
+    en: Developer
+    vi: Lập trình viên
   desc:
     en: Repository mining tools that run on the Software Heritage archive through the swh-graph API.
     vi: Bộ công cụ khai phá kho mã chạy trên kho lưu trữ Software Heritage qua API của swh-graph.
@@ -96,6 +117,9 @@
   languages: [C]
   year: 2026
   private: true
+  role:
+    en: Developer
+    vi: Lập trình viên
   desc:
     en: Battery-powered LoRaWAN sensor node (STM32WL, Zephyr) that reports temperature, humidity and battery level.
     vi: Nút cảm biến LoRaWAN chạy pin (STM32WL, Zephyr), gửi nhiệt độ, độ ẩm và mức pin.
