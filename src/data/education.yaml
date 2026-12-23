@@ -1,6 +1,7 @@
 # Newest first.
 - id: phd
   school: Université Grenoble Alpes (Université Joseph Fourier)
+  schoolAbout: Université Joseph Fourier was Grenoble's university of science, technology and health; it merged into Université Grenoble Alpes in 2016.
   degree: PhD in Computer Science (formal methods, programs, verification and proofs)
   start: 2011-01
   end: 2014-10
@@ -8,19 +9,22 @@
 
 - id: msc
   school: Université Bordeaux 1
-  degree: MSc in Computer Science, Software Engineering
+  schoolAbout: Bordeaux's university of science and technology, home of the LaBRI computer science lab; it merged into the University of Bordeaux in 2014.
+  degree: Research master (MSc) in Computer Science, Software Engineering
   start: 2008
   end: 2009
-  note: Graduated with distinction. Admitted directly to the second year on academic record.
+  note: Admitted directly to the second year (M2) on academic record, skipping the first. Graduated with distinction, then a scholarship funded the master's research internship at Inria Bordeaux.
 
 - id: niit
   school: NIIT Vietnam
+  schoolAbout: Vietnamese branch of NIIT, an Indian IT training company founded in 1981.
   degree: Software Engineering, Java technology
   start: 2007
   end: 2009
 
 - id: bsc
-  school: Mekong University
+  school: Mekong University (Cuu Long University)
+  schoolAbout: Private university in Vinh Long, in the Mekong Delta.
   degree: BSc in Computer Science
   start: 2002
   end: 2006

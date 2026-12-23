@@ -5,6 +5,8 @@ export interface TimelineItem {
   id: string;
   title: string;
   url?: string;
+  /** One line on what the institution is, for readers who do not know it. */
+  about?: string;
   subtitle: string;
   period: string;
   place?: string;
@@ -23,6 +25,7 @@ const { items } = Astro.props;
     <li id={item.id}>
       <div class="premise">
         <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
+        {item.about && <p class="about">{item.about}</p>}
         <p class="subtitle">{item.subtitle}{item.place && <span class="meta"> · {item.place}</span>}</p>
         {item.body && <p class="body">{item.body}</p>}
         {item.highlights && item.highlights.length > 0 && (
@@ -39,6 +42,7 @@ const { items } = Astro.props;
   .premise { padding-inline: 0.2rem; max-width: var(--measure); }
   h3 { font-size: 1.35rem; margin-bottom: 0.15em; }
   h3 a { text-decoration-thickness: 0.06em; }
+  .about { font-size: 0.92rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.3em; }
   .subtitle { color: var(--ink-soft); margin-bottom: 0.4em; font-weight: 500; }
   .body { margin-bottom: 0.4em; }
   .highlights { margin: 0 0 0.4em; padding-left: 1.1rem; }

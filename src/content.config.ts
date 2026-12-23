@@ -16,6 +16,7 @@ const experience = defineCollection({
   schema: z.object({
     org: z.string(),
     orgUrl: z.string().url().optional(),
+    orgAbout: text.optional(),
     role: text,
     start: yearMonth,
     end: yearMonth.nullable(),
@@ -29,6 +30,7 @@ const education = defineCollection({
   loader: yaml('education'),
   schema: z.object({
     school: z.string(),
+    schoolAbout: text.optional(),
     degree: text,
     start: yearMonth,
     end: yearMonth,

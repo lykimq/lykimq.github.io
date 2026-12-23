@@ -2,37 +2,50 @@
 - id: telecom-paris
   org: Télécom Paris
   orgUrl: https://aces.telecom-paris.fr/
+  orgAbout: Engineering school founded in 1878, part of Institut Polytechnique de Paris.
   role: Research & Development Engineer
   start: 2025-10
   end: null
   place: Palaiseau, France
   summary: ACES team (Autonomous and Critical Embedded Systems), LTCI lab, Institut Polytechnique de Paris. I support research on embedded and safety-critical systems and turn it into tools people can use.
+  highlights:
+    - Main developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench.
+    - Developer on HerdSim, Software Heritage graph tools and a LoRaWAN garden sensor.
+    - Maintainer of the bot that syncs Rocq Prover pull requests with GitLab CI.
 
 - id: marigold
   org: Marigold
-  role: Senior Software Engineer
+  orgAbout: Company founded in November 2020 to test and develop upgrades to the Tezos protocol.
+  role: Senior Software Engineer, protocol team
   start: 2021-08
   end: 2024-03
   place: Paris, France
-  summary: Worked on the Tezos blockchain across core development, dApps, Layer 2 solutions and UX.
+  summary: One of the main developers of Marigold's protocol team, working on the Tezos protocol, its tests and its Layer 2 tooling.
   highlights:
-    - Tests, technical writing and merge-request review.
+    - Moved the protocol's Python and integration tests to the Tezt and Alcotezt frameworks.
+    - Smart-rollup work in the protocol and its client.
+    - Tests for Deku, Marigold's Tezos sidechain.
+    - Technical writing and merge-request review.
 
 - id: nomadic-labs
   org: Nomadic Labs
   orgUrl: https://www.nomadic-labs.com/
+  orgAbout: Paris research and development company that builds the core software of Tezos, with a focus on programming languages, distributed systems and formal verification.
   role: Research Engineer
   start: 2018-01
   end: 2021-06
   place: Paris, France
+  summary: One of the core developers of Tezos before its 2018 launch; the team became Nomadic Labs at the end of that year.
   highlights:
     - Brought formal methods into Tezos to strengthen its security.
-    - Tests, documentation and feature development.
+    - Tests of the Michelson parser and macros, and fixes to the Michelson specification.
+    - Tests, documentation and feature development in the Tezos node.
     - Training sessions, conferences and master classes.
     - Community and open-source work.
 
 - id: inria-antique
   org: Inria, Antique team (ENS Paris)
+  orgAbout: Inria is the French national research institute for computer science and applied mathematics. Antique is its static-analysis team at the École normale supérieure (ENS), a grande école with 14 Nobel laureates and 12 Fields medallists among its alumni.
   role: Research Engineer
   start: 2015-01
   end: 2017-12
@@ -41,6 +54,7 @@
 
 - id: inria-deducteam
   org: Inria, Deducteam
+  orgAbout: Inria team founded by Gilles Dowek that develops the Dedukti proof checker and works on sharing proofs between proof systems.
   role: Visiting PhD student
   start: 2014-01
   end: 2014-03
@@ -48,6 +62,7 @@
 
 - id: ustc-yale
   org: USTC-Yale Joint Research Center for High-Confidence Software
+  orgAbout: Joint research centre of the University of Science and Technology of China and Yale University on software that can be trusted.
   role: Visiting PhD student
   start: 2013-01
   end: 2013-12
@@ -55,6 +70,7 @@
 
 - id: iscas
   org: Institute of Software, Chinese Academy of Sciences
+  orgAbout: Computer science research institute of the Chinese Academy of Sciences, founded in 1985.
   role: Visiting PhD student
   start: 2012-01
   end: 2012-12
@@ -62,6 +78,7 @@
 
 - id: tsinghua
   org: Tsinghua University, LIAMA
+  orgAbout: Tsinghua is a public research university in Beijing and one of the top-ranked universities in China. LIAMA is the Sino-French laboratory created in 1997 by Inria and the Chinese Academy of Sciences.
   role: Research intern
   start: 2010-05
   end: 2010-10
@@ -70,16 +87,18 @@
 
 - id: inria-bordeaux
   org: Inria Bordeaux
-  role: Research intern
+  orgAbout: Inria's research centre in Bordeaux.
+  role: Research master internship (M2), on a scholarship
   start: 2009-06
   end: 2009-11
   place: Bordeaux, France
-  summary: Studied and implemented 3D geometric routing algorithms and spanners.
+  summary: Internship of the research master, funded by a scholarship. Studied and implemented 3D geometric routing algorithms and spanners.
 
 - id: iami
   org: Institute of Applied Mechanics and Informatics
+  orgAbout: Research institute of the Vietnam Academy of Science and Technology.
   role: Research Assistant
   start: 2007-01
   end: 2009-03
   place: Ho Chi Minh City, Vietnam
-  summary: Built an open-source health information and tele-diagnosis system.
+  summary: Offered a position after my bachelor thesis, to carry on that work. Built an open-source health information and tele-diagnosis system.

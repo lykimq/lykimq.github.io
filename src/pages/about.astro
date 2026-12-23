@@ -16,6 +16,7 @@ const experience: TimelineItem[] = byStartDesc(await getCollection('experience')
   id,
   title: data.org,
   url: data.orgUrl,
+  about: data.orgAbout,
   subtitle: data.role,
   place: data.place,
   period: period(data.start, data.end),
@@ -26,6 +27,7 @@ const experience: TimelineItem[] = byStartDesc(await getCollection('experience')
 const education: TimelineItem[] = byStartDesc(await getCollection('education')).map(({ id, data }) => ({
   id,
   title: data.school,
+  about: data.schoolAbout,
   subtitle: data.degree,
   period: period(data.start, data.end),
   body: data.note,
