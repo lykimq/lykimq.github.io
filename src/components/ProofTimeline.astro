@@ -35,7 +35,7 @@ const { items } = Astro.props;
         {item.highlights && item.highlights.length > 0 && (
           <ul class="highlights">
             {item.highlights.map((line) => typeof line === 'string' ? <li>{line}</li> : (
-              <li>{line.text}{line.links.map((link) => <a class="ref" href={link.url}>{link.label} ↗</a>)}</li>
+              <li>{line.text}<span class="refs">{line.links.map((link) => <a class="ref" href={link.url}>{link.label} ↗</a>)}</span></li>
             ))}
           </ul>
         )}
@@ -76,7 +76,8 @@ const { items } = Astro.props;
   .stage-head { margin: 0; }
   .stage-title { font-weight: 600; }
   .stages .about { margin: 0.1em 0 0; }
-  .ref { margin-left: 0.6rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
+  .refs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.2rem; }
+  .ref { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
   .highlights li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
 
   .rule { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.7rem; }
