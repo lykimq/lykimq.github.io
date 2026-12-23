@@ -3,7 +3,7 @@
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
-# directions: separate lines of work inside one project (name, desc, optional repo), listed on the card.
+# directions: main parts or lines of work inside one project (name, desc, optional repo), listed on the card.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -27,7 +27,21 @@
   site: https://vitamin.r2.enst.fr/
   featured: true
   role: Main developer and admin
-  desc: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
+  desc: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend), with a public HTTP API to run checks without the browser.
+  directions:
+    - name: Model checking
+      desc: >-
+        Eight model types, from concurrent game structures (CGS) to their cost, capacity, wallet and
+        timed variants, and 19 logics such as CTL, LTL, ATL, ATL* and NatSL. Formulas are typed with
+        autocomplete or built from Blockly blocks; the model is a state graph edited on the canvas,
+        with verification traces drawn on it. Results export to PDF, JSON or LaTeX.
+    - name: AI assistant
+      desc: >-
+        Optional chat panel that reads the current model and formula to explain them, fix syntax
+        errors or write formulas from plain language. Answers are grounded by RAG over a ChromaDB index
+        of the docs, logic syntax and examples. To generate a formula, the LLM drafts a JSON spec of the
+        property and compilers and the formula parser produce the syntax. Runs on a local Ollama model
+        or a cloud API (OpenAI, Grok), with a fallback when the LLM is down.
 
 - id: vitamin-module-integrator
   name: VITAMIN Module Integrator
