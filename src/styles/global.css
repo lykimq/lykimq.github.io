@@ -18,6 +18,8 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --measure: 68ch;
+  /* Short entries on list pages (About, Projects) read fine on longer lines. */
+  --measure-wide: 100ch;
   --page: 72rem;
   --gap: clamp(1rem, 3vw, 2rem);
   color-scheme: light;
@@ -121,7 +123,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.88em; }
 .empty { color: var(--muted); font-style: italic; }
 
 .page-head { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem); }
-.page-head .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 46ch; }
+.page-head .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: var(--measure-wide); }
 
 .section { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .section + .section { border-top: 1px solid var(--rule); }
