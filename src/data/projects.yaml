@@ -61,7 +61,7 @@
   languages: [OCaml]
   year: 2026
   repo: https://github.com/rocq-prover/bot
-  role: Maintainer
+  role: Maintainer and developer
   desc: Bot used in the development of the Rocq Prover; it syncs GitHub pull requests to GitLab branches and reports CI results.
 
 - id: swh-graph-libs

@@ -11,7 +11,7 @@
   highlights:
     - Main developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench.
     - Developer on HerdSim, Software Heritage graph tools and a LoRaWAN garden sensor.
-    - Maintainer of the bot that syncs Rocq Prover pull requests with GitLab CI.
+    - Maintainer and developer of the bot that syncs Rocq Prover pull requests with GitLab CI.
 
 - id: marigold
   org: Marigold
