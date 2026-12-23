@@ -18,7 +18,20 @@
   pypi: vitamin-model-checker
   featured: true
   role: Main developer and admin
-  desc: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
+  desc: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics. Given a model of agents that act together and a formula, it says whether the formula holds in the initial state and, for most logics, in which states it holds.
+  directions:
+    - name: Logics and models
+      desc: >-
+        19 built-in logics, among them CTL, LTL, ATL, ATL*, natural-strategy logics (NatATL, NatSL),
+        resource-bounded ATL (RBATL, RABATL) and capacity, timed and wallet variants. The base model
+        is the concurrent game structure (CGS): states, agents, the joint actions between states and the
+        propositions true in each; most other model types add sections to it.
+    - name: Library
+      desc: >-
+        Explicit-state algorithms that work on the whole model in memory. Most logics share one entry
+        point, model_checking(formula, file), and return a plain dict ready to serialise; new parsers,
+        models and logics register through package entry points. Published on PyPI; ATL* uses the Spot
+        automata library.
 
 - id: vitamin-workbench
   name: VITAMIN Workbench
