@@ -116,6 +116,7 @@ const projects = defineCollection({
     pypi: z.string().regex(/^[A-Za-z0-9._-]+$/, 'pypi must be a package name').optional(),
     private: z.boolean().default(false),
     featured: z.boolean().default(false),
+    features: z.array(text).default([]),
     directions: z.array(z.object({
       name: z.string(),
       desc: text,

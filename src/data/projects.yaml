@@ -5,6 +5,7 @@
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
 # since: YYYY-MM start of an ongoing project; the card shows "start – present" and groups list them oldest first.
+# features: what an app lets its user do, one line each, listed under the description.
 # directions: main parts or lines of work inside one project (name, desc, optional repo), listed on the card.
 
 # Telecom Paris
@@ -203,7 +204,15 @@
   languages: [Kotlin, Python]
   year: 2026
   private: true
-  desc: Offline Android Bible reader with study data, backed by a SQLite database built in Python.
+  desc: >-
+    Offline Android Bible reader (Kotlin, Jetpack Compose) with the World English Bible and its study
+    data in one SQLite database, built in Python from public sources; it needs no network.
+  features:
+    - Read by book and chapter, in paragraphs or one verse per line, with the words of Jesus in red; highlight verses in five colours and make verse images to share or set as wallpaper.
+    - Full-text search of verses, topics and your highlights.
+    - Explore people with family trees, places on an offline map, journeys and events played on the map, a timeline, Old Testament quotations in the New, and a Bible dictionary.
+    - Notes tied to passages, with folders, tags, links, photos and templates; backups to a file and daily reminders to read and to write.
+    - Four resizable home screen widgets, for the verse of the day, a note prompt, continue reading and prayers today.
 
 - id: french-nationality
   name: French Nationality Questions
@@ -212,18 +221,17 @@
   languages: [TypeScript]
   year: 2026
   repo: https://github.com/lykimq/French_nationality_questions
-  desc: React Native app to learn the livret du citoyen questions for the French naturalisation interview, with exam simulation, flash cards and progress tracking.
+  desc: >-
+    Offline Android app (React Native, Expo) to learn the questions of the 2026 livret du citoyen
+    for the French naturalisation interview.
+  features:
+    - The questions chapter by chapter and section by section, plus the personal interview questions, each with an explained answer.
+    - One search over questions and answers, with a chapter filter and a filter for the questions public sources report as asked at the interview.
+    - About 170 questions show a diagram, such as the institutions, local government, a timeline of French history or the symbols of the Republic; others show a map of France, Europe or the overseas territories.
+    - Questions and answers read aloud, with an optional Google cloud voice.
+    - Light and dark themes, text size and line spacing; the questions live in a local SQLite database.
 
-- id: moneywise
-  name: MoneyWise
-  group: mobile
-  status: Test project
-  languages: [TypeScript]
-  year: 2025
-  repo: https://github.com/lykimq/MoneyWise
-  desc: Local-first, offline money manager for Android and iOS (React Native, Expo) with budgets, savings goals and multi-currency support.
-
-# Web, desktop and games
+# Web
 - id: manage-expense-urweb
   name: Expense workflow in Ur/Web
   group: apps
@@ -240,21 +248,31 @@
   repo: https://github.com/lykimq/Global-Price-Index
   desc: Real-time BTC/USDT price index aggregated from Binance, Kraken and Huobi order books (Rust, Actix Web).
 
+# Games
 - id: sudoku-ocaml
   name: Sudoku OCaml
-  group: apps
+  group: games
   languages: [OCaml]
   year: 2026
   repo: https://github.com/lykimq/Sudoku_OCaml
-  desc: Sudoku game in OCaml with a GTK3 interface (LablGtk3, Cairo).
+  desc: Sudoku game in OCaml with a GTK3 interface (LablGtk3, Cairo) that runs on Linux, macOS and Windows.
+  features:
+    - Generated puzzles with a unique solution, in easy, medium and hard levels.
+    - Hints that show the numbers still possible in each empty cell.
+    - Moves checked as you play, with invalid ones shown in red, and the game ends when the grid is complete.
+    - The board resizes with the window.
 
 - id: rust-2048
   name: Rust 2048
-  group: apps
+  group: games
   languages: [Rust]
   year: 2025
   repo: https://github.com/lykimq/Rust_2048_game
-  desc: The 2048 sliding-tile puzzle written in Rust.
+  desc: The 2048 sliding-tile puzzle in Rust, drawn with the ggez game library.
+  features:
+    - Arrow keys slide the tiles; equal tiles merge, and the goal is a 2048 tile.
+    - The game ends when no move is left.
+    - Criterion benchmarks of the core operations, such as a move and the game-over check.
 
 # Libraries and algorithms
 - id: ocaml-domain-pipeline
@@ -347,3 +365,14 @@
   year: 2026
   repo: https://github.com/lykimq/Computer-Science-Knowlege
   desc: Notes on theorem-proving languages, data structures and algorithms, and AI engineering.
+
+- id: moneywise
+  name: MoneyWise
+  group: learning
+  languages: [TypeScript, Rust, OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/MoneyWise
+  desc: >-
+    Written to learn how a mobile app is built: a local-first money manager for Android and iOS
+    (React Native, Expo) with budgets, savings goals and multi-currency support, a Rust back end on
+    PostgreSQL and small tools in OCaml.

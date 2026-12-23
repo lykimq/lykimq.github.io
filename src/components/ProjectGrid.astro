@@ -12,7 +12,7 @@ const { projects, list = false } = Astro.props;
 ---
 <ul class="grid">
   {projects.map(({ data }) => (
-    <li class:list={{ wide: list || data.directions.length > 0 }}>
+    <li class:list={{ wide: list || data.directions.length > 0 || data.features.length > 0 }}>
       <p class="meta top">
         <span>{data.languages.map((language, index) => index === 0 && data.platform ? `${language} (${data.platform})` : language).join(' · ')}</span>
         <span>{data.since ? `${formatYearMonth(data.since, '')} – present` : data.year}</span>
@@ -21,6 +21,9 @@ const { projects, list = false } = Astro.props;
       {data.role && <p class="role">{data.role}</p>}
       {data.status && <p class="role">{data.status}</p>}
       <p class="desc">{data.desc}</p>
+      {data.features.length > 0 && (
+        <ul class="features">{data.features.map((feature) => <li>{feature}</li>)}</ul>
+      )}
       {data.directions.length > 0 && (
         <ul class="directions">
           {data.directions.map((direction) => (
@@ -68,6 +71,9 @@ const { projects, list = false } = Astro.props;
   .wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-top: -1px; }
   .wide:first-child { border-top: 0; margin-top: 0; }
   .wide .desc { max-width: var(--measure-wide); }
+  .features { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; max-width: var(--measure-wide); color: var(--ink-soft); font-size: 0.92rem; }
+  .features li { padding: 0.1rem 0; border: 0; display: list-item; }
+  .features li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
   .directions {
     list-style: none; margin: 0.6rem 0 0.6rem; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem;
