@@ -9,7 +9,7 @@ const { projects } = Astro.props;
 ---
 <ul class="grid">
   {projects.map(({ data }) => (
-    <li>
+    <li class:list={{ 'has-directions': data.directions.length > 0 }}>
       <p class="meta top">
         <span>{data.languages.join(' · ')}</span>
         <span>{data.year}</span>
@@ -18,6 +18,16 @@ const { projects } = Astro.props;
       {data.role && <p class="role">{data.role}</p>}
       {data.status && <p class="role">{data.status}</p>}
       <p class="desc">{data.desc}</p>
+      {data.directions.length > 0 && (
+        <ul class="directions">
+          {data.directions.map((direction) => (
+            <li>
+              <h4>{direction.repo ? <a href={direction.repo}>{direction.name}</a> : direction.name}</h4>
+              <p>{direction.desc}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       {(data.private || data.site || data.pypi) && (
         <p class="foot">
           {data.private && <span class="tag private">private</span>}
@@ -50,7 +60,17 @@ const { projects } = Astro.props;
     font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft);
     border-left: 2px solid var(--accent); padding-left: 0.4rem; margin: 0 0 0.4rem;
   }
-  .desc { color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
-  .foot { display: flex; gap: 0.4rem; margin: 0; }
+  .desc { color: var(--ink-soft); font-size: 0.95rem; }
+  .has-directions { grid-column: 1 / -1; }
+  .has-directions .desc { max-width: var(--measure-wide); }
+  .directions {
+    list-style: none; margin: 0.6rem 0 0.6rem; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem;
+  }
+  .directions li { padding: 0 0 0 0.8rem; border: 0; border-left: 1px solid var(--rule); display: block; }
+  .directions h4 { font-family: var(--font-mono); font-size: 0.85rem; margin: 0 0 0.2rem; }
+  .directions h4 a { text-decoration-color: var(--accent); }
+  .directions p { color: var(--ink-soft); font-size: 0.9rem; margin: 0; }
+  .foot { display: flex; gap: 0.4rem; margin: auto 0 0; }
   .private { border-style: dashed; }
 </style>

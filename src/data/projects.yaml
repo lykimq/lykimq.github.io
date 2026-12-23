@@ -3,6 +3,7 @@
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
+# directions: separate lines of work inside one project (name, desc, optional repo), listed on the card.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -56,7 +57,18 @@
   repo: https://github.com/lykimq/HerdSim
   featured: true
   role: Researcher and developer
-  desc: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods.
+  desc: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods. Two lines of work share one simulation engine.
+  directions:
+    - name: Platform
+      repo: https://github.com/lykimq/HerdSim
+      desc: Web app to run a herding method live, compare two setups side by side with matched settings and seeds, and measure them with shared metrics.
+    - name: Scaling study
+      repo: https://github.com/lykimq/HerdSim/tree/scaling-cli-v1
+      desc: >-
+        Command-line study of how many dogs a flock of N sheep needs: the smallest team that succeeds
+        in at least 90% of trials at 99% confidence, for flocks of 25 to 566 sheep, four start layouts, three deadlines
+        and three dog coordination rules, with sheep following Strombom et al. (2014).
+        Every trial is stored with its seed and can be replayed.
 
 - id: rocq-bot
   name: Rocq bot
