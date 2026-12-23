@@ -7,7 +7,7 @@ export const site = {
     'Research engineer in formal methods at Télécom Paris: model checkers, static analysers and proof tools.',
   // Shown on the home page only.
   intro:
-    "I build tools that check programs and models. At Télécom Paris I am the main developer of VITAMIN, a model checker for multi-agent systems, and its web workbench; I also work on HerdSim, the Rocq Prover's bot, Software Heritage graph tools and a LoRaWAN garden sensor. Before that: static analysis of Kappa models at ENS, and a PhD on verified termination certificates in Coq. Python, OCaml, Rust and TypeScript day to day.",
+    "I build tools that check programs and models. At Télécom Paris I am the main developer of VITAMIN, a model checker for multi-agent systems, and its web workbench; I also work on HerdSim (a research platform for multi-agent sheep herding), the Rocq Prover's bot, Software Heritage graph tools and a LoRaWAN garden sensor. Before that: static analysis of Kappa models at ENS, and a PhD on verified termination certificates in Coq. Python, OCaml, Rust and TypeScript day to day.",
   // Shown on the blog page and in the RSS feed.
   blogDescription: 'Notes on programming, proofs and the things I build.',
   email: 'lykimq@gmail.com',
