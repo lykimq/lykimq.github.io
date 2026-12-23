@@ -33,6 +33,8 @@ const education: TimelineItem[] = byStartDesc(await getCollection('education')).
   period: period(data.start, data.end),
   body: data.note?.[lang],
 }));
+
+const collaborators = await getCollection('collaborators');
 ---
 <Base lang={lang} title={t('about.title')}>
   <PageHead section="about" title={t('about.title')} lede={t('about.lede')} />
@@ -47,6 +49,21 @@ const education: TimelineItem[] = byStartDesc(await getCollection('education')).
     <ProofTimeline items={education} />
   </section>
 
+  <section class="section wrap" aria-labelledby="collaborators">
+    <h2 id="collaborators">{t('about.collaborators')}</h2>
+    <ul class="people">
+      {collaborators.map(({ data }) => (
+        <li>
+          <a class="name" href={data.url}>{data.name}</a>
+          <span class="context">
+            {data.context[lang]}
+            {data.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="section wrap" aria-labelledby="languages">
     <h2 id="languages">{t('about.languages')}</h2>
     <p>{t('about.languagesList')}</p>
@@ -58,3 +75,17 @@ const education: TimelineItem[] = byStartDesc(await getCollection('education')).
     <ContactLinks lang={lang} />
   </section>
 </Base>
+
+<style>
+  .people { list-style: none; margin: 0; padding: 0; }
+  .people li {
+    display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; align-items: baseline;
+    padding-block: 0.7rem; border-bottom: 1px dashed var(--rule);
+  }
+  .name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+  .name::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
+  .context { color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
+  @media (max-width: 40rem) {
+    .people li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

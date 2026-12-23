@@ -69,6 +69,16 @@ const events = defineCollection({
   }),
 });
 
+const collaborators = defineCollection({
+  loader: yaml('collaborators'),
+  schema: z.object({
+    name: z.string(),
+    url: z.string().url(),
+    context: text,
+    links: z.array(link).default([]),
+  }),
+});
+
 const projects = defineCollection({
   loader: yaml('projects'),
   schema: z.object({
@@ -111,5 +121,5 @@ const series = defineCollection({
 });
 
 export const collections = {
-  experience, education, publications, talks, events, projects, seriesInfo, blog, series,
+  experience, education, publications, talks, events, collaborators, projects, seriesInfo, blog, series,
 };
