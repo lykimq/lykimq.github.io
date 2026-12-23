@@ -1,6 +1,6 @@
 ---
-// A timeline drawn with inference-rule bars: each entry opens with a horizontal bar
-// whose label (the period) sits where a rule name would, so the dates are read first.
+// A timeline laid out like the project cards: each entry opens with a meta line,
+// place on the left and period on the right, so the dates are read first.
 export type Highlight = string | { text: string; links: { label: string; url: string }[] };
 
 export interface TimelineItem {
@@ -27,11 +27,14 @@ const { items } = Astro.props;
 <ol class="proof">
   {items.map((item) => (
     <li id={item.id}>
-      <div class="rule"><span class="label">{item.period}</span></div>
+      <p class="meta top">
+        <span>{item.place}</span>
+        <span>{item.period}</span>
+      </p>
       <div class="premise">
         <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
         {item.about && <p class="about">{item.about}</p>}
-        <p class="subtitle">{item.subtitle}{item.place && <span class="meta"> · {item.place}</span>}</p>
+        <p class="subtitle">{item.subtitle}</p>
         {item.body && <p class="body">{item.body}</p>}
         {item.highlights && item.highlights.length > 0 && (
           <ul class="highlights">
@@ -56,8 +59,11 @@ const { items } = Astro.props;
 </ol>
 
 <style>
-  .proof { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem; }
-  .premise { padding-inline: 0.2rem; max-width: var(--measure-wide); }
+  .proof { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .proof > li { padding-block: 1.1rem 1.4rem; border-bottom: 1px solid var(--rule); }
+  .top { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.6rem; }
+  .top span:last-child { white-space: nowrap; }
+  .premise { max-width: var(--measure-wide); }
   h3 { font-size: 1.35rem; margin-bottom: 0.15em; }
   h3 a { text-decoration-thickness: 0.06em; }
   .about { font-size: 0.92rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.3em; }
@@ -79,12 +85,4 @@ const { items } = Astro.props;
   .refs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.2rem; }
   .ref { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
   .highlights li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
-
-  .rule { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
-  .rule::before { content: ''; flex: 1; height: 2px; background: var(--ink); }
-  .label {
-    font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);
-    white-space: nowrap; letter-spacing: 0.02em;
-  }
-  li:first-child .rule::before { background: var(--accent); }
 </style>
