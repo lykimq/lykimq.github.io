@@ -9,7 +9,10 @@ interface Props {
 
 const { group } = Astro.props;
 const inGroup = (await getCollection('projects', ({ data }) => data.group === group)).sort(
-  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
+  // Ongoing projects go in the order they started; the rest keep featured first, then by year.
+  (a, b) => Number(!a.data.since) - Number(!b.data.since)
+    || (a.data.since ?? '').localeCompare(b.data.since ?? '')
+    || Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
 );
 // Families come first, each under its own heading and website, then the group's other projects.
 const families = (Object.keys(projectFamilies) as ProjectFamily[])
@@ -23,10 +26,10 @@ const rest = inGroup.filter((project) => !project.data.family);
       {projectFamilies[family].name}
       <a class="meta" href={projectFamilies[family].site}>Website ↗</a>
     </h3>
-    <ProjectGrid projects={projects} />
+    <ProjectGrid projects={projects} keepOrder />
   </div>
 ))}
-{rest.length > 0 && <ProjectGrid projects={rest} />}
+{rest.length > 0 && <ProjectGrid projects={rest} keepOrder />}
 
 <style>
   .family { margin-bottom: 2rem; }

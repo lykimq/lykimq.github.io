@@ -109,6 +109,7 @@ const projects = defineCollection({
     status: text.optional(),
     languages: z.array(z.string()).min(1),
     year: z.number().int(),
+    since: z.coerce.string().regex(/^\d{4}-\d{2}$/, 'since must be YYYY-MM').optional(),
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
     pypi: z.string().regex(/^[A-Za-z0-9._-]+$/, 'pypi must be a package name').optional(),
