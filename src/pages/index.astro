@@ -116,7 +116,7 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
         <a class="meta" href={pagePath('projects')}>Other projects →</a>
       </p>
     </div>
-    <ProjectGrid projects={featured} />
+    <ProjectGrid projects={featured} dense />
   </section>
 
   <section class="section wrap">

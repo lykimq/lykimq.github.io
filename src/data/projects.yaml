@@ -1,5 +1,5 @@
 # group: one of projectGroups in src/lib/project-groups.ts, which also sets the page order.
-# family: vitamin shows the project in the VITAMIN block. year: last active year.
+# family: one of projectFamilies in src/lib/project-groups.ts; the project shows in that family's block. year: last active year.
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
@@ -84,6 +84,7 @@
 - id: herdsim
   name: HerdSim
   group: telecom
+  family: herdsim
   languages: [Python, TypeScript]
   year: 2026
   since: 2026-09
@@ -106,6 +107,7 @@
 - id: rocq-bot
   name: Rocq bot
   group: telecom
+  family: rocq
   languages: [OCaml]
   year: 2026
   since: 2025-11
@@ -116,6 +118,7 @@
 - id: swh-graph-libs
   name: swh-graph-libs
   group: telecom
+  family: swh
   languages: [Rust]
   year: 2026
   since: 2026-09
@@ -126,6 +129,7 @@
 - id: swh-repo-mining
   name: swh-repo-mining
   group: telecom
+  family: swh
   languages: [Rust]
   year: 2026
   since: 2026-10
@@ -136,6 +140,7 @@
 - id: smart-garden-sensor
   name: Smart Garden sensor
   group: telecom
+  family: iot
   languages: [C]
   year: 2026
   since: 2025-10

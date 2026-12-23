@@ -23,9 +23,6 @@
   people:
     - { name: Stefano Zacchiroli, url: 'https://upsilon.cc/~zack/' }
   projects: [swh-graph-libs, swh-repo-mining]
-  links:
-    - label: Software Heritage
-      url: https://www.softwareheritage.org/
 
 - id: rocq-bot
   group: telecom

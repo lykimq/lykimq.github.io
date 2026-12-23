@@ -20,7 +20,7 @@ const events = byDateDesc(await getCollection('events'));
   <section class="section wrap" aria-labelledby="current">
     <h2 id="current">Current work</h2>
     <p class="current-lede">{projectGroupText[researchGroup].lede}</p>
-    <GroupProjects group={researchGroup} />
+    <GroupProjects group={researchGroup} list />
   </section>
 
   <section class="section wrap" aria-labelledby="publications">

@@ -56,7 +56,8 @@ const collaborators = await Promise.all(
   (await getDataCollection('collaborators')).map(async (entry) => {
     const projects = await projectsOf(entry);
     const families = [...new Set(projects.flatMap((project) => project.family ?? []))];
-    return { ...entry.data, projects, families: families.map((family) => projectFamilies[family]) };
+    const familySites = families.map((family) => projectFamilies[family]).filter((info) => info.site);
+    return { ...entry.data, projects, families: familySites };
   }),
 );
 const collaboratorsByGroup = collaboratorGroups.map((group) => ({

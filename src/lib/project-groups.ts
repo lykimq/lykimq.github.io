@@ -30,8 +30,12 @@ export const projectGroupText: Record<ProjectGroup, { title: string; lede: strin
   },
 };
 
-// Projects of one family are shown together under the family name and its website.
-export const projectFamilies = {
+// Projects of one family are shown together under the family name and its website, if it has one.
+export type ProjectFamily = 'vitamin' | 'iot' | 'rocq' | 'herdsim' | 'swh';
+export const projectFamilies: Record<ProjectFamily, { name: string; site?: string }> = {
   vitamin: { name: 'VITAMIN', site: 'https://vitamin-organisation.github.io/website/' },
-} as const;
-export type ProjectFamily = keyof typeof projectFamilies;
+  iot: { name: 'IoT' },
+  rocq: { name: 'Rocq Prover', site: 'https://rocq-prover.org/' },
+  herdsim: { name: 'Multi-agent simulation' },
+  swh: { name: 'Software Heritage', site: 'https://www.softwareheritage.org/' },
+};

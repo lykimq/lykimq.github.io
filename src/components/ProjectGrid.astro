@@ -4,15 +4,17 @@ import { formatYearMonth } from '../lib/content';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
-  /** Keep the given order instead of letting later cards fill the gaps before a full-row card. */
-  keepOrder?: boolean;
+  /** One full-row card per project, in the given order. */
+  list?: boolean;
+  /** Let later cards fill the gaps before a full-row card, for grids whose order does not matter. */
+  dense?: boolean;
 }
 
-const { projects, keepOrder = false } = Astro.props;
+const { projects, list = false, dense = false } = Astro.props;
 ---
-<ul class:list={['grid', { dense: !keepOrder }]}>
+<ul class:list={['grid', { dense }]}>
   {projects.map(({ data }) => (
-    <li class:list={{ 'has-directions': data.directions.length > 0 }}>
+    <li class:list={{ wide: list || data.directions.length > 0 }}>
       <p class="meta top">
         <span>{data.languages.join(' · ')}</span>
         <span>{data.since ? `${formatYearMonth(data.since, '')} – present` : data.year}</span>
@@ -66,8 +68,9 @@ const { projects, keepOrder = false } = Astro.props;
   }
   .desc { color: var(--ink-soft); font-size: 0.95rem; }
   /* The top rule closes the row above, which may end in empty cells. */
-  .has-directions { grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-top: -1px; }
-  .has-directions .desc { max-width: var(--measure-wide); }
+  .wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-top: -1px; }
+  .wide:first-child { border-top: 0; margin-top: 0; }
+  .wide .desc { max-width: var(--measure-wide); }
   .directions {
     list-style: none; margin: 0.6rem 0 0.6rem; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem;
