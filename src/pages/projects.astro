@@ -2,16 +2,16 @@
 import Base from '../layouts/Base.astro';
 import GroupProjects from '../components/GroupProjects.astro';
 import PageHead from '../components/PageHead.astro';
-import { projectGroups, projectGroupText } from '../lib/project-groups';
+import { projectsPageGroups, projectGroupText } from '../lib/project-groups';
 ---
 <Base title="Projects">
   <PageHead
     section="projects"
     title="Projects"
-    lede="Research tools from my work at Télécom Paris and before, apps, libraries and the code I write to learn. Private ones have a description but no link."
+    lede="Past research tools, apps, libraries and the code I write to learn; my current work at Télécom Paris is on the Research page. Private ones have a description but no link."
   />
 
-  {projectGroups.map((group) => (
+  {projectsPageGroups.map((group) => (
     <section class="section wrap" aria-labelledby={group}>
       <h2 id={group}>{projectGroupText[group].title}</h2>
       <p class="group-lede">{projectGroupText[group].lede}</p>

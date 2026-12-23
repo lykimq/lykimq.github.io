@@ -4,10 +4,14 @@ export const projectGroups = [
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
+// The current work is shown on the Research page, so the Projects page leaves it out.
+export const researchGroup: ProjectGroup = 'telecom';
+export const projectsPageGroups = projectGroups.filter((group) => group !== researchGroup);
+
 export const projectGroupText: Record<ProjectGroup, { title: string; lede: string }> = {
   telecom: {
     title: 'Télécom Paris',
-    lede: 'Tools I work on in the ACES team: model checking for multi-agent systems, simulation, proof-assistant infrastructure, Software Heritage and IoT.',
+    lede: 'Tools I work on at Télécom Paris, in the ACES team: model checking for multi-agent systems, simulation, proof-assistant infrastructure, Software Heritage and IoT.',
   },
   past: {
     title: 'Past projects',

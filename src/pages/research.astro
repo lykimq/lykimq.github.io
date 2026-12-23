@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import GroupProjects from '../components/GroupProjects.astro';
 import { byDateDesc, formatDate } from '../lib/content';
+import { projectGroupText, researchGroup } from '../lib/project-groups';
 
 const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 const talks = byDateDesc(await getCollection('talks'));
@@ -18,8 +19,8 @@ const events = byDateDesc(await getCollection('events'));
 
   <section class="section wrap" aria-labelledby="current">
     <h2 id="current">Current work</h2>
-    <p class="current-lede">Projects I work on at Télécom Paris.</p>
-    <GroupProjects group="telecom" />
+    <p class="current-lede">{projectGroupText[researchGroup].lede}</p>
+    <GroupProjects group={researchGroup} />
   </section>
 
   <section class="section wrap" aria-labelledby="publications">

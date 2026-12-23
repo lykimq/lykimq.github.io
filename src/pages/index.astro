@@ -26,17 +26,17 @@ const areas = [
   {
     name: 'Embedded systems',
     text: 'Firmware for a battery-powered LoRaWAN sensor node (STM32WL, Zephyr) that reports temperature, humidity and battery level.',
-    href: pagePath('projects') + '#telecom',
+    href: pagePath('research') + '#current',
   },
   {
     name: 'Software archives',
     text: 'Rust tools on the Software Heritage graph, to mine the history of public source code.',
-    href: pagePath('projects') + '#telecom',
+    href: pagePath('research') + '#current',
   },
   {
     name: 'Developer infrastructure',
     text: 'Maintainer and developer of the bot that syncs Rocq Prover pull requests with GitLab CI.',
-    href: pagePath('projects') + '#telecom',
+    href: pagePath('research') + '#current',
   },
   {
     name: 'AI coding setup',
@@ -46,7 +46,7 @@ const areas = [
   {
     name: 'Multi-agent simulation',
     text: 'A research platform for multi-agent sheep herding, built to compare herding methods fairly and repeatably.',
-    href: pagePath('projects') + '#telecom',
+    href: pagePath('research') + '#current',
   },
   {
     name: 'Personal apps',
@@ -111,7 +111,10 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
   <section class="section wrap">
     <div class="head">
       <h2>Selected projects</h2>
-      <a class="meta" href={pagePath('projects')}>All projects →</a>
+      <p class="head-links">
+        <a class="meta" href={pagePath('research') + '#current'}>Current work →</a>
+        <a class="meta" href={pagePath('projects')}>Other projects →</a>
+      </p>
     </div>
     <ProjectGrid projects={featured} />
   </section>
@@ -178,4 +181,5 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
   .area-name::after { content: ' →'; font-family: var(--font-mono); font-size: 0.75em; color: var(--accent); }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
   .head h2 { margin: 0; }
+  .head-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; }
 </style>
