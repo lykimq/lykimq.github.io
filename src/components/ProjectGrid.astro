@@ -18,7 +18,12 @@ const { projects } = Astro.props;
       {data.role && <p class="role">{data.role}</p>}
       {data.status && <p class="role">{data.status}</p>}
       <p class="desc">{data.desc}</p>
-      {data.private && <p class="foot"><span class="tag private">private</span></p>}
+      {(data.private || data.pypi) && (
+        <p class="foot">
+          {data.private && <span class="tag private">private</span>}
+          {data.pypi && <a class="tag" href={`https://pypi.org/project/${data.pypi}/`}>PyPI ↗</a>}
+        </p>
+      )}
     </li>
   ))}
 </ul>

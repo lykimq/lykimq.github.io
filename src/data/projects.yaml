@@ -2,6 +2,7 @@
 # family: vitamin shows the project in the VITAMIN block. year: last active year.
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # status: release state of an app, such as its Google Play stage.
+# pypi: the package name on PyPI, shown as a link on the card.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -11,6 +12,7 @@
   languages: [Python]
   year: 2026
   repo: https://github.com/VITAMIN-organisation/vitamin-model-checker
+  pypi: vitamin-model-checker
   featured: true
   role: Main developer and admin
   desc: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
