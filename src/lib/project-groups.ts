@@ -32,6 +32,6 @@ export const projectGroupText: Record<ProjectGroup, { title: string; lede: strin
 
 // Projects of one family are shown together under the family name and its website.
 export const projectFamilies = {
-  vitamin: { name: 'VITAMIN', site: 'https://vitamin.r2.enst.fr/' },
+  vitamin: { name: 'VITAMIN', site: 'https://vitamin-organisation.github.io/website/' },
 } as const;
 export type ProjectFamily = keyof typeof projectFamilies;
