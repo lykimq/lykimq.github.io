@@ -101,7 +101,7 @@
   languages: [OCaml]
   year: 2024
   repo: https://gitlab.com/tezos/tezos
-  role: Core developer, then Marigold protocol team
+  role: Core developer, protocol teams of Nomadic Labs then Marigold
   desc: Node and protocol of the Tezos blockchain. Michelson tests and specification fixes, test migration to Tezt and Alcotezt, smart-rollup tooling.
 
 - id: kasa
