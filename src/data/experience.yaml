@@ -58,30 +58,6 @@
   workMode: On site
   summary: Static analysis of biological networks. Main developer of KaSa, the static analyser for Kappa rule-based models, in OCaml, with Jérôme Feret.
 
-- id: inria-deducteam
-  org: Inria, Deducteam
-  orgAbout: Inria team founded by Gilles Dowek that develops the Dedukti proof checker and works on sharing proofs between proof systems.
-  role: Visiting PhD student
-  start: 2014-01
-  end: 2014-03
-  place: Paris, France
-
-- id: ustc-yale
-  org: USTC-Yale Joint Research Center for High-Confidence Software
-  orgAbout: Joint research centre of the University of Science and Technology of China and Yale University on software that can be trusted.
-  role: Visiting PhD student
-  start: 2013-01
-  end: 2013-12
-  place: Suzhou, China
-
-- id: iscas
-  org: Institute of Software, Chinese Academy of Sciences
-  orgAbout: Computer science research institute of the Chinese Academy of Sciences, founded in 1985.
-  role: Visiting PhD student
-  start: 2012-01
-  end: 2012-12
-  place: Beijing, China
-
 - id: tsinghua
   org: Tsinghua University, LIAMA
   orgAbout: Tsinghua is a public research university in Beijing and one of the top-ranked universities in China. LIAMA is the Sino-French laboratory created in 1997 by Inria and the Chinese Academy of Sciences.

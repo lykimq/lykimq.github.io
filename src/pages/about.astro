@@ -8,8 +8,11 @@ import { byStartDesc, formatYearMonth, getDataCollection } from '../lib/content'
 import { collaboratorGroups, collaboratorGroupTitles } from '../lib/collaborator-groups';
 import { projectFamilies } from '../lib/project-groups';
 
-const period = (start: string, end: string | null) =>
-  `${formatYearMonth(start, '')} – ${formatYearMonth(end, 'present')}`;
+function period(start: string, end: string | null): string {
+  const from = formatYearMonth(start, '');
+  const to = formatYearMonth(end, 'present');
+  return from === to ? from : `${from} – ${to}`;
+}
 
 const experience: TimelineItem[] = byStartDesc(await getDataCollection('experience')).map(({ id, data }) => ({
   id,
@@ -30,6 +33,12 @@ const education: TimelineItem[] = byStartDesc(await getDataCollection('education
   subtitle: data.degree,
   period: period(data.start, data.end),
   body: data.note,
+  stages: data.stages.map((stage) => ({
+    title: stage.org,
+    about: stage.orgAbout,
+    place: stage.place,
+    period: period(stage.start, stage.end),
+  })),
 }));
 
 // The file loader does not check project ids, so a typo is caught here with the entry named.

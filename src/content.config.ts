@@ -36,6 +36,13 @@ const education = defineCollection({
     start: yearMonth,
     end: yearMonth,
     note: text.optional(),
+    stages: z.array(z.object({
+      org: z.string(),
+      orgAbout: text.optional(),
+      place: text,
+      start: yearMonth,
+      end: yearMonth,
+    })).default([]),
   }),
 });
 

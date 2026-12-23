@@ -6,7 +6,28 @@
   start: 2011-01
   end: 2014-10
   note: >-
-    Thesis "Automated verification of termination certificates", supervised by Frédéric Blanqui and Jean-François Monin. Carried out in several labs in China: Tsinghua University's LIAMA lab in Beijing, where it started right after my research internship there (2011); the Institute of Software of the Chinese Academy of Sciences in Beijing (2012); and the USTC-Yale centre in Suzhou (2013). It ended with a visit to Inria's Deducteam in Paris (2014).
+    Thesis "Automated verification of termination certificates", supervised by Frédéric Blanqui and Jean-François Monin.
+    Carried out in several labs in turn, starting at Tsinghua right after my research internship there.
+  stages:
+    - org: Tsinghua University, LIAMA
+      place: Beijing, China
+      start: 2011
+      end: 2011
+    - org: Institute of Software, Chinese Academy of Sciences
+      orgAbout: Computer science research institute of the Chinese Academy of Sciences, founded in 1985.
+      place: Beijing, China
+      start: 2012-01
+      end: 2012-12
+    - org: USTC-Yale Joint Research Center for High-Confidence Software
+      orgAbout: Joint research centre of the University of Science and Technology of China and Yale University on software that can be trusted.
+      place: Suzhou, China
+      start: 2013-01
+      end: 2013-12
+    - org: Inria, Deducteam
+      orgAbout: Inria team founded by Gilles Dowek that develops the Dedukti proof checker and works on sharing proofs between proof systems.
+      place: Paris, France
+      start: 2014-01
+      end: 2014-03
 
 - id: msc
   school: Université Bordeaux 1
