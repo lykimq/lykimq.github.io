@@ -1,81 +1,76 @@
-# People I have worked with, shown on the About page in this order. links: extra pages tied to the work.
-- id: feret
-  name: Jérôme Feret
-  url: https://www.di.ens.fr/~feret/
-  context:
-    en: Inria Antique team, ENS Paris; KaSa and static analysis of Kappa models.
-    vi: Nhóm Antique của Inria, ENS Paris; KaSa và phân tích tĩnh mô hình Kappa.
+# One entry per piece of shared work, shown on the About page by group (order in
+# src/lib/collaborator-groups.ts), in file order within a group.
+# projects: ids from projects.yaml, shown with their description and languages.
+# role: how we worked together, when no project says it. links: extra pages tied to the work.
 
-- id: blanqui
-  name: Frédéric Blanqui
-  url: https://blanqui.gitlabpages.inria.fr/
-  context:
-    en: Supervisor of my master internship and my PhD; Rainbow and CoLoR.
-    vi: Người hướng dẫn thực tập thạc sĩ và luận án tiến sĩ của tôi; Rainbow và CoLoR.
+# Télécom Paris
+- id: vitamin
+  group: telecom
+  people:
+    - { name: Vadim Malvone, url: 'https://vadimmalvone.github.io/offers.html' }
+    - { name: Angelo Ferrando, url: 'https://angeloferrando.github.io/website/' }
+  projects: [vitamin-model-checker, vitamin-workbench, vitamin-module-integrator, vitamin-benchmark]
 
-- id: monin
-  name: Jean-François Monin
-  url: https://www-verimag.imag.fr/~monin/
-  context:
-    en: Co-supervisor of my PhD.
-    vi: Đồng hướng dẫn luận án tiến sĩ của tôi.
+# Ada Diaconescu's https address fails its certificate check; the http one loads.
+- id: herdsim
+  group: telecom
+  people:
+    - { name: Ada Diaconescu, url: 'http://adadiaconescu.there-you-are.com/' }
+  projects: [herdsim]
 
-- id: malvone
-  name: Vadim Malvone
-  url: https://vadimmalvone.github.io/offers.html
-  context:
-    en: VITAMIN projects.
-    vi: Các dự án VITAMIN.
-
-- id: ferrando
-  name: Angelo Ferrando
-  url: https://angeloferrando.github.io/website/
-  context:
-    en: VITAMIN projects.
-    vi: Các dự án VITAMIN.
-
-# The https address fails its certificate check; the http one loads.
-- id: diaconescu
-  name: Ada Diaconescu
-  url: http://adadiaconescu.there-you-are.com/
-  context:
-    en: HerdSim.
-    vi: HerdSim.
-
-- id: zacchiroli
-  name: Stefano Zacchiroli
-  url: https://upsilon.cc/~zack/
-  context:
-    en: Software Heritage.
-    vi: Software Heritage.
+- id: software-heritage
+  group: telecom
+  people:
+    - { name: Stefano Zacchiroli, url: 'https://upsilon.cc/~zack/' }
+  projects: [swh-graph-libs, swh-repo-mining]
   links:
     - label:
-        en: my swh-graph-libs fork
-        vi: bản fork swh-graph-libs của tôi
-      url: https://gitlab.softwareheritage.org/lykimquyen/swh-graph-libs
+        en: Software Heritage
+        vi: Software Heritage
+      url: https://www.softwareheritage.org/
 
-- id: zimmermann
-  name: Théo Zimmermann
-  url: https://www.theozimmermann.net/en/
-  context:
-    en: Rocq bot.
-    vi: Rocq bot.
+- id: rocq-bot
+  group: telecom
+  people:
+    - { name: Théo Zimmermann, url: 'https://www.theozimmermann.net/en/' }
+  projects: [rocq-bot]
 
-- id: pautet
-  name: Laurent Pautet
-  url: https://aces.telecom-paris.fr/members/pautet-laurent/
-  context:
-    en: Smart Garden sensor.
-    vi: Cảm biến Smart Garden.
+- id: smart-garden
+  group: telecom
+  people:
+    - { name: Laurent Pautet, url: 'https://aces.telecom-paris.fr/members/pautet-laurent/' }
+    - { name: Samuel Tardieu, url: 'https://rfc1149.net/sam.html' }
+  projects: [smart-garden-sensor]
   links:
     - label:
         en: ACES theme, autonomous and energy-aware systems
         vi: chủ đề ACES, hệ tự hành và tiết kiệm năng lượng
       url: https://aces.telecom-paris.fr/themes/autonomous-and-energy-aware-systems/
 
-- id: tardieu
-  name: Samuel Tardieu
-  url: https://rfc1149.net/sam.html
-  context:
-    en: Smart Garden sensor.
-    vi: Cảm biến Smart Garden.
+# ENS Paris
+- id: kasa
+  group: ens
+  people:
+    - { name: Jérôme Feret, url: 'https://www.di.ens.fr/~feret/' }
+  role:
+    en: Inria Antique team, ENS Paris.
+    vi: Nhóm Antique của Inria, ENS Paris.
+  projects: [kasa]
+
+# Master internship and PhD
+- id: phd
+  group: phd
+  people:
+    - { name: Frédéric Blanqui, url: 'https://blanqui.gitlabpages.inria.fr/' }
+  role:
+    en: Supervisor of my master internship and my PhD.
+    vi: Người hướng dẫn thực tập thạc sĩ và luận án tiến sĩ của tôi.
+  projects: [rainbow, color]
+
+- id: phd-cosupervisor
+  group: phd
+  people:
+    - { name: Jean-François Monin, url: 'https://www-verimag.imag.fr/~monin/' }
+  role:
+    en: Co-supervisor of my PhD.
+    vi: Đồng hướng dẫn luận án tiến sĩ của tôi.

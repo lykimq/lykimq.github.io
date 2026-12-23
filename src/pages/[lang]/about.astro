@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProofTimeline, { type TimelineItem } from '../../components/ProofTimeline.astro';
 import ContactLinks from '../../components/ContactLinks.astro';
@@ -7,6 +7,8 @@ import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
 import PageHead from '../../components/PageHead.astro';
 import { langPaths, parseLang, translator } from '../../i18n/ui';
 import { byStartDesc, formatYearMonth } from '../../lib/content';
+import { collaboratorGroups } from '../../lib/collaborator-groups';
+import { projectFamilies } from '../../lib/project-groups';
 
 export const getStaticPaths = langPaths;
 
@@ -34,7 +36,27 @@ const education: TimelineItem[] = byStartDesc(await getCollection('education')).
   body: data.note?.[lang],
 }));
 
-const collaborators = await getCollection('collaborators');
+// The file loader does not check project ids, so a typo is caught here with the entry named.
+async function projectsOf(entry: CollectionEntry<'collaborators'>) {
+  const found = await getEntries(entry.data.projects);
+  const missing = entry.data.projects.filter((_, index) => !found[index]).map((ref) => ref.id);
+  if (missing.length > 0) {
+    throw new Error(`collaborators.yaml entry "${entry.id}" names unknown projects: ${missing.join(', ')}`);
+  }
+  return found.map((project) => project.data);
+}
+
+const collaborators = await Promise.all(
+  (await getCollection('collaborators')).map(async (entry) => {
+    const projects = await projectsOf(entry);
+    const families = [...new Set(projects.flatMap((project) => project.family ?? []))];
+    return { ...entry.data, projects, families: families.map((family) => projectFamilies[family]) };
+  }),
+);
+const collaboratorsByGroup = collaboratorGroups.map((group) => ({
+  group,
+  entries: collaborators.filter((entry) => entry.group === group),
+}));
 ---
 <Base lang={lang} title={t('about.title')}>
   <PageHead section="about" title={t('about.title')} lede={t('about.lede')} />
@@ -51,17 +73,38 @@ const collaborators = await getCollection('collaborators');
 
   <section class="section wrap" aria-labelledby="collaborators">
     <h2 id="collaborators">{t('about.collaborators')}</h2>
-    <ul class="people">
-      {collaborators.map(({ data }) => (
-        <li>
-          <a class="name" href={data.url}>{data.name}</a>
-          <span class="context">
-            {data.context[lang]}
-            {data.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
-          </span>
-        </li>
-      ))}
-    </ul>
+    {collaboratorsByGroup.map(({ group, entries }) => (
+      <>
+        <h3 class="people-group">{t(`about.collaborators.${group}`)}</h3>
+        <ul class="people">
+          {entries.map((entry) => (
+            <li>
+              <p class="names">
+                {entry.people.map((person) => <a class="name" href={person.url}>{person.name}</a>)}
+              </p>
+              <div class="work">
+                {entry.role && <p class="role">{entry.role[lang]}</p>}
+                {entry.projects.map((project) => (
+                  <p class="project">
+                    <span class="project-name">{project.repo ? <a href={project.repo}>{project.name}</a> : project.name}</span>
+                    <span class="meta">{project.languages.join(' · ')}</span>
+                    <span class="desc">{project.desc[lang]}</span>
+                  </p>
+                ))}
+                {entry.families.length + entry.links.length > 0 && (
+                  <p class="links">
+                    {entry.families.map((family) => (
+                      <a class="meta" href={family.site}>{family.name} · {t('projects.website')} ↗</a>
+                    ))}
+                    {entry.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </section>
 
   <section class="section wrap" aria-labelledby="languages">
@@ -77,14 +120,24 @@ const collaborators = await getCollection('collaborators');
 </Base>
 
 <style>
+  .people-group { margin: 1.8rem 0 0.4rem; }
   .people { list-style: none; margin: 0; padding: 0; }
   .people li {
     display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; align-items: baseline;
     padding-block: 0.7rem; border-bottom: 1px dashed var(--rule);
   }
+  .names { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
   .name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; text-decoration: none; }
   .name::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
-  .context { color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
+  .work p { margin: 0 0 0.5rem; }
+  .work p:last-child { margin-bottom: 0; }
+  .role { color: var(--ink-soft); }
+  .project { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; align-items: baseline; }
+  .project-name { font-weight: 600; }
+  .project-name a { text-decoration: none; }
+  .project-name a::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
+  .project .desc { flex-basis: 100%; color: var(--ink-soft); font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
   @media (max-width: 40rem) {
     .people li { grid-template-columns: 1fr; gap: 0.2rem; }
   }

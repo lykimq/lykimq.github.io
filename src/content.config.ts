@@ -1,6 +1,7 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { projectFamilies, projectGroups, type ProjectFamily } from './lib/project-groups';
+import { collaboratorGroups } from './lib/collaborator-groups';
 
 // Every visible sentence exists in both languages; a missing one fails the build.
 const text = z.object({ en: z.string().min(1), vi: z.string().min(1) });
@@ -72,9 +73,10 @@ const events = defineCollection({
 const collaborators = defineCollection({
   loader: yaml('collaborators'),
   schema: z.object({
-    name: z.string(),
-    url: z.string().url(),
-    context: text,
+    people: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1),
+    group: z.enum(collaboratorGroups),
+    role: text.optional(),
+    projects: z.array(reference('projects')).default([]),
     links: z.array(link).default([]),
   }),
 });
