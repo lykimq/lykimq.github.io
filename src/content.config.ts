@@ -108,6 +108,7 @@ const projects = defineCollection({
     role: text.optional(),
     status: text.optional(),
     languages: z.array(z.string()).min(1),
+    platform: z.string().optional(),
     year: z.number().int(),
     since: z.coerce.string().regex(/^\d{4}-\d{2}$/, 'since must be YYYY-MM').optional(),
     repo: z.string().url().optional(),

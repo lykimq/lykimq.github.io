@@ -1,6 +1,7 @@
 # group: one of projectGroups in src/lib/project-groups.ts, which also sets the page order.
 # family: one of projectFamilies in src/lib/project-groups.ts; the project shows in that family's block. year: last active year.
 # private: true shows the description only, with no link to the code. role: my part in a team project.
+# platform: what the code runs on, such as an RTOS; shown after the languages, not listed on Skills.
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
 # since: YYYY-MM start of an ongoing project; the card shows "start – present" and groups list them oldest first.
@@ -142,6 +143,7 @@
   group: telecom
   family: iot
   languages: [C]
+  platform: Zephyr RTOS
   year: 2026
   since: 2025-10
   private: true
