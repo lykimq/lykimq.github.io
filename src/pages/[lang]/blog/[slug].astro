@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../../layouts/Article.astro';
-import { langs, otherLang, sectionMark, translator, type Lang } from '../../../i18n/ui';
+import SectionIcon from '../../../components/SectionIcon.astro';
+import { langs, otherLang, translator, type Lang } from '../../../i18n/ui';
 import { entryPath, findBySlug, getBlogPosts, pagePath, type BlogPost } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -33,7 +34,7 @@ const altPath = translation ? pagePath(other, 'blog', slug) : pagePath(other, 'b
 const { Content } = await render(post);
 ---
 <Article lang={lang} {...post.data} altPath={altPath}>
-  <p slot="kicker" class="section-mark"><a href={pagePath(lang, 'blog')}>{sectionMark('blog')} {t('blog.title')}</a></p>
+  <p slot="kicker" class="section-mark"><a href={pagePath(lang, 'blog')}><SectionIcon section="blog" />{t('blog.title')}</a></p>
   <p slot="meta" class="meta extra">
     {post.data.tags.map((tag) => <a class="tag" href={pagePath(lang, 'blog', 'tags', tag)}>#{tag}</a>)}
     {translation ? <a href={altPath} hreflang={other}>{t('blog.otherLang')} →</a> : <span>{t('blog.onlyIn')}</span>}

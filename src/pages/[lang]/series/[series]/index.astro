@@ -2,7 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import DraftTag from '../../../../components/DraftTag.astro';
-import { langs, sectionMark, translator, type Lang } from '../../../../i18n/ui';
+import { langs, translator, type Lang } from '../../../../i18n/ui';
 import { entryPath, getSeriesWithParts, pagePath, type SeriesWithParts } from '../../../../lib/content';
 
 // Built in every language even before its first part, so the language switch never lands on a 404.
@@ -22,7 +22,8 @@ const t = translator(lang);
 ---
 <Base lang={lang} title={series.data.title[lang]} description={series.data.desc[lang]}>
   <PageHead
-    mark={`${sectionMark('series')} ${t('series.title')}`}
+    section="series"
+    mark={t('series.title')}
     markHref={pagePath(lang, 'series')}
     title={series.data.title[lang]}
     lede={series.data.desc[lang]}

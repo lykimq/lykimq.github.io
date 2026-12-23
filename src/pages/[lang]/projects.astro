@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import PageHead from '../../components/PageHead.astro';
 import { projectKinds } from '../../lib/project-kinds';
-import { langPaths, parseLang, sectionMark, translator } from '../../i18n/ui';
+import { langPaths, parseLang, translator } from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
 
@@ -16,7 +16,7 @@ const projects = (await getCollection('projects')).sort(
 const filters = (['all', ...projectKinds] as const).map((kind) => ({ kind, label: t(`projects.${kind}`) }));
 ---
 <Base lang={lang} title={t('projects.title')}>
-  <PageHead mark={sectionMark('projects')} title={t('projects.title')} lede={t('projects.lede')} />
+  <PageHead section="projects" title={t('projects.title')} lede={t('projects.lede')} />
 
   <section class="wrap">
     <div class="filters" role="group" aria-label={t('projects.title')} hidden>

@@ -2,7 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
 import PostList from '../../../../components/PostList.astro';
-import { langs, otherLang, sectionMark, translator, type Lang } from '../../../../i18n/ui';
+import { langs, otherLang, translator, type Lang } from '../../../../i18n/ui';
 import { getBlogPosts, pagePath, type BlogPost } from '../../../../lib/content';
 
 export async function getStaticPaths() {
@@ -30,7 +30,7 @@ const t = translator(lang);
 // The same tag may not exist in the other language, so the switch goes to its blog index.
 ---
 <Base lang={lang} title={`#${tag}`} altPath={pagePath(otherLang(lang), 'blog')}>
-  <PageHead mark={`${sectionMark('blog')} ${t('blog.title')}`} markHref={pagePath(lang, 'blog')} title={`${t('blog.tagged')} #${tag}`} />
+  <PageHead section="blog" mark={t('blog.title')} markHref={pagePath(lang, 'blog')} title={`${t('blog.tagged')} #${tag}`} />
   <section class="wrap">
     <PostList lang={lang} posts={posts} />
   </section>

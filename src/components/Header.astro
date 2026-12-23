@@ -1,6 +1,7 @@
 ---
 import { site } from '../site';
-import { languages, otherLang, sectionMark, sections, translator, type Lang } from '../i18n/ui';
+import SectionIcon from './SectionIcon.astro';
+import { languages, otherLang, sections, translator, type Lang } from '../i18n/ui';
 import { pagePath } from '../lib/content';
 
 interface Props {
@@ -30,7 +31,7 @@ const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
         {sections.map((section) => (
           <li>
             <a href={pagePath(lang, section.path)} aria-current={isCurrent(section.path) ? 'page' : undefined}>
-              <span class="num" aria-hidden="true">{sectionMark(section.path)}</span>{t(section.key)}
+              <SectionIcon section={section.path} />{t(section.key)}
             </a>
           </li>
         ))}
@@ -86,14 +87,16 @@ const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
 
   nav { margin-left: auto; }
   #nav-list { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
-  #nav-list a { text-decoration: none; font-size: 0.95rem; display: inline-flex; gap: 0.35rem; align-items: baseline; }
+  #nav-list a { text-decoration: none; font-size: 0.95rem; display: inline-flex; gap: 0.4rem; align-items: center; }
+  #nav-list a :global(.section-icon) { color: var(--muted); }
+  #nav-list a:hover :global(.section-icon),
+  #nav-list a[aria-current='page'] :global(.section-icon) { color: var(--accent); }
   #nav-list a[aria-current='page'] { color: var(--accent); }
   .menu-toggle {
     display: none; background: none; border: 0; padding: 0 0 0.6rem; cursor: pointer;
     color: var(--ink); font-family: var(--font-mono); font-size: 0.85rem;
   }
   .menu-toggle::before { content: '≡ '; color: var(--accent); }
-  .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
 
   .tools { display: flex; align-items: center; gap: 0.8rem; }
   .lang { font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-bottom: 1.5px solid var(--accent); }

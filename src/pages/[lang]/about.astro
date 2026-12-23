@@ -5,7 +5,7 @@ import ProofTimeline, { type TimelineItem } from '../../components/ProofTimeline
 import ContactLinks from '../../components/ContactLinks.astro';
 import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
 import PageHead from '../../components/PageHead.astro';
-import { langPaths, parseLang, sectionMark, translator } from '../../i18n/ui';
+import { langPaths, parseLang, translator } from '../../i18n/ui';
 import { byStartDesc, formatYearMonth } from '../../lib/content';
 
 export const getStaticPaths = langPaths;
@@ -35,7 +35,7 @@ const education: TimelineItem[] = byStartDesc(await getCollection('education')).
 }));
 ---
 <Base lang={lang} title={t('about.title')}>
-  <PageHead mark={sectionMark('about')} title={t('about.title')} lede={t('about.lede')} />
+  <PageHead section="about" title={t('about.title')} lede={t('about.lede')} />
 
   <section class="section wrap" aria-labelledby="experience">
     <h2 id="experience">{t('about.experience')}</h2>

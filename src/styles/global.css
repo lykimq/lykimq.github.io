@@ -112,7 +112,10 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.88em; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.section-mark { display: flex; align-items: center; gap: 0.5em; }
+.section-mark a { display: inline-flex; align-items: center; gap: 0.5em; }
 .section-mark a { text-decoration: none; }
+.section-mark .section-icon { font-size: 1.25em; }
 
 /* Placeholder text for a list with nothing in it yet. */
 .empty { color: var(--muted); font-style: italic; }

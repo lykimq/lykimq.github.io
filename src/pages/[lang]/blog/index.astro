@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import PostList from '../../../components/PostList.astro';
-import { langPaths, parseLang, sectionMark, translator } from '../../../i18n/ui';
+import { langPaths, parseLang, translator } from '../../../i18n/ui';
 import { getBlogPosts, pagePath, rssPath } from '../../../lib/content';
 
 export const getStaticPaths = langPaths;
@@ -13,7 +13,7 @@ const posts = await getBlogPosts(lang);
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
 ---
 <Base lang={lang} title={t('blog.title')}>
-  <PageHead mark={sectionMark('blog')} title={t('blog.title')} lede={t('blog.lede')}>
+  <PageHead section="blog" title={t('blog.title')} lede={t('blog.lede')}>
     <p><a class="meta" href={rssPath(lang)}>RSS</a></p>
   </PageHead>
   <section class="wrap">

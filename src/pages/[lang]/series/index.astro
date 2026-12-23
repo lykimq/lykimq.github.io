@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
-import { langPaths, parseLang, sectionMark, translator } from '../../../i18n/ui';
+import { langPaths, parseLang, translator } from '../../../i18n/ui';
 import { getSeriesWithParts, pagePath } from '../../../lib/content';
 
 export const getStaticPaths = langPaths;
@@ -11,7 +11,7 @@ const t = translator(lang);
 const published = (await getSeriesWithParts(lang)).filter(({ parts }) => parts.length > 0);
 ---
 <Base lang={lang} title={t('series.title')}>
-  <PageHead mark={sectionMark('series')} title={t('series.title')} lede={t('series.lede')} />
+  <PageHead section="series" title={t('series.title')} lede={t('series.lede')} />
   <section class="wrap">
     {published.length === 0 && <p class="empty">{t('series.empty')}</p>}
     <ul class="series">

@@ -162,7 +162,7 @@ export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'vi' : 'en';
 }
 
-/** Main sections in menu order; the position gives each page its § mark. */
+/** Main sections in menu order; SectionIcon draws one icon per path. */
 export const sections = [
   { key: 'nav.about', path: 'about' },
   { key: 'nav.research', path: 'research' },
@@ -172,10 +172,6 @@ export const sections = [
 ] as const satisfies readonly { key: UiKey; path: string }[];
 
 export type SectionPath = (typeof sections)[number]['path'];
-
-export function sectionMark(path: SectionPath): string {
-  return `§${sections.findIndex((section) => section.path === path) + 1}`;
-}
 
 /** getStaticPaths for a page that exists once per language. */
 export function langPaths() {
