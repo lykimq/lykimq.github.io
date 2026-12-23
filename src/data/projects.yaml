@@ -138,7 +138,7 @@
   desc: Offline Android Bible reader with study data, backed by a SQLite database built in Python.
 
 - id: french-nationality
-  name: Naturalisation Test Civique
+  name: French Nationality Questions
   group: mobile
   status: Preparing for Google Play release
   languages: [TypeScript]
