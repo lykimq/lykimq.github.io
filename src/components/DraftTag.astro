@@ -1,11 +1,8 @@
 ---
-import { translator, type Lang } from '../i18n/ui';
-
 interface Props {
-  lang: Lang;
   isDraft: boolean;
 }
 
-const { lang, isDraft } = Astro.props;
+const { isDraft } = Astro.props;
 ---
-{isDraft && <span class="tag">{translator(lang)('post.draft')}</span>}
+{isDraft && <span class="tag">draft</span>}

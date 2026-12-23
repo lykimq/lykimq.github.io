@@ -11,12 +11,8 @@
   year: 2026
   repo: https://github.com/VITAMIN-organisation/vitamin-model-checker
   featured: true
-  role:
-    en: Main developer and admin
-    vi: Lập trình viên chính và quản trị
-  desc:
-    en: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
-    vi: Thư viện Python kiểm chứng mô hình cho hệ đa tác tử với CTL, ATL, LTL và các logic liên quan.
+  role: Main developer and admin
+  desc: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
 
 - id: vitamin-workbench
   name: VITAMIN Workbench
@@ -26,12 +22,8 @@
   year: 2026
   private: true
   featured: true
-  role:
-    en: Main developer and admin
-    vi: Lập trình viên chính và quản trị
-  desc:
-    en: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
-    vi: Ứng dụng web để định nghĩa mô hình đa tác tử, viết công thức logic thời gian và chạy bộ kiểm chứng VITAMIN (giao diện React, backend FastAPI).
+  role: Main developer and admin
+  desc: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
 
 - id: vitamin-module-integrator
   name: VITAMIN Module Integrator
@@ -40,12 +32,8 @@
   languages: [Python, TypeScript]
   year: 2026
   private: true
-  role:
-    en: Main developer and admin
-    vi: Lập trình viên chính và quản trị
-  desc:
-    en: Tool that validates a new logic module (parser, checker, examples, tests) and wires it into the VITAMIN model checker.
-    vi: Công cụ kiểm tra một module logic mới (parser, bộ kiểm chứng, ví dụ, test) và gắn nó vào bộ kiểm chứng VITAMIN.
+  role: Main developer and admin
+  desc: Tool that validates a new logic module (parser, checker, examples, tests) and wires it into the VITAMIN model checker.
 
 - id: vitamin-benchmark
   name: VITAMIN Benchmark
@@ -54,12 +42,8 @@
   languages: [Python]
   year: 2026
   private: true
-  role:
-    en: Main developer and admin
-    vi: Lập trình viên chính và quản trị
-  desc:
-    en: Runs fixed model-checking cases and times each call, to see whether a new checker version changed the runtime.
-    vi: Chạy các bài kiểm chứng cố định và đo thời gian từng lần gọi, để biết phiên bản mới của bộ kiểm chứng có làm thay đổi thời gian chạy không.
+  role: Main developer and admin
+  desc: Runs fixed model-checking cases and times each call, to see whether a new checker version changed the runtime.
 
 - id: herdsim
   name: HerdSim
@@ -68,9 +52,7 @@
   year: 2026
   repo: https://github.com/lykimq/HerdSim
   featured: true
-  desc:
-    en: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods.
-    vi: Nền tảng nghiên cứu lùa đàn cừu đa tác tử, giúp so sánh các phương pháp một cách công bằng và lặp lại được.
+  desc: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods.
 
 - id: rocq-bot
   name: Rocq bot
@@ -78,12 +60,8 @@
   languages: [OCaml]
   year: 2026
   repo: https://github.com/rocq-prover/bot
-  role:
-    en: Maintainer
-    vi: Người bảo trì
-  desc:
-    en: Bot used in the development of the Rocq Prover; it syncs GitHub pull requests to GitLab branches and reports CI results.
-    vi: Bot dùng trong quá trình phát triển Rocq Prover; đồng bộ pull request GitHub sang nhánh GitLab và báo lại kết quả CI.
+  role: Maintainer
+  desc: Bot used in the development of the Rocq Prover; it syncs GitHub pull requests to GitLab branches and reports CI results.
 
 - id: swh-graph-libs
   name: swh-graph-libs
@@ -91,12 +69,8 @@
   languages: [Rust]
   year: 2026
   repo: https://gitlab.softwareheritage.org/swh/devel/swh-graph-libs
-  role:
-    en: Developer
-    vi: Lập trình viên
-  desc:
-    en: Rust libraries around swh-graph, the compressed graph of the Software Heritage archive.
-    vi: Các thư viện Rust xoay quanh swh-graph, đồ thị nén của kho lưu trữ Software Heritage.
+  role: Developer
+  desc: Rust libraries around swh-graph, the compressed graph of the Software Heritage archive.
 
 - id: swh-repo-mining
   name: swh-repo-mining
@@ -104,12 +78,8 @@
   languages: [Rust]
   year: 2026
   repo: https://gitlab.com/zacchiro/swh-repo-mining
-  role:
-    en: Developer
-    vi: Lập trình viên
-  desc:
-    en: Repository mining tools that run on the Software Heritage archive through the swh-graph API.
-    vi: Bộ công cụ khai phá kho mã chạy trên kho lưu trữ Software Heritage qua API của swh-graph.
+  role: Developer
+  desc: Repository mining tools that run on the Software Heritage archive through the swh-graph API.
 
 - id: smart-garden-sensor
   name: Smart Garden sensor
@@ -117,12 +87,8 @@
   languages: [C]
   year: 2026
   private: true
-  role:
-    en: Developer
-    vi: Lập trình viên
-  desc:
-    en: Battery-powered LoRaWAN sensor node (STM32WL, Zephyr) that reports temperature, humidity and battery level.
-    vi: Nút cảm biến LoRaWAN chạy pin (STM32WL, Zephyr), gửi nhiệt độ, độ ẩm và mức pin.
+  role: Developer
+  desc: Battery-powered LoRaWAN sensor node (STM32WL, Zephyr) that reports temperature, humidity and battery level.
 
 # Past research
 - id: kasa
@@ -131,9 +97,7 @@
   languages: [OCaml]
   year: 2017
   repo: https://github.com/Kappa-Dev/KaSim
-  desc:
-    en: Static analyser for Kappa rule-based models of biological systems, part of the Kappa platform.
-    vi: Bộ phân tích tĩnh cho mô hình sinh học dựa trên luật Kappa, thuộc nền tảng Kappa.
+  desc: Static analyser for Kappa rule-based models of biological systems, part of the Kappa platform.
 
 - id: rainbow
   name: Rainbow
@@ -141,9 +105,7 @@
   languages: [OCaml, Coq]
   year: 2014
   repo: https://github.com/fblanqui/rainbow
-  desc:
-    en: Verifier of termination certificates, an OCaml program extracted from Coq proofs.
-    vi: Bộ kiểm tra chứng chỉ dừng, chương trình OCaml được trích xuất từ chứng minh Coq.
+  desc: Verifier of termination certificates, an OCaml program extracted from Coq proofs.
 
 - id: color
   name: CoLoR
@@ -151,9 +113,7 @@
   languages: [Coq]
   year: 2014
   repo: https://github.com/fblanqui/color
-  desc:
-    en: Coq library on rewriting theory and termination.
-    vi: Thư viện Coq về lý thuyết viết lại và tính dừng.
+  desc: Coq library on rewriting theory and termination.
 
 # Mobile apps
 - id: bible-daily
@@ -162,9 +122,7 @@
   languages: [Kotlin, Python]
   year: 2026
   private: true
-  desc:
-    en: Offline Android Bible reader with study data, backed by a SQLite database built in Python.
-    vi: Ứng dụng Android đọc Kinh Thánh offline kèm dữ liệu nghiên cứu, dùng cơ sở dữ liệu SQLite tạo bằng Python.
+  desc: Offline Android Bible reader with study data, backed by a SQLite database built in Python.
 
 - id: french-nationality
   name: Naturalisation Test Civique
@@ -172,9 +130,7 @@
   languages: [TypeScript]
   year: 2026
   repo: https://github.com/lykimq/French_nationality_questions
-  desc:
-    en: React Native app to prepare the French citizenship civic test, with exam simulation, flash cards and progress tracking.
-    vi: Ứng dụng React Native ôn thi kiểm tra công dân khi nhập quốc tịch Pháp, có thi thử, thẻ ghi nhớ và theo dõi tiến độ.
+  desc: React Native app to prepare the French citizenship civic test, with exam simulation, flash cards and progress tracking.
 
 - id: moneywise
   name: MoneyWise
@@ -182,9 +138,7 @@
   languages: [TypeScript]
   year: 2025
   repo: https://github.com/lykimq/MoneyWise
-  desc:
-    en: Local-first, offline money manager for Android and iOS (React Native, Expo) with budgets, savings goals and multi-currency support.
-    vi: Ứng dụng quản lý chi tiêu ưu tiên dữ liệu cục bộ, chạy offline trên Android và iOS (React Native, Expo), có ngân sách, mục tiêu tiết kiệm và nhiều loại tiền tệ.
+  desc: Local-first, offline money manager for Android and iOS (React Native, Expo) with budgets, savings goals and multi-currency support.
 
 # Web, desktop and games
 - id: manage-expense-urweb
@@ -193,9 +147,7 @@
   languages: [Ur/Web]
   year: 2026
   repo: https://github.com/lykimq/manage-expense-urweb
-  desc:
-    en: Expense approval workflow demo with typed forms and SQL, server-side authorization and an audit trail (Ur/Web, PostgreSQL).
-    vi: Bản demo quy trình duyệt chi phí với form và SQL có kiểu, phân quyền phía server và nhật ký kiểm toán (Ur/Web, PostgreSQL).
+  desc: Expense approval workflow demo with typed forms and SQL, server-side authorization and an audit trail (Ur/Web, PostgreSQL).
 
 - id: global-price-index
   name: BTC/USDT Global Price Index
@@ -203,9 +155,7 @@
   languages: [Rust]
   year: 2025
   repo: https://github.com/lykimq/Global-Price-Index
-  desc:
-    en: Real-time BTC/USDT price index aggregated from Binance, Kraken and Huobi order books (Rust, Actix Web).
-    vi: Chỉ số giá BTC/USDT thời gian thực, tổng hợp từ sổ lệnh của Binance, Kraken và Huobi (Rust, Actix Web).
+  desc: Real-time BTC/USDT price index aggregated from Binance, Kraken and Huobi order books (Rust, Actix Web).
 
 - id: sudoku-ocaml
   name: Sudoku OCaml
@@ -213,9 +163,7 @@
   languages: [OCaml]
   year: 2026
   repo: https://github.com/lykimq/Sudoku_OCaml
-  desc:
-    en: Sudoku game in OCaml with a GTK3 interface (LablGtk3, Cairo).
-    vi: Trò chơi Sudoku bằng OCaml với giao diện GTK3 (LablGtk3, Cairo).
+  desc: Sudoku game in OCaml with a GTK3 interface (LablGtk3, Cairo).
 
 - id: rust-2048
   name: Rust 2048
@@ -223,9 +171,7 @@
   languages: [Rust]
   year: 2025
   repo: https://github.com/lykimq/Rust_2048_game
-  desc:
-    en: The 2048 sliding-tile puzzle written in Rust.
-    vi: Trò chơi trượt ô 2048 viết bằng Rust.
+  desc: The 2048 sliding-tile puzzle written in Rust.
 
 # Libraries and algorithms
 - id: ocaml-domain-pipeline
@@ -235,9 +181,7 @@
   year: 2025
   repo: https://github.com/lykimq/ocaml-domain-pipeline
   featured: true
-  desc:
-    en: Domain-parallel pipeline framework for OCaml 5 with bounded queues, cooperative cancellation and structured error propagation.
-    vi: Khung pipeline song song theo domain cho OCaml 5, có hàng đợi giới hạn, hủy hợp tác và lan truyền lỗi có cấu trúc.
+  desc: Domain-parallel pipeline framework for OCaml 5 with bounded queues, cooperative cancellation and structured error propagation.
 
 - id: web-crawler
   name: web_crawler
@@ -245,9 +189,7 @@
   languages: [OCaml]
   year: 2026
   repo: https://github.com/lykimq/web_crawler
-  desc:
-    en: Web crawler that handles I/O through OCaml 5 algebraic effects.
-    vi: Trình thu thập web xử lý I/O bằng hiệu ứng đại số (algebraic effects) của OCaml 5.
+  desc: Web crawler that handles I/O through OCaml 5 algebraic effects.
 
 - id: mempool-ocaml
   name: mempool_OCaml
@@ -255,9 +197,7 @@
   languages: [OCaml]
   year: 2025
   repo: https://github.com/lykimq/mempool_OCaml
-  desc:
-    en: Mempool for blockchain transactions in OCaml.
-    vi: Mempool cho giao dịch blockchain viết bằng OCaml.
+  desc: Mempool for blockchain transactions in OCaml.
 
 - id: dex-platform
   name: DEX platform
@@ -265,9 +205,7 @@
   languages: [Markdown]
   year: 2025
   repo: https://github.com/lykimq/DEX_platform
-  desc:
-    en: Design notes and technical specification for a decentralized exchange with AMM and cross-chain support.
-    vi: Ghi chú thiết kế và đặc tả kỹ thuật cho một sàn giao dịch phi tập trung có AMM và hỗ trợ nhiều chuỗi.
+  desc: Design notes and technical specification for a decentralized exchange with AMM and cross-chain support.
 
 - id: claude-config
   name: claude-config
@@ -275,9 +213,7 @@
   languages: [Python]
   year: 2026
   repo: https://github.com/lykimq/claude-config
-  desc:
-    en: Claude Code setup with read-only review agents, verification skills and git-safety hooks.
-    vi: Cấu hình Claude Code gồm các agent review chỉ đọc, skill kiểm tra và hook an toàn cho git.
+  desc: Claude Code setup with read-only review agents, verification skills and git-safety hooks.
 
 # Learning languages
 - id: mini-chain
@@ -286,9 +222,7 @@
   languages: [Go]
   year: 2025
   repo: https://github.com/lykimq/mini_chain
-  desc:
-    en: Small blockchain in Go, written to learn how one works.
-    vi: Blockchain nhỏ viết bằng Go để học cách một blockchain hoạt động.
+  desc: Small blockchain in Go, written to learn how one works.
 
 - id: tcp-chat
   name: TCP_Chat
@@ -296,9 +230,7 @@
   languages: [OCaml]
   year: 2025
   repo: https://github.com/lykimq/TCP_Chat
-  desc:
-    en: Simple TCP chat server and client in OCaml.
-    vi: Server và client chat TCP đơn giản bằng OCaml.
+  desc: Simple TCP chat server and client in OCaml.
 
 - id: ocaml-dsa
   name: OCaml DSA
@@ -306,9 +238,7 @@
   languages: [OCaml]
   year: 2025
   repo: https://github.com/lykimq/OCaml_DSA
-  desc:
-    en: Data structures and algorithms in OCaml, written in a functional, type-safe style.
-    vi: Cấu trúc dữ liệu và giải thuật bằng OCaml, viết theo phong cách hàm và an toàn kiểu.
+  desc: Data structures and algorithms in OCaml, written in a functional, type-safe style.
 
 - id: learning-ocaml
   name: learning_ocaml
@@ -316,9 +246,7 @@
   languages: [OCaml]
   year: 2025
   repo: https://github.com/lykimq/learning_ocaml
-  desc:
-    en: OCaml course notes and exercises, from the basics to advanced topics.
-    vi: Ghi chú và bài tập học OCaml, từ cơ bản đến nâng cao.
+  desc: OCaml course notes and exercises, from the basics to advanced topics.
 
 - id: rust-by-examples
   name: rust_by_examples
@@ -326,9 +254,7 @@
   languages: [Rust]
   year: 2022
   repo: https://github.com/lykimq/rust_by_examples
-  desc:
-    en: Notes and exercises while working through Rust by Example.
-    vi: Ghi chú và bài tập khi học theo Rust by Example.
+  desc: Notes and exercises while working through Rust by Example.
 
 - id: cs-knowledge
   name: Computer Science Knowledge
@@ -336,6 +262,4 @@
   languages: [Markdown]
   year: 2026
   repo: https://github.com/lykimq/Computer-Science-Knowlege
-  desc:
-    en: Notes on theorem-proving languages, data structures and algorithms, and AI engineering.
-    vi: Ghi chú về ngôn ngữ chứng minh định lý, cấu trúc dữ liệu và giải thuật, và kỹ thuật AI.
+  desc: Notes on theorem-proving languages, data structures and algorithms, and AI engineering.

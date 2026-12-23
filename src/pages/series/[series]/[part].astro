@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Article from '../../../layouts/Article.astro';
+import { entryPath, getSeriesWithParts, pagePath, type SeriesInfo, type SeriesPart } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getSeriesWithParts()).flatMap(({ series, parts }) =>
+    parts.map((part, index) => ({
+      params: { series: series.id, part: entryPath(part.id).slug },
+      props: { series, part, previous: parts[index - 1], next: parts[index + 1] },
+    })),
+  );
+}
+
+interface Props {
+  series: SeriesInfo;
+  part: SeriesPart;
+  previous?: SeriesPart;
+  next?: SeriesPart;
+}
+
+const { series, part, previous, next } = Astro.props;
+const partUrl = (entry: SeriesPart) => pagePath('series', series.id, entryPath(entry.id).slug);
+const { Content } = await render(part);
+---
+<Article {...part.data}>
+  <p slot="kicker" class="section-mark">
+    <a href={pagePath('series', series.id)}>{series.data.title}</a>
+  </p>
+  <Content />
+  <nav slot="after" class="pager" aria-label="Contents">
+    {previous ? <a href={partUrl(previous)}><span class="meta">← Previous</span>{previous.data.title}</a> : <span />}
+    {next ? <a class="next" href={partUrl(next)}><span class="meta">Next →</span>{next.data.title}</a> : <span />}
+  </nav>
+</Article>
+
+<style>
+  .pager {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    max-width: var(--measure); margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  }
+  .pager a { display: grid; gap: 0.2rem; text-decoration: none; font-family: var(--font-display); font-size: 1.1rem; }
+  .pager a:hover { color: var(--accent); }
+  .next { text-align: right; }
+</style>

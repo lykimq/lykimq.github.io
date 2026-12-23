@@ -17,5 +17,3 @@ let rec length = function
   | [] -> 0
   | _ :: rest -> 1 + length rest
 ```
-
-> The Vietnamese version of this post lives at `src/content/blog/vi/hello-world.md`. Same file name, so the two are linked.

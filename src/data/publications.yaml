@@ -13,7 +13,7 @@
   year: 2017
   kind: paper
   links:
-    - label: { en: Paper page, vi: Trang bài báo }
+    - label: Paper page
       url: http://www.di.ens.fr/~feret/CMSB2017-tool-paper/
 
 - id: cmsb2016-local-traces
@@ -23,7 +23,7 @@
   year: 2016
   kind: paper
   links:
-    - label: { en: Paper page, vi: Trang bài báo }
+    - label: Paper page
       url: http://www.di.ens.fr/~feret/publications/cmsb2016.shtml
 
 - id: sasb2016-reachability
@@ -33,7 +33,7 @@
   year: 2016
   kind: paper
   links:
-    - label: { en: Paper page, vi: Trang bài báo }
+    - label: Paper page
       url: http://www.di.ens.fr/~feret/publications/sasb2016.shtml
 
 - id: phd-thesis
@@ -43,7 +43,7 @@
   year: 2014
   kind: thesis
   links:
-    - label: { en: PDF, vi: PDF }
+    - label: PDF
       url: /files/papers/2014-phd-thesis.pdf
 
 - id: hanoi2012
@@ -53,7 +53,7 @@
   year: 2012
   kind: paper
   links:
-    - label: { en: PDF, vi: PDF }
+    - label: PDF
       url: /files/papers/2012-termination-certificates-note.pdf
 
 - id: internship-2010
@@ -63,7 +63,7 @@
   year: 2010
   kind: report
   links:
-    - label: { en: PDF, vi: PDF }
+    - label: PDF
       url: /files/papers/2010-internship-polynomial-interpretations.pdf
 
 - id: internship-2009
@@ -73,5 +73,5 @@
   year: 2009
   kind: report
   links:
-    - label: { en: PDF, vi: PDF }
+    - label: PDF
       url: /files/papers/2009-internship-3d-geometric-routing.pdf

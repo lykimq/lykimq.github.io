@@ -1,22 +1,20 @@
 ---
 import DraftTag from './DraftTag.astro';
 import { entryPath, formatDate, pagePath, type BlogPost } from '../lib/content';
-import type { Lang } from '../i18n/ui';
 
 interface Props {
-  lang: Lang;
   posts: BlogPost[];
 }
 
-const { lang, posts } = Astro.props;
+const { posts } = Astro.props;
 ---
 <ul class="posts">
   {posts.map((post) => (
     <li>
-      <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+      <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       <div>
-        <a class="title" href={pagePath(lang, 'blog', entryPath(post.id).slug)}>{post.data.title}</a>
-        <DraftTag lang={lang} isDraft={post.data.draft} />
+        <a class="title" href={pagePath('blog', entryPath(post.id).slug)}>{post.data.title}</a>
+        <DraftTag isDraft={post.data.draft} />
         <p>{post.data.description}</p>
       </div>
     </li>

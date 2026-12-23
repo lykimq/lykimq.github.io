@@ -1,15 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import ProjectGrid from '../../components/ProjectGrid.astro';
-import PageHead from '../../components/PageHead.astro';
-import { projectFamilies, projectGroups, type ProjectFamily } from '../../lib/project-groups';
-import { langPaths, parseLang, translator } from '../../i18n/ui';
+import Base from '../layouts/Base.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import PageHead from '../components/PageHead.astro';
+import { projectFamilies, projectGroups, projectGroupText, type ProjectFamily } from '../lib/project-groups';
 
-export const getStaticPaths = langPaths;
-
-const lang = parseLang(Astro.params.lang);
-const t = translator(lang);
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
 );
@@ -27,23 +22,27 @@ const groups = projectGroups.map((group) => {
   };
 });
 ---
-<Base lang={lang} title={t('projects.title')}>
-  <PageHead section="projects" title={t('projects.title')} lede={t('projects.lede')} />
+<Base title="Projects">
+  <PageHead
+    section="projects"
+    title="Projects"
+    lede="Research tools from my work at Télécom Paris and before, apps, libraries and the code I write to learn. Private ones have a description but no link."
+  />
 
   {groups.map(({ group, families, rest }) => (
     <section class="section wrap" aria-labelledby={group}>
-      <h2 id={group}>{t(`projects.${group}`)}</h2>
-      <p class="group-lede">{t(`projects.${group}.lede`)}</p>
+      <h2 id={group}>{projectGroupText[group].title}</h2>
+      <p class="group-lede">{projectGroupText[group].lede}</p>
       {families.map(({ family, projects }) => (
         <div class="family">
           <h3>
             {projectFamilies[family].name}
-            <a class="meta" href={projectFamilies[family].site}>{t('projects.website')} ↗</a>
+            <a class="meta" href={projectFamilies[family].site}>Website ↗</a>
           </h3>
-          <ProjectGrid lang={lang} projects={projects} />
+          <ProjectGrid projects={projects} />
         </div>
       ))}
-      {rest.length > 0 && <ProjectGrid lang={lang} projects={rest} />}
+      {rest.length > 0 && <ProjectGrid projects={rest} />}
     </section>
   ))}
 </Base>

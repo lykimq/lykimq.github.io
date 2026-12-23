@@ -3,8 +3,8 @@ import { file, glob } from 'astro/loaders';
 import { projectFamilies, projectGroups, type ProjectFamily } from './lib/project-groups';
 import { collaboratorGroups } from './lib/collaborator-groups';
 
-// Every visible sentence exists in both languages; a missing one fails the build.
-const text = z.object({ en: z.string().min(1), vi: z.string().min(1) });
+// An empty visible sentence is a data mistake, so it fails the build.
+const text = z.string().min(1);
 // YAML reads a bare 2008 as a number, so coerce before checking the format.
 const yearMonth = z.coerce.string().regex(/^\d{4}(-\d{2})?$/, 'use YYYY or YYYY-MM');
 const link = z.object({ label: text, url: z.string() });
@@ -106,20 +106,20 @@ const post = z.object({
   title: z.string(),
   description: z.string(),
   date: z.coerce.date(),
-  // Tags become URLs (/en/blog/tags/<tag>/), so they are lowercase words joined by dashes.
+  // Tags become URLs (/blog/tags/<tag>/), so they are lowercase words joined by dashes.
   tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'tags are lowercase-with-dashes')).default([]),
   draft: z.boolean().default(false),
 });
 
-// Files live at blog/<lang>/<slug>.md; the same slug in both folders links the two translations.
+// Files live at blog/<slug>.md.
 const blog = defineCollection({
-  loader: glob({ pattern: '*/*.md', base: 'src/content/blog' }),
+  loader: glob({ pattern: '*.md', base: 'src/content/blog' }),
   schema: post,
 });
 
-// Files live at series/<series-id>/<lang>/<NN-slug>.md; NN sets the reading order.
+// Files live at series/<series-id>/<NN-slug>.md; NN sets the reading order.
 const series = defineCollection({
-  loader: glob({ pattern: '*/*/*.md', base: 'src/content/series' }),
+  loader: glob({ pattern: '*/*.md', base: 'src/content/series' }),
   schema: post,
 });
 

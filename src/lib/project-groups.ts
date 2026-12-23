@@ -2,6 +2,24 @@
 export const projectGroups = ['telecom', 'past-research', 'mobile', 'apps', 'libraries', 'learning'] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
+export const projectGroupText: Record<ProjectGroup, { title: string; lede: string }> = {
+  telecom: {
+    title: 'Télécom Paris',
+    lede: 'Tools I work on in the ACES team: model checking for multi-agent systems, simulation, proof-assistant infrastructure, Software Heritage and IoT.',
+  },
+  'past-research': {
+    title: 'Past research',
+    lede: 'KaSa from my time at Inria and ENS Paris; Rainbow and CoLoR from my master internship and PhD.',
+  },
+  mobile: { title: 'Mobile apps', lede: 'Offline-first apps for Android and iOS.' },
+  apps: { title: 'Web, desktop and games', lede: 'Web services, desktop programs and small games.' },
+  libraries: { title: 'Libraries and algorithms', lede: 'Reusable code, concurrency and systems designs.' },
+  learning: {
+    title: 'Learning languages',
+    lede: 'Exercises and small programs written while learning a language or a field.',
+  },
+};
+
 // Projects of one family are shown together under the family name and its website.
 export const projectFamilies = {
   vitamin: { name: 'VITAMIN', site: 'https://vitamin.r2.enst.fr/' },

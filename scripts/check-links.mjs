@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const DIST = 'dist';
 const SITE = 'https://lykimq.github.io';
-// Site-relative links, plus absolute ones to the site itself (canonical, hreflang alternates).
+// Site-relative links, plus absolute ones to the site itself (canonical, og:url).
 const LINK_PATTERN = new RegExp(`(?:href|src)="(?:${SITE.replace(/\./g, '\\.')})?(/[^"#?]*)`, 'g');
 
 function htmlFiles(dir) {

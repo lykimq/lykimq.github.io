@@ -1,39 +1,34 @@
 ---
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import ProofTimeline, { type TimelineItem } from '../../components/ProofTimeline.astro';
-import ContactLinks from '../../components/ContactLinks.astro';
-import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
-import PageHead from '../../components/PageHead.astro';
-import { langPaths, parseLang, translator } from '../../i18n/ui';
-import { byStartDesc, formatYearMonth } from '../../lib/content';
-import { collaboratorGroups } from '../../lib/collaborator-groups';
-import { projectFamilies } from '../../lib/project-groups';
+import Base from '../layouts/Base.astro';
+import ProofTimeline, { type TimelineItem } from '../components/ProofTimeline.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import WorkplaceAddress from '../components/WorkplaceAddress.astro';
+import PageHead from '../components/PageHead.astro';
+import { byStartDesc, formatYearMonth } from '../lib/content';
+import { collaboratorGroups, collaboratorGroupTitles } from '../lib/collaborator-groups';
+import { projectFamilies } from '../lib/project-groups';
 
-export const getStaticPaths = langPaths;
-
-const lang = parseLang(Astro.params.lang);
-const t = translator(lang);
 const period = (start: string, end: string | null) =>
-  `${formatYearMonth(start, lang, '')} – ${formatYearMonth(end, lang, t('about.present'))}`;
+  `${formatYearMonth(start, '')} – ${formatYearMonth(end, 'present')}`;
 
 const experience: TimelineItem[] = byStartDesc(await getCollection('experience')).map(({ id, data }) => ({
   id,
   title: data.org,
   url: data.orgUrl,
-  subtitle: data.role[lang],
-  place: data.place[lang],
+  subtitle: data.role,
+  place: data.place,
   period: period(data.start, data.end),
-  body: data.summary?.[lang],
-  highlights: data.highlights.map((line) => line[lang]),
+  body: data.summary,
+  highlights: data.highlights,
 }));
 
 const education: TimelineItem[] = byStartDesc(await getCollection('education')).map(({ id, data }) => ({
   id,
   title: data.school,
-  subtitle: data.degree[lang],
+  subtitle: data.degree,
   period: period(data.start, data.end),
-  body: data.note?.[lang],
+  body: data.note,
 }));
 
 // The file loader does not check project ids, so a typo is caught here with the entry named.
@@ -58,24 +53,24 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
   entries: collaborators.filter((entry) => entry.group === group),
 }));
 ---
-<Base lang={lang} title={t('about.title')}>
-  <PageHead section="about" title={t('about.title')} lede={t('about.lede')} />
+<Base title="About">
+  <PageHead section="about" title="About" lede="Fifteen years between research labs and industry, across France, China and Vietnam." />
 
   <section class="section wrap" aria-labelledby="experience">
-    <h2 id="experience">{t('about.experience')}</h2>
+    <h2 id="experience">Experience</h2>
     <ProofTimeline items={experience} />
   </section>
 
   <section class="section wrap" aria-labelledby="education">
-    <h2 id="education">{t('about.education')}</h2>
+    <h2 id="education">Education</h2>
     <ProofTimeline items={education} />
   </section>
 
   <section class="section wrap" aria-labelledby="collaborators">
-    <h2 id="collaborators">{t('about.collaborators')}</h2>
+    <h2 id="collaborators">Collaborators</h2>
     {collaboratorsByGroup.map(({ group, entries }) => (
       <>
-        <h3 class="people-group">{t(`about.collaborators.${group}`)}</h3>
+        <h3 class="people-group">{collaboratorGroupTitles[group]}</h3>
         <ul class="people">
           {entries.map((entry) => (
             <li>
@@ -83,21 +78,21 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
                 {entry.people.map((person) => <a class="name" href={person.url}>{person.name}</a>)}
               </p>
               <div class="work">
-                {entry.role && <p class="role">{entry.role[lang]}</p>}
+                {entry.role && <p class="role">{entry.role}</p>}
                 {entry.projects.map((project) => (
                   <p class="project">
                     <span class="project-name">{project.repo ? <a href={project.repo}>{project.name}</a> : project.name}</span>
                     <span class="meta">{project.languages.join(' · ')}</span>
-                    {project.role && <span class="project-role">{project.role[lang]}</span>}
-                    <span class="desc">{project.desc[lang]}</span>
+                    {project.role && <span class="project-role">{project.role}</span>}
+                    <span class="desc">{project.desc}</span>
                   </p>
                 ))}
                 {entry.families.length + entry.links.length > 0 && (
                   <p class="links">
                     {entry.families.map((family) => (
-                      <a class="meta" href={family.site}>{family.name} · {t('projects.website')} ↗</a>
+                      <a class="meta" href={family.site}>{family.name} · Website ↗</a>
                     ))}
-                    {entry.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
+                    {entry.links.map((link) => <a class="meta" href={link.url}>{link.label} ↗</a>)}
                   </p>
                 )}
               </div>
@@ -109,14 +104,14 @@ const collaboratorsByGroup = collaboratorGroups.map((group) => ({
   </section>
 
   <section class="section wrap" aria-labelledby="languages">
-    <h2 id="languages">{t('about.languages')}</h2>
-    <p>{t('about.languagesList')}</p>
+    <h2 id="languages">Languages</h2>
+    <p>Vietnamese (native), English (professional), French (elementary).</p>
   </section>
 
   <section class="section wrap" aria-labelledby="contact">
-    <h2 id="contact">{t('about.contact')}</h2>
+    <h2 id="contact">Contact</h2>
     <WorkplaceAddress />
-    <ContactLinks lang={lang} />
+    <ContactLinks />
   </section>
 </Base>
 

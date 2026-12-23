@@ -1,27 +1,115 @@
 ---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import InferenceRule from '../components/InferenceRule.astro';
+import PostList from '../components/PostList.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import WorkplaceAddress from '../components/WorkplaceAddress.astro';
 import { site } from '../site';
-import { pagePath } from '../lib/content';
+import { formatYearMonth, getBlogPosts, pagePath } from '../lib/content';
 
-const en = pagePath('en');
-const vi = pagePath('vi');
+const LATEST_POST_COUNT = 3;
+
+const current = (await getCollection('experience')).find(({ data }) => data.end === null);
+const featured = await getCollection('projects', ({ data }) => data.featured);
+const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.name}</title>
-    <link rel="canonical" href={new URL(en, Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(en, Astro.site)} />
-    <link rel="alternate" hreflang="vi" href={new URL(vi, Astro.site)} />
-    <script is:inline define:vars={{ en, vi }}>
-      // Vietnamese browsers get the Vietnamese site; everyone else gets English.
-      const prefersVietnamese = (navigator.languages || [navigator.language]).some((code) => code.toLowerCase().startsWith('vi'));
-      location.replace(prefersVietnamese ? vi : en);
-    </script>
-    <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
-  </head>
-  <body>
-    <p><a href={en}>English</a> · <a href={vi}>Tiếng Việt</a></p>
-  </body>
-</html>
+<Base>
+  <section class="hero wrap">
+    <div>
+      <p class="section-mark">{site.role}</p>
+      <h1>{site.name}</h1>
+      <p class="name-note">Lý is my family name and Kim my middle name. Please call me Kim Quyên, or just Quyên (say "kwee-en").</p>
+      <p class="intro">{site.intro}</p>
+      <ContactLinks />
+    </div>
+    <div class="rule-box">
+      <InferenceRule
+        premises={['Coq', 'OCaml', 'Rust', 'PhD ’14']}
+        conclusion="software you can trust"
+        name="(Quyên)"
+      />
+    </div>
+  </section>
+
+  {current && (
+    <section class="section wrap now">
+      <p class="live meta">
+        <span class="dot" aria-hidden="true"></span>
+        since {formatYearMonth(current.data.start, '')}
+      </p>
+      <h2>Now</h2>
+      <div class="now-grid">
+        <div>
+          <p class="role">{current.data.role}, <a href={current.data.orgUrl}>{current.data.org}</a></p>
+          {current.data.summary && <p>{current.data.summary}</p>}
+        </div>
+        <WorkplaceAddress />
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>Selected projects</h2>
+      <a class="meta" href={pagePath('projects')}>All projects →</a>
+    </div>
+    <ProjectGrid projects={featured} />
+  </section>
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>Latest writing</h2>
+      <a class="meta" href={pagePath('blog')}>All posts →</a>
+    </div>
+    {latest.length > 0 ? <PostList posts={latest} /> : <p class="empty">No posts yet. The first one is on its way.</p>}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 10vw, 7rem) clamp(2rem, 6vw, 4rem);
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: end;
+  }
+  @media (max-width: 60rem) { .hero { grid-template-columns: 1fr; } }
+  h1 {
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0.2em 0 0.15em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  }
+  .name-note {
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);
+    max-width: 52ch; margin-bottom: 1.8rem;
+    padding-left: 0.9rem; border-left: 2px solid var(--accent);
+  }
+  .intro { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 40ch; color: var(--ink-soft); margin-bottom: 1.5rem; }
+  .rule-box {
+    padding: 1.5rem 1.8rem; border: 1.5px solid var(--ink); border-radius: 4px;
+    background: var(--paper-deep); transform: rotate(-1.5deg);
+    font-size: 1.15rem; margin-bottom: 1rem; justify-self: start;
+  }
+
+  .live {
+    display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .dot {
+    width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  /* A soft ring that grows and fades: "this is happening now". Off under reduced motion (global.css). */
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--accent) 0%, transparent); }
+  }
+  .now-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+  .role { font-weight: 600; }
+  @media (max-width: 44rem) { .now-grid { grid-template-columns: 1fr; } }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .head h2 { margin: 0; }
+</style>

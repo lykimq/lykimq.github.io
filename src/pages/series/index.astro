@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getSeriesWithParts, pagePath } from '../../lib/content';
+
+const published = (await getSeriesWithParts()).filter(({ parts }) => parts.length > 0);
+---
+<Base title="Tutorials">
+  <PageHead
+    section="series"
+    title="Tutorials"
+    lede="Programming series written to be read in order, one small step at a time."
+  />
+  <section class="wrap">
+    {published.length === 0 && <p class="empty">The first series is being written.</p>}
+    <ul class="series">
+      {published.map(({ series, parts }) => (
+        <li>
+          <p class="meta">{series.data.language} · {parts.length} parts</p>
+          <h2><a href={pagePath('series', series.id)}>{series.data.title}</a></h2>
+          <p>{series.data.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .series { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .series li { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { color: var(--accent); }
+</style>

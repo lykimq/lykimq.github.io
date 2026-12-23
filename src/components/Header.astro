@@ -1,37 +1,29 @@
 ---
 import { site } from '../site';
 import SectionIcon from './SectionIcon.astro';
-import { languages, otherLang, sections, translator, type Lang } from '../i18n/ui';
+import { sections } from '../lib/sections';
 import { pagePath } from '../lib/content';
 
-interface Props {
-  lang: Lang;
-  /** Same page in the other language; null sends the switch to the other home page. */
-  alternate: string | null;
-}
-
-const { lang, alternate } = Astro.props;
-const t = translator(lang);
-const other = otherLang(lang);
 const current = Astro.url.pathname;
-const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
+const isCurrent = (path: string) => current.startsWith(pagePath(path));
+const themeLabel = 'Switch light or dark theme';
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href={pagePath(lang)} aria-label={t('nav.home')}>
+    <a class="brand" href={pagePath()} aria-label="Home">
       <span class="turnstile" aria-hidden="true">⊢</span>
       <span class="brand-name">{site.name}</span>
     </a>
 
     <nav aria-label="Main">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" hidden>
-        {t('nav.menu')}
+        Menu
       </button>
       <ol id="nav-list">
         {sections.map((section) => (
           <li>
-            <a href={pagePath(lang, section.path)} aria-current={isCurrent(section.path) ? 'page' : undefined}>
-              <SectionIcon section={section.path} />{t(section.key)}
+            <a href={pagePath(section.path)} aria-current={isCurrent(section.path) ? 'page' : undefined}>
+              <SectionIcon section={section.path} />{section.label}
             </a>
           </li>
         ))}
@@ -39,8 +31,7 @@ const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
     </nav>
 
     <div class="tools">
-      <a class="lang" href={alternate ?? pagePath(other)} hreflang={other} lang={other}>{languages[other]}</a>
-      <button class="theme" type="button" aria-label={t('theme.toggle')} title={t('theme.toggle')}>
+      <button class="theme" type="button" aria-label={themeLabel} title={themeLabel}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
           <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
@@ -99,7 +90,6 @@ const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
   .menu-toggle::before { content: '≡ '; color: var(--accent); }
 
   .tools { display: flex; align-items: center; gap: 0.8rem; }
-  .lang { font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-bottom: 1.5px solid var(--accent); }
   .theme {
     width: 2.2rem; height: 2.2rem; border-radius: 50%;
     border: 1.5px solid var(--rule); background: transparent; color: var(--ink);

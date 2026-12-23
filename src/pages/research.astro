@@ -1,23 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import { langPaths, parseLang, translator } from '../../i18n/ui';
-import { byDateDesc, formatDate } from '../../lib/content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { byDateDesc, formatDate } from '../lib/content';
 
-export const getStaticPaths = langPaths;
-
-const lang = parseLang(Astro.params.lang);
-const t = translator(lang);
 const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 const talks = byDateDesc(await getCollection('talks'));
 const events = byDateDesc(await getCollection('events'));
 ---
-<Base lang={lang} title={t('research.title')}>
-  <PageHead section="research" title={t('research.title')} lede={t('research.lede')} />
+<Base title="Research">
+  <PageHead
+    section="research"
+    title="Research"
+    lede="Termination proofs, static analysis of rule-based models, and model checking of multi-agent systems."
+  />
 
   <section class="section wrap" aria-labelledby="publications">
-    <h2 id="publications">{t('research.publications')}</h2>
+    <h2 id="publications">Publications</h2>
     <ol class="bib" reversed>
       {publications.map(({ id, data }) => (
         <li id={id}>
@@ -27,8 +26,8 @@ const events = byDateDesc(await getCollection('events'));
             <p class="authors">{data.authors.join(', ')}</p>
             <p class="venue">{data.venue}</p>
             <p class="links">
-              <span class="tag">{t(`kind.${data.kind}`)}</span>
-              {data.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
+              <span class="tag">{data.kind}</span>
+              {data.links.map((link) => <a class="meta" href={link.url}>{link.label} ↗</a>)}
             </p>
           </div>
         </li>
@@ -37,27 +36,27 @@ const events = byDateDesc(await getCollection('events'));
   </section>
 
   <section class="section wrap" aria-labelledby="talks">
-    <h2 id="talks">{t('research.talks')}</h2>
+    <h2 id="talks">Talks</h2>
     <ul class="rows">
       {talks.map(({ data }) => (
         <li>
-          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
           <span>
             <strong>{data.title}</strong><br />
             <span class="muted">{data.event}, {data.place}</span>
           </span>
-          {data.slides && <a class="meta" href={data.slides}>{t('research.slides')} ↗</a>}
+          {data.slides && <a class="meta" href={data.slides}>Slides ↗</a>}
         </li>
       ))}
     </ul>
   </section>
 
   <section class="section wrap" aria-labelledby="events">
-    <h2 id="events">{t('research.events')}</h2>
+    <h2 id="events">Conferences and schools attended</h2>
     <ul class="rows">
       {events.map(({ data }) => (
         <li>
-          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
           <span>
             <strong>{data.url ? <a href={data.url}>{data.name}</a> : data.name}</strong>, {data.full}<br />
             <span class="muted">{data.place}</span>

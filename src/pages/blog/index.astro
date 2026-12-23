@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import { site } from '../../site';
+import { getBlogPosts, pagePath, rssPath } from '../../lib/content';
+
+const posts = await getBlogPosts();
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+---
+<Base title="Blog">
+  <PageHead section="blog" title="Blog" lede={site.blogDescription}>
+    <p><a class="meta" href={rssPath}>RSS</a></p>
+  </PageHead>
+  <section class="wrap">
+    {tags.length > 0 && (
+      <p class="tags">{tags.map((tag) => <a class="tag" href={pagePath('blog', 'tags', tag)}>#{tag}</a>)}</p>
+    )}
+    {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">No posts yet. The first one is on its way.</p>}
+  </section>
+</Base>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+</style>

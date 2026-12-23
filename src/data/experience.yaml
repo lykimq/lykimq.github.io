@@ -2,141 +2,84 @@
 - id: telecom-paris
   org: Télécom Paris
   orgUrl: https://aces.telecom-paris.fr/
-  role:
-    en: Research & Development Engineer
-    vi: Kỹ sư nghiên cứu và phát triển
+  role: Research & Development Engineer
   start: 2025-10
   end: null
-  place:
-    en: Palaiseau, France
-    vi: Palaiseau, Pháp
-  summary:
-    en: ACES team (Autonomous and Critical Embedded Systems), LTCI lab, Institut Polytechnique de Paris. I support research on embedded and safety-critical systems and turn it into tools people can use.
-    vi: Nhóm ACES (Hệ thống nhúng tự hành và an toàn cao), phòng thí nghiệm LTCI, Institut Polytechnique de Paris. Tôi hỗ trợ các nghiên cứu về hệ thống nhúng và hệ thống an toàn cao, và đưa kết quả thành công cụ dùng được trong thực tế.
+  place: Palaiseau, France
+  summary: ACES team (Autonomous and Critical Embedded Systems), LTCI lab, Institut Polytechnique de Paris. I support research on embedded and safety-critical systems and turn it into tools people can use.
 
 - id: marigold
   org: Marigold
-  role:
-    en: Senior Software Engineer
-    vi: Kỹ sư phần mềm cấp cao
+  role: Senior Software Engineer
   start: 2021-08
   end: 2024-03
-  place:
-    en: Paris, France
-    vi: Paris, Pháp
-  summary:
-    en: Worked on the Tezos blockchain across core development, dApps, Layer 2 solutions and UX.
-    vi: Làm việc trên blockchain Tezos, từ phần lõi, dApp, giải pháp Layer 2 đến trải nghiệm người dùng.
+  place: Paris, France
+  summary: Worked on the Tezos blockchain across core development, dApps, Layer 2 solutions and UX.
   highlights:
-    - en: Tests, technical writing and merge-request review.
-      vi: Viết test, viết tài liệu kỹ thuật và review merge request.
+    - Tests, technical writing and merge-request review.
 
 - id: nomadic-labs
   org: Nomadic Labs
   orgUrl: https://www.nomadic-labs.com/
-  role:
-    en: Research Engineer
-    vi: Kỹ sư nghiên cứu
+  role: Research Engineer
   start: 2018-01
   end: 2021-06
-  place:
-    en: Paris, France
-    vi: Paris, Pháp
+  place: Paris, France
   highlights:
-    - en: Brought formal methods into Tezos to strengthen its security.
-      vi: Đưa phương pháp hình thức vào Tezos để tăng độ an toàn.
-    - en: Tests, documentation and feature development.
-      vi: Viết test, tài liệu và phát triển tính năng.
-    - en: Training sessions, conferences and master classes.
-      vi: Đào tạo, hội nghị và các lớp master class.
-    - en: Community and open-source work.
-      vi: Hoạt động cộng đồng và mã nguồn mở.
+    - Brought formal methods into Tezos to strengthen its security.
+    - Tests, documentation and feature development.
+    - Training sessions, conferences and master classes.
+    - Community and open-source work.
 
 - id: inria-antique
   org: Inria, Antique team (ENS Paris)
-  role:
-    en: Research Engineer
-    vi: Kỹ sư nghiên cứu
+  role: Research Engineer
   start: 2015-01
   end: 2017-12
-  place:
-    en: Paris, France
-    vi: Paris, Pháp
-  summary:
-    en: Static analysis of biological networks. Main developer of KaSa, the static analyser for Kappa rule-based models, in OCaml, with Jérôme Feret.
-    vi: Phân tích tĩnh mạng sinh học. Phát triển chính KaSa, bộ phân tích tĩnh cho mô hình dựa trên luật Kappa, viết bằng OCaml, cùng Jérôme Feret.
+  place: Paris, France
+  summary: Static analysis of biological networks. Main developer of KaSa, the static analyser for Kappa rule-based models, in OCaml, with Jérôme Feret.
 
 - id: inria-deducteam
   org: Inria, Deducteam
-  role:
-    en: Visiting PhD student
-    vi: Nghiên cứu sinh thỉnh giảng
+  role: Visiting PhD student
   start: 2014-01
   end: 2014-03
-  place:
-    en: Paris, France
-    vi: Paris, Pháp
+  place: Paris, France
 
 - id: ustc-yale
   org: USTC-Yale Joint Research Center for High-Confidence Software
-  role:
-    en: Visiting PhD student
-    vi: Nghiên cứu sinh thỉnh giảng
+  role: Visiting PhD student
   start: 2013-01
   end: 2013-12
-  place:
-    en: Suzhou, China
-    vi: Tô Châu, Trung Quốc
+  place: Suzhou, China
 
 - id: iscas
   org: Institute of Software, Chinese Academy of Sciences
-  role:
-    en: Visiting PhD student
-    vi: Nghiên cứu sinh thỉnh giảng
+  role: Visiting PhD student
   start: 2012-01
   end: 2012-12
-  place:
-    en: Beijing, China
-    vi: Bắc Kinh, Trung Quốc
+  place: Beijing, China
 
 - id: tsinghua
   org: Tsinghua University, LIAMA
-  role:
-    en: Research intern
-    vi: Thực tập sinh nghiên cứu
+  role: Research intern
   start: 2010-05
   end: 2010-10
-  place:
-    en: Beijing, China
-    vi: Bắc Kinh, Trung Quốc
-  summary:
-    en: Certification of polynomial interpretations on rationals, in Coq.
-    vi: Chứng nhận các diễn giải đa thức trên số hữu tỉ, bằng Coq.
+  place: Beijing, China
+  summary: Certification of polynomial interpretations on rationals, in Coq.
 
 - id: inria-bordeaux
   org: Inria Bordeaux
-  role:
-    en: Research intern
-    vi: Thực tập sinh nghiên cứu
+  role: Research intern
   start: 2009-06
   end: 2009-11
-  place:
-    en: Bordeaux, France
-    vi: Bordeaux, Pháp
-  summary:
-    en: Studied and implemented 3D geometric routing algorithms and spanners.
-    vi: Nghiên cứu và cài đặt thuật toán định tuyến hình học 3D và spanner.
+  place: Bordeaux, France
+  summary: Studied and implemented 3D geometric routing algorithms and spanners.
 
 - id: iami
   org: Institute of Applied Mechanics and Informatics
-  role:
-    en: Research Assistant
-    vi: Trợ lý nghiên cứu
+  role: Research Assistant
   start: 2007-01
   end: 2009-03
-  place:
-    en: Ho Chi Minh City, Vietnam
-    vi: TP. Hồ Chí Minh, Việt Nam
-  summary:
-    en: Built an open-source health information and tele-diagnosis system.
-    vi: Xây dựng hệ thống thông tin y tế và chẩn đoán từ xa mã nguồn mở.
+  place: Ho Chi Minh City, Vietnam
+  summary: Built an open-source health information and tele-diagnosis system.

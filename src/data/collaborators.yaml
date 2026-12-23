@@ -24,9 +24,7 @@
     - { name: Stefano Zacchiroli, url: 'https://upsilon.cc/~zack/' }
   projects: [swh-graph-libs, swh-repo-mining]
   links:
-    - label:
-        en: Software Heritage
-        vi: Software Heritage
+    - label: Software Heritage
       url: https://www.softwareheritage.org/
 
 - id: rocq-bot
@@ -42,9 +40,7 @@
     - { name: Samuel Tardieu, url: 'https://rfc1149.net/sam.html' }
   projects: [smart-garden-sensor]
   links:
-    - label:
-        en: ACES theme, autonomous and energy-aware systems
-        vi: chủ đề ACES, hệ tự hành và tiết kiệm năng lượng
+    - label: ACES theme, autonomous and energy-aware systems
       url: https://aces.telecom-paris.fr/themes/autonomous-and-energy-aware-systems/
 
 # ENS Paris
@@ -52,9 +48,7 @@
   group: ens
   people:
     - { name: Jérôme Feret, url: 'https://www.di.ens.fr/~feret/' }
-  role:
-    en: Inria Antique team, ENS Paris.
-    vi: Nhóm Antique của Inria, ENS Paris.
+  role: Inria Antique team, ENS Paris.
   projects: [kasa]
 
 # Master internship and PhD
@@ -62,15 +56,11 @@
   group: phd
   people:
     - { name: Frédéric Blanqui, url: 'https://blanqui.gitlabpages.inria.fr/' }
-  role:
-    en: Supervisor of my master internship and my PhD.
-    vi: Người hướng dẫn thực tập thạc sĩ và luận án tiến sĩ của tôi.
+  role: Supervisor of my master internship and my PhD.
   projects: [rainbow, color]
 
 - id: phd-cosupervisor
   group: phd
   people:
     - { name: Jean-François Monin, url: 'https://www-verimag.imag.fr/~monin/' }
-  role:
-    en: Co-supervisor of my PhD.
-    vi: Đồng hướng dẫn luận án tiến sĩ của tôi.
+  role: Co-supervisor of my PhD.

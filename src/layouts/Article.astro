@@ -2,27 +2,24 @@
 import Base from './Base.astro';
 import DraftTag from '../components/DraftTag.astro';
 import { formatDate } from '../lib/content';
-import type { Lang } from '../i18n/ui';
 
 interface Props {
-  lang: Lang;
   title: string;
   description: string;
   date: Date;
   draft: boolean;
-  altPath?: string;
 }
 
-const { lang, title, description, date, draft, altPath } = Astro.props;
+const { title, description, date, draft } = Astro.props;
 ---
-<Base lang={lang} title={title} description={description} altPath={altPath}>
+<Base title={title} description={description}>
   <article class="wrap">
     <header class="page-head">
       <slot name="kicker" />
       <h1>{title}</h1>
       <p class="meta">
-        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
-        <DraftTag lang={lang} isDraft={draft} />
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <DraftTag isDraft={draft} />
       </p>
       <slot name="meta" />
     </header>

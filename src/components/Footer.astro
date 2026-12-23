@@ -1,21 +1,14 @@
 ---
 import ContactLinks from './ContactLinks.astro';
 import { site } from '../site';
-import { translator, type Lang } from '../i18n/ui';
 
-interface Props {
-  lang: Lang;
-}
-
-const { lang } = Astro.props;
-const t = translator(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap inner">
-    <ContactLinks lang={lang} />
+    <ContactLinks />
     <p class="meta">
-      © {year} {site.name} · {t('footer.built')}
+      © {year} {site.name} · Built with Astro, hosted on GitHub Pages.
       <span class="qed" aria-hidden="true">∎</span>
     </p>
   </div>

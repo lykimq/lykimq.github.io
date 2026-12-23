@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import { getBlogPosts, pagePath, type BlogPost } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: BlogPost[];
+}
+
+const { tag, posts } = Astro.props;
+---
+<Base title={`#${tag}`}>
+  <PageHead section="blog" mark="Blog" markHref={pagePath('blog')} title={`Tagged #${tag}`} />
+  <section class="wrap">
+    <PostList posts={posts} />
+  </section>
+</Base>
