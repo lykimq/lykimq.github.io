@@ -9,8 +9,9 @@ const NOT_PROGRAMMING = new Set(['Markdown']);
 // Each language with the projects that use it, most used first.
 const projectsByLanguage = new Map<string, string[]>();
 for (const { data } of await getCollection('projects')) {
+  const label = data.platform ? `${data.name} (${data.platform})` : data.name;
   for (const language of data.languages.filter((l) => !NOT_PROGRAMMING.has(l))) {
-    projectsByLanguage.set(language, [...(projectsByLanguage.get(language) ?? []), data.name]);
+    projectsByLanguage.set(language, [...(projectsByLanguage.get(language) ?? []), label]);
   }
 }
 const languages = [...projectsByLanguage].sort((a, b) => b[1].length - a[1].length);
