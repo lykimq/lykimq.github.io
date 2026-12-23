@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import InferenceRule from '../components/InferenceRule.astro';
 import PostList from '../components/PostList.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
 import WorkplaceAddress from '../components/WorkplaceAddress.astro';
 import { site } from '../site';
 import { formatYearMonth, getBlogPosts, pagePath } from '../lib/content';
@@ -56,7 +55,6 @@ const areas = [
 ];
 
 const current = (await getCollection('experience')).find(({ data }) => data.end === null);
-const featured = await getCollection('projects', ({ data }) => data.featured);
 const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
 ---
 <Base>
@@ -106,17 +104,6 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
         </li>
       ))}
     </ul>
-  </section>
-
-  <section class="section wrap">
-    <div class="head">
-      <h2>Selected projects</h2>
-      <p class="head-links">
-        <a class="meta" href={pagePath('research') + '#current'}>Current work →</a>
-        <a class="meta" href={pagePath('projects')}>Other projects →</a>
-      </p>
-    </div>
-    <ProjectGrid projects={featured} dense />
   </section>
 
   <section class="section wrap">
@@ -181,5 +168,4 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
   .area-name::after { content: ' →'; font-family: var(--font-mono); font-size: 0.75em; color: var(--accent); }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
   .head h2 { margin: 0; }
-  .head-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; }
 </style>

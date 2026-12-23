@@ -6,13 +6,11 @@ interface Props {
   projects: CollectionEntry<'projects'>[];
   /** One full-row card per project, in the given order. */
   list?: boolean;
-  /** Let later cards fill the gaps before a full-row card, for grids whose order does not matter. */
-  dense?: boolean;
 }
 
-const { projects, list = false, dense = false } = Astro.props;
+const { projects, list = false } = Astro.props;
 ---
-<ul class:list={['grid', { dense }]}>
+<ul class="grid">
   {projects.map(({ data }) => (
     <li class:list={{ wide: list || data.directions.length > 0 }}>
       <p class="meta top">
@@ -51,7 +49,6 @@ const { projects, list = false, dense = false } = Astro.props;
     gap: 0;
     border-top: 2px solid var(--ink);
   }
-  .dense { grid-auto-flow: dense; }
   li {
     padding: 1.1rem 1.2rem 1.2rem 0;
     border-bottom: 1px solid var(--rule);
