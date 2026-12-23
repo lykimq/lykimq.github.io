@@ -93,10 +93,19 @@
   role: Developer
   desc: Battery-powered LoRaWAN sensor node (STM32WL, Zephyr) that reports temperature, humidity and battery level.
 
-# Past research
+# Past projects
+- id: tezos
+  name: Tezos
+  group: past
+  languages: [OCaml]
+  year: 2024
+  repo: https://gitlab.com/tezos/tezos
+  role: Core developer, then Marigold protocol team
+  desc: Node and protocol of the Tezos blockchain. Michelson tests and specification fixes, test migration to Tezt and Alcotezt, smart-rollup tooling.
+
 - id: kasa
   name: KaSa
-  group: past-research
+  group: past
   languages: [OCaml]
   year: 2017
   repo: https://github.com/Kappa-Dev/KaSim
@@ -104,7 +113,7 @@
 
 - id: rainbow
   name: Rainbow
-  group: past-research
+  group: past
   languages: [OCaml, Coq]
   year: 2014
   repo: https://github.com/fblanqui/rainbow
@@ -112,7 +121,7 @@
 
 - id: color
   name: CoLoR
-  group: past-research
+  group: past
   languages: [Coq]
   year: 2014
   repo: https://github.com/fblanqui/color
