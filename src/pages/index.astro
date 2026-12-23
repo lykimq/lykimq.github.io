@@ -65,8 +65,6 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
       <p class="section-mark">{site.role}</p>
       <h1>{site.name}</h1>
       <p class="name-note">Lý is my family name and Kim my middle name. Please call me Kim Quyên, or just Quyên (say "kwee-en").</p>
-      {site.intro.map((paragraph) => <p class="intro">{paragraph}</p>)}
-      <ContactLinks />
     </div>
     <div class="rule-box">
       <InferenceRule
@@ -74,6 +72,10 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
         conclusion="software you can trust"
         name="(Quyên)"
       />
+    </div>
+    <div class="hero-text">
+      {site.intro.map((paragraph) => <p class="intro">{paragraph}</p>)}
+      <ContactLinks />
     </div>
   </section>
 
@@ -141,7 +143,8 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
     max-width: 52ch; margin-bottom: 1.8rem;
     padding-left: 0.9rem; border-left: 2px solid var(--accent);
   }
-  .intro { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 40ch; color: var(--ink-soft); margin-bottom: 1.5rem; }
+  .hero-text { grid-column: 1 / -1; }
+  .intro { font-size: clamp(1.1rem, 2vw, 1.3rem); max-width: 80ch; color: var(--ink-soft); margin-bottom: 1.5rem; }
   .rule-box {
     padding: 1.5rem 1.8rem; border: 1.5px solid var(--ink); border-radius: 4px;
     background: var(--paper-deep); transform: rotate(-1.5deg);
