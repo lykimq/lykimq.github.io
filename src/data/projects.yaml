@@ -1,0 +1,265 @@
+# kind: research | app | library | learning. year: last active year.
+# private: true shows the description only, with no link to the code.
+- id: vitamin-model-checker
+  name: VITAMIN Model Checker
+  kind: research
+  languages: [Python]
+  year: 2026
+  repo: https://github.com/VITAMIN-organisation/vitamin-model-checker
+  featured: true
+  desc:
+    en: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics.
+    vi: Thư viện Python kiểm chứng mô hình cho hệ đa tác tử với CTL, ATL, LTL và các logic liên quan.
+
+- id: vitamin-workbench
+  name: VITAMIN Workbench
+  kind: research
+  languages: [TypeScript, Python]
+  year: 2026
+  private: true
+  featured: true
+  desc:
+    en: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend).
+    vi: Ứng dụng web để định nghĩa mô hình đa tác tử, viết công thức logic thời gian và chạy bộ kiểm chứng VITAMIN (giao diện React, backend FastAPI).
+
+- id: herdsim
+  name: HerdSim
+  kind: research
+  languages: [Python, TypeScript]
+  year: 2026
+  repo: https://github.com/lykimq/HerdSim
+  featured: true
+  desc:
+    en: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods.
+    vi: Nền tảng nghiên cứu lùa đàn cừu đa tác tử, giúp so sánh các phương pháp một cách công bằng và lặp lại được.
+
+- id: nl2atl
+  name: NL2ATL
+  kind: research
+  languages: [Python]
+  year: 2026
+  repo: https://github.com/vladanaSTM/nl2atl
+  desc:
+    en: Translates natural-language strategic requirements into ATL formulas with language models, with an evaluation framework.
+    vi: Dịch yêu cầu chiến lược viết bằng ngôn ngữ tự nhiên sang công thức ATL bằng mô hình ngôn ngữ, kèm khung đánh giá.
+
+- id: ocaml-domain-pipeline
+  name: ocaml-domain-pipeline
+  kind: library
+  languages: [OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/ocaml-domain-pipeline
+  featured: true
+  desc:
+    en: Domain-parallel pipeline framework for OCaml 5 with bounded queues, cooperative cancellation and structured error propagation.
+    vi: Khung pipeline song song theo domain cho OCaml 5, có hàng đợi giới hạn, hủy hợp tác và lan truyền lỗi có cấu trúc.
+
+- id: web-crawler
+  name: web_crawler
+  kind: library
+  languages: [OCaml]
+  year: 2026
+  repo: https://github.com/lykimq/web_crawler
+  desc:
+    en: Web crawler that handles I/O through OCaml 5 algebraic effects.
+    vi: Trình thu thập web xử lý I/O bằng hiệu ứng đại số (algebraic effects) của OCaml 5.
+
+- id: bible-daily
+  name: Bible Fieldbook
+  kind: app
+  languages: [Kotlin, Python]
+  year: 2026
+  private: true
+  desc:
+    en: Offline Android Bible reader with study data, backed by a SQLite database built in Python.
+    vi: Ứng dụng Android đọc Kinh Thánh offline kèm dữ liệu nghiên cứu, dùng cơ sở dữ liệu SQLite tạo bằng Python.
+
+- id: travel-mobile
+  name: TravelSync
+  kind: app
+  languages: [Kotlin]
+  year: 2026
+  repo: https://github.com/lykimq/Travel-Mobile
+  desc:
+    en: Android travel app in Kotlin and Jetpack Compose, with offline storage and maps.
+    vi: Ứng dụng du lịch Android viết bằng Kotlin và Jetpack Compose, lưu dữ liệu offline và có bản đồ.
+
+- id: french-nationality
+  name: Naturalisation Test Civique
+  kind: app
+  languages: [TypeScript]
+  year: 2026
+  repo: https://github.com/lykimq/French_nationality_questions
+  desc:
+    en: React Native app to prepare the French citizenship civic test, with exam simulation, flash cards and progress tracking.
+    vi: Ứng dụng React Native ôn thi kiểm tra công dân khi nhập quốc tịch Pháp, có thi thử, thẻ ghi nhớ và theo dõi tiến độ.
+
+- id: moneywise
+  name: MoneyWise
+  kind: app
+  languages: [TypeScript]
+  year: 2025
+  repo: https://github.com/lykimq/MoneyWise
+  desc:
+    en: Local-first, offline money manager for Android and iOS (React Native, Expo) with budgets, savings goals and multi-currency support.
+    vi: Ứng dụng quản lý chi tiêu ưu tiên dữ liệu cục bộ, chạy offline trên Android và iOS (React Native, Expo), có ngân sách, mục tiêu tiết kiệm và nhiều loại tiền tệ.
+
+- id: church-app-events
+  name: church_app_events
+  kind: app
+  languages: [Rust, TypeScript]
+  year: 2025
+  repo: https://github.com/lykimq/church_app_events
+  desc:
+    en: Full-stack event management app for churches, with Rust, React Native Expo and PostgreSQL.
+    vi: Ứng dụng quản lý sự kiện cho nhà thờ, full-stack với Rust, React Native Expo và PostgreSQL.
+
+- id: lacite-connect
+  name: LaCiteConnect
+  kind: app
+  languages: [TypeScript]
+  year: 2025
+  repo: https://github.com/lykimq/LaCiteConnect
+  desc:
+    en: Community app with an Expo mobile client, a web client and backend services.
+    vi: Ứng dụng cộng đồng gồm bản di động Expo, bản web và các dịch vụ backend.
+
+- id: manage-expense-urweb
+  name: Expense workflow in Ur/Web
+  kind: app
+  languages: [Ur/Web]
+  year: 2026
+  repo: https://github.com/lykimq/manage-expense-urweb
+  desc:
+    en: Expense approval workflow demo with typed forms and SQL, server-side authorization and an audit trail (Ur/Web, PostgreSQL).
+    vi: Bản demo quy trình duyệt chi phí với form và SQL có kiểu, phân quyền phía server và nhật ký kiểm toán (Ur/Web, PostgreSQL).
+
+- id: global-price-index
+  name: BTC/USDT Global Price Index
+  kind: app
+  languages: [Rust]
+  year: 2025
+  repo: https://github.com/lykimq/Global-Price-Index
+  desc:
+    en: Real-time BTC/USDT price index aggregated from Binance, Kraken and Huobi order books (Rust, Actix Web).
+    vi: Chỉ số giá BTC/USDT thời gian thực, tổng hợp từ sổ lệnh của Binance, Kraken và Huobi (Rust, Actix Web).
+
+- id: sudoku-ocaml
+  name: Sudoku OCaml
+  kind: app
+  languages: [OCaml]
+  year: 2026
+  repo: https://github.com/lykimq/Sudoku_OCaml
+  desc:
+    en: Sudoku game in OCaml with a GTK3 interface (LablGtk3, Cairo).
+    vi: Trò chơi Sudoku bằng OCaml với giao diện GTK3 (LablGtk3, Cairo).
+
+- id: rust-2048
+  name: Rust 2048
+  kind: app
+  languages: [Rust]
+  year: 2025
+  repo: https://github.com/lykimq/Rust_2048_game
+  desc:
+    en: The 2048 sliding-tile puzzle written in Rust.
+    vi: Trò chơi trượt ô 2048 viết bằng Rust.
+
+- id: mempool-ocaml
+  name: mempool_OCaml
+  kind: library
+  languages: [OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/mempool_OCaml
+  desc:
+    en: Mempool for blockchain transactions in OCaml.
+    vi: Mempool cho giao dịch blockchain viết bằng OCaml.
+
+- id: mini-chain
+  name: mini_chain
+  kind: learning
+  languages: [Go]
+  year: 2025
+  repo: https://github.com/lykimq/mini_chain
+  desc:
+    en: Small blockchain in Go, written to learn how one works.
+    vi: Blockchain nhỏ viết bằng Go để học cách một blockchain hoạt động.
+
+- id: dex-platform
+  name: DEX platform
+  kind: research
+  languages: [Markdown]
+  year: 2025
+  repo: https://github.com/lykimq/DEX_platform
+  desc:
+    en: Design notes and technical specification for a decentralized exchange with AMM and cross-chain support.
+    vi: Ghi chú thiết kế và đặc tả kỹ thuật cho một sàn giao dịch phi tập trung có AMM và hỗ trợ nhiều chuỗi.
+
+- id: tcp-chat
+  name: TCP_Chat
+  kind: learning
+  languages: [OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/TCP_Chat
+  desc:
+    en: Simple TCP chat server and client in OCaml.
+    vi: Server và client chat TCP đơn giản bằng OCaml.
+
+- id: ocaml-dsa
+  name: OCaml DSA
+  kind: learning
+  languages: [OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/OCaml_DSA
+  desc:
+    en: Data structures and algorithms in OCaml, written in a functional, type-safe style.
+    vi: Cấu trúc dữ liệu và giải thuật bằng OCaml, viết theo phong cách hàm và an toàn kiểu.
+
+- id: learning-ocaml
+  name: learning_ocaml
+  kind: learning
+  languages: [OCaml]
+  year: 2025
+  repo: https://github.com/lykimq/learning_ocaml
+  desc:
+    en: OCaml course notes and exercises, from the basics to advanced topics.
+    vi: Ghi chú và bài tập học OCaml, từ cơ bản đến nâng cao.
+
+- id: rust-by-examples
+  name: rust_by_examples
+  kind: learning
+  languages: [Rust]
+  year: 2022
+  repo: https://github.com/lykimq/rust_by_examples
+  desc:
+    en: Notes and exercises while working through Rust by Example.
+    vi: Ghi chú và bài tập khi học theo Rust by Example.
+
+- id: cs-knowledge
+  name: Computer Science Knowledge
+  kind: learning
+  languages: [Markdown]
+  year: 2026
+  repo: https://github.com/lykimq/Computer-Science-Knowlege
+  desc:
+    en: Notes on theorem-proving languages, data structures and algorithms, and AI engineering.
+    vi: Ghi chú về ngôn ngữ chứng minh định lý, cấu trúc dữ liệu và giải thuật, và kỹ thuật AI.
+
+- id: claude-config
+  name: claude-config
+  kind: library
+  languages: [Python]
+  year: 2026
+  repo: https://github.com/lykimq/claude-config
+  desc:
+    en: Claude Code setup with read-only review agents, verification skills and git-safety hooks.
+    vi: Cấu hình Claude Code gồm các agent review chỉ đọc, skill kiểm tra và hook an toàn cho git.
+
+- id: telecom-projects-2025
+  name: Télécom Paris projects 2025
+  kind: research
+  languages: [Rocq, Python]
+  year: 2025
+  private: true
+  desc:
+    en: Research work at Télécom Paris on the Rocq prover, sensor systems and VITAMIN.
+    vi: Công việc nghiên cứu tại Télécom Paris về Rocq prover, hệ thống cảm biến và VITAMIN.

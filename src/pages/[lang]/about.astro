@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProofTimeline, { type TimelineItem } from '../../components/ProofTimeline.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
+import PageHead from '../../components/PageHead.astro';
+import { langPaths, parseLang, sectionMark, translator } from '../../i18n/ui';
+import { byStartDesc, formatYearMonth } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const lang = parseLang(Astro.params.lang);
+const t = translator(lang);
+const period = (start: string, end: string | null) =>
+  `${formatYearMonth(start, lang, '')} – ${formatYearMonth(end, lang, t('about.present'))}`;
+
+const experience: TimelineItem[] = byStartDesc(await getCollection('experience')).map(({ id, data }) => ({
+  id,
+  title: data.org,
+  url: data.orgUrl,
+  subtitle: data.role[lang],
+  place: data.place[lang],
+  period: period(data.start, data.end),
+  body: data.summary?.[lang],
+  highlights: data.highlights.map((line) => line[lang]),
+}));
+
+const education: TimelineItem[] = byStartDesc(await getCollection('education')).map(({ id, data }) => ({
+  id,
+  title: data.school,
+  subtitle: data.degree[lang],
+  period: period(data.start, data.end),
+  body: data.note?.[lang],
+}));
+---
+<Base lang={lang} title={t('about.title')}>
+  <PageHead mark={sectionMark('about')} title={t('about.title')} lede={t('about.lede')} />
+
+  <section class="section wrap" aria-labelledby="experience">
+    <h2 id="experience">{t('about.experience')}</h2>
+    <ProofTimeline items={experience} />
+  </section>
+
+  <section class="section wrap" aria-labelledby="education">
+    <h2 id="education">{t('about.education')}</h2>
+    <ProofTimeline items={education} />
+  </section>
+
+  <section class="section wrap" aria-labelledby="languages">
+    <h2 id="languages">{t('about.languages')}</h2>
+    <p>{t('about.languagesList')}</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="contact">
+    <h2 id="contact">{t('about.contact')}</h2>
+    <WorkplaceAddress />
+    <ContactLinks lang={lang} />
+  </section>
+</Base>

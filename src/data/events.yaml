@@ -1,0 +1,51 @@
+# Conferences, workshops and schools attended. Newest first; date is the first day.
+- id: cmsb2017
+  name: CMSB 2017
+  full: 15th Conference on Computational Methods in Systems Biology
+  date: 2017-09-27
+  place: Darmstadt, Germany
+- id: sas2017
+  name: SAS 2017
+  full: 24th Static Analysis Symposium
+  date: 2017-08-30
+  place: New York City, USA
+  url: http://staticanalysis.org/sas2017/sas2017.html
+- id: sasb2017
+  name: SASB 2017
+  full: 8th International Workshop on Static Analysis and Systems Biology
+  date: 2017-08-29
+  place: New York University, New York City, USA
+  url: http://www.cs.cmu.edu/~sasb2017/
+- id: cmsb2016
+  name: CMSB 2016
+  full: 14th Conference on Computational Methods in Systems Biology
+  date: 2016-09-21
+  place: Computer Laboratory, University of Cambridge, UK
+  url: https://www.cl.cam.ac.uk/events/cmsb2016/
+- id: sasb2016
+  name: SASB 2016
+  full: 7th International Workshop on Static Analysis and Systems Biology
+  date: 2016-09-07
+  place: Edinburgh, UK
+- id: cmsb2015
+  name: CMSB 2015
+  full: 13th Conference on Computational Methods in Systems Biology
+  date: 2015-09-16
+  place: Nantes, France
+  url: http://cmsb2015.sciencesconf.org/
+- id: sas2015
+  name: SAS 2015
+  full: 22nd International Static Analysis Symposium
+  date: 2015-09-09
+  place: Saint-Malo, France
+- id: sasb2015
+  name: SASB 2015
+  full: 6th International Workshop on Static Analysis and Systems Biology
+  date: 2015-09-08
+  place: Saint-Malo, France
+- id: oxford-summer-school-2015
+  name: Oxford Summer School 2015
+  full: Summer School on Generic and Effectful Programming
+  date: 2015-07-06
+  place: St Anne's College, Oxford, UK
+  url: http://www.cs.ox.ac.uk/projects/utgp/school/

@@ -1,0 +1,38 @@
+# Newest first.
+- id: phd
+  school: Université Grenoble Alpes (Université Joseph Fourier)
+  degree:
+    en: PhD in Computer Science (formal methods, programs, verification and proofs)
+    vi: Tiến sĩ Khoa học máy tính (phương pháp hình thức, chương trình, kiểm chứng và chứng minh)
+  start: 2011-01
+  end: 2014-10
+  note:
+    en: Thesis "Automated verification of termination certificates", supervised by Frédéric Blanqui and Jean-François Monin, carried out mostly at Tsinghua University's lab in Beijing.
+    vi: Luận án "Automated verification of termination certificates" (Kiểm chứng tự động chứng chỉ dừng), hướng dẫn bởi Frédéric Blanqui và Jean-François Monin, thực hiện phần lớn tại phòng thí nghiệm của Đại học Thanh Hoa, Bắc Kinh.
+
+- id: msc
+  school: Université Bordeaux 1
+  degree:
+    en: MSc in Computer Science, Software Engineering
+    vi: Thạc sĩ Khoa học máy tính, chuyên ngành Công nghệ phần mềm
+  start: 2008
+  end: 2009
+  note:
+    en: Graduated with distinction. Admitted directly to the second year on academic record.
+    vi: Tốt nghiệp loại giỏi. Được nhận thẳng vào năm thứ hai nhờ kết quả học tập.
+
+- id: niit
+  school: NIIT Vietnam
+  degree:
+    en: Software Engineering, Java technology
+    vi: Công nghệ phần mềm, chuyên ngành Java
+  start: 2007
+  end: 2009
+
+- id: bsc
+  school: Mekong University
+  degree:
+    en: BSc in Computer Science
+    vi: Cử nhân Khoa học máy tính
+  start: 2002
+  end: 2006

@@ -1,0 +1,32 @@
+---
+// One inference rule: premises above the bar, the conclusion below, a name to the right.
+interface Props {
+  premises: string[];
+  conclusion: string;
+  name: string;
+}
+
+const { premises, conclusion, name } = Astro.props;
+---
+<figure class="inference" aria-label={`${premises.join(', ')} ⊢ ${conclusion}`}>
+  <div class="body">
+    <div class="premises">{premises.map((premise) => <span>{premise}</span>)}</div>
+    <div class="bar"></div>
+    <div class="conclusion"><span class="turnstile">⊢</span> {conclusion}</div>
+  </div>
+  <span class="name">{name}</span>
+</figure>
+
+<style>
+  .inference {
+    margin: 0; display: inline-flex; align-items: center; gap: 0.9rem;
+    font-family: var(--font-mono); font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+    max-width: 100%;
+  }
+  .body { display: grid; justify-items: center; gap: 0.45rem; }
+  .premises { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.8rem; color: var(--ink-soft); }
+  .bar { width: 100%; height: 2px; background: var(--ink); }
+  .conclusion { font-weight: 600; }
+  .turnstile { color: var(--accent); }
+  .name { color: var(--accent); font-size: 0.8em; }
+</style>

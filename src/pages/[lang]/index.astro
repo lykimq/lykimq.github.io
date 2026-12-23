@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import InferenceRule from '../../components/InferenceRule.astro';
+import PostList from '../../components/PostList.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import WorkplaceAddress from '../../components/WorkplaceAddress.astro';
+import { site } from '../../site';
+import { langPaths, parseLang, translator } from '../../i18n/ui';
+import { getBlogPosts, pagePath } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const LATEST_POST_COUNT = 3;
+
+const lang = parseLang(Astro.params.lang);
+const t = translator(lang);
+const current = (await getCollection('experience')).find(({ data }) => data.end === null);
+const featured = await getCollection('projects', ({ data }) => data.featured);
+const latest = (await getBlogPosts(lang)).slice(0, LATEST_POST_COUNT);
+---
+<Base lang={lang}>
+  <section class="hero wrap">
+    <div>
+      <p class="section-mark">{t('home.role')}</p>
+      <h1>{site.name[lang]}</h1>
+      <p class="intro">{t('home.intro')}</p>
+      <ContactLinks lang={lang} />
+    </div>
+    <div class="rule-box">
+      <InferenceRule
+        premises={['Coq', 'OCaml', 'Rust', 'PhD ’14']}
+        conclusion={t('home.ruleConclusion')}
+        name="(Quyên)"
+      />
+    </div>
+  </section>
+
+  {current && (
+    <section class="section wrap now">
+      <h2><span class="section-mark">§0</span> {t('home.now')}</h2>
+      <div class="now-grid">
+        <div>
+          <p class="role">{current.data.role[lang]}, <a href={current.data.orgUrl}>{current.data.org}</a></p>
+          {current.data.summary && <p>{current.data.summary[lang]}</p>}
+        </div>
+        <WorkplaceAddress />
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>{t('home.selected')}</h2>
+      <a class="meta" href={pagePath(lang, 'projects')}>{t('home.allProjects')} →</a>
+    </div>
+    <ProjectGrid lang={lang} projects={featured} />
+  </section>
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>{t('home.latest')}</h2>
+      <a class="meta" href={pagePath(lang, 'blog')}>{t('home.allPosts')} →</a>
+    </div>
+    {latest.length > 0 ? <PostList lang={lang} posts={latest} /> : <p class="empty">{t('blog.empty')}</p>}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 10vw, 7rem) clamp(2rem, 6vw, 4rem);
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: end;
+  }
+  @media (max-width: 60rem) { .hero { grid-template-columns: 1fr; } }
+  h1 {
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0.2em 0 0.35em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  }
+  .intro { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 40ch; color: var(--ink-soft); margin-bottom: 1.5rem; }
+  .rule-box {
+    padding: 1.5rem 1.8rem; border: 1.5px solid var(--ink); border-radius: 4px;
+    background: var(--paper-deep); transform: rotate(-1.5deg);
+    font-size: 1.15rem; margin-bottom: 1rem; justify-self: start;
+  }
+
+  .now-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+  .role { font-weight: 600; }
+  @media (max-width: 44rem) { .now-grid { grid-template-columns: 1fr; } }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .head h2 { margin: 0; }
+</style>

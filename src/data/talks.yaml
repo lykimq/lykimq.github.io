@@ -1,0 +1,67 @@
+# Newest first. Dates are YYYY-MM-DD.
+- id: sasb2017
+  title: "Translating BNGL models into Kappa, our experience"
+  event: SASB 2017
+  place: New York, USA
+  date: 2017-08-29
+
+- id: cmsb2017
+  title: "KaDE: a Tool to Compile Kappa Rules into (Reduced) ODE Models"
+  event: CMSB 2017
+  place: Darmstadt, Germany
+  date: 2017-09-27
+
+- id: sasb2016
+  title: "Reachability analysis via orthogonal sets of patterns"
+  event: SASB 2016
+  place: Edinburgh, UK
+  date: 2016-09-07
+
+- id: phd-defense
+  title: "Automated verification of termination certificates (PhD defence)"
+  event: Université Joseph Fourier
+  place: Grenoble, France
+  date: 2014-10-09
+  slides: /files/talks/2014-10-09-phd-defense.pdf
+
+- id: liama-2013
+  title: "Automated verification of termination certificates"
+  event: PhD conference at LIAMA
+  place: Beijing, China
+  date: 2013-06-05
+  slides: /files/talks/2012-03-02-phd-day-2.pdf
+
+- id: hanoi-2012
+  title: "Automated verification of termination certificates"
+  event: 15th Vietnamese National Symposium on Selected ICT Problems
+  place: Hanoi, Vietnam
+  date: 2012-12-03
+  slides: /files/talks/2012-12-hanoi-symposium.pdf
+
+- id: cas-2012
+  title: "Confluence, local confluence, critical pair lemma, orthogonal systems"
+  event: PhD seminar, Chinese Academy of Sciences
+  place: Beijing, China
+  date: 2012-06-26
+  slides: /files/talks/2012-06-26-confluence-seminar.pdf
+
+- id: tsinghua-phd-day-2
+  title: "Automated verification of termination certificates"
+  event: 2nd PhD day, Tsinghua University
+  place: Beijing, China
+  date: 2012-03-02
+  slides: /files/talks/2012-03-02-phd-day-2.pdf
+
+- id: tsinghua-phd-day-1
+  title: "Automated verification of termination certificates"
+  event: 1st PhD day, Tsinghua University
+  place: Beijing, China
+  date: 2011-11-17
+  slides: /files/talks/2011-11-17-phd-day-1.pdf
+
+- id: inria-internship-2010
+  title: "Coq formalization of polynomial interpretations on Q"
+  event: Inria internship talk, Tsinghua University
+  place: Beijing, China
+  date: 2010-10-02
+  slides: /files/talks/2010-10-02-coq-polynomial-interpretations.pdf

@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site';
+import { otherLang, translator, type Lang } from '../i18n/ui';
+import { rssPath } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /**
+   * Path of this page in the other language. Defaults to the same path with the language swapped;
+   * null for a page that exists once (the 404 page), which then gets no hreflang link.
+   */
+  altPath?: string | null;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+const t = translator(lang);
+const name = site.name[lang];
+const pageTitle = title ? `${title} · ${name}` : `${name} · ${t('home.role')}`;
+const pageDescription = description ?? t('home.intro');
+const other = otherLang(lang);
+const alternate = altPath === undefined ? Astro.url.pathname.replace(`/${lang}/`, `/${other}/`) : altPath;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {alternate === null ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {alternate !== null && (
+      <>
+        <link rel="alternate" hreflang={lang} href={canonical} />
+        <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title={`${name} (${lang})`} href={rssPath(lang)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#f5efe3" />
+    <script is:inline>
+      // Runs before paint so the saved theme never flashes the wrong colours.
+      // Storage throws when the browser blocks site data; the OS setting decides then.
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header lang={lang} alternate={alternate} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

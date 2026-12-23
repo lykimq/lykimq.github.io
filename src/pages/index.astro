@@ -1,0 +1,27 @@
+---
+import { site } from '../site';
+import { pagePath } from '../lib/content';
+
+const en = pagePath('en');
+const vi = pagePath('vi');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name.en}</title>
+    <link rel="canonical" href={new URL(en, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(en, Astro.site)} />
+    <link rel="alternate" hreflang="vi" href={new URL(vi, Astro.site)} />
+    <script is:inline define:vars={{ en, vi }}>
+      // Vietnamese browsers get the Vietnamese site; everyone else gets English.
+      const prefersVietnamese = (navigator.languages || [navigator.language]).some((code) => code.toLowerCase().startsWith('vi'));
+      location.replace(prefersVietnamese ? vi : en);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
+  </head>
+  <body>
+    <p><a href={en}>English</a> · <a href={vi}>Tiếng Việt</a></p>
+  </body>
+</html>

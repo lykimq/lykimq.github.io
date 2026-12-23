@@ -1,0 +1,18 @@
+---
+import { site } from '../site';
+
+const { team, teamUrl, lab, address } = site.workplace;
+---
+<address>
+  <a href={teamUrl}>{team}</a><br />
+  {lab}<br />
+  {address.map((line) => <>{line}<br /></>)}
+</address>
+
+<style>
+  address {
+    font-style: normal; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft);
+    border-left: 3px solid var(--accent); padding-left: 1rem; line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import { translator, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  isDraft: boolean;
+}
+
+const { lang, isDraft } = Astro.props;
+---
+{isDraft && <span class="tag">{translator(lang)('post.draft')}</span>}

@@ -1,0 +1,18 @@
+---
+interface Props {
+  /** Small label above the title: a § mark, or the name of the parent page. */
+  mark: string;
+  /** Makes the mark a link back to the parent page. */
+  markHref?: string;
+  title: string;
+  lede?: string;
+}
+
+const { mark, markHref, title, lede } = Astro.props;
+---
+<header class="page-head wrap">
+  <p class="section-mark">{markHref ? <a href={markHref}>{mark}</a> : mark}</p>
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</header>

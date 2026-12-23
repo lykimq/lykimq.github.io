@@ -1,0 +1,22 @@
+# Research software I developed or contributed to.
+- id: kasa
+  name: KaSa
+  language: OCaml
+  url: https://github.com/Kappa-Dev/KaSim
+  desc:
+    en: Static analyser for Kappa rule-based models of biological systems, part of the Kappa platform.
+    vi: Bộ phân tích tĩnh cho mô hình sinh học dựa trên luật Kappa, thuộc nền tảng Kappa.
+- id: rainbow
+  name: Rainbow
+  language: OCaml, extracted from Coq
+  url: https://github.com/fblanqui/rainbow
+  desc:
+    en: Verifier of termination certificates, an OCaml program extracted from Coq proofs.
+    vi: Bộ kiểm tra chứng chỉ dừng, chương trình OCaml được trích xuất từ chứng minh Coq.
+- id: color
+  name: CoLoR
+  language: Coq
+  url: https://github.com/fblanqui/color
+  desc:
+    en: Coq library on rewriting theory and termination.
+    vi: Thư viện Coq về lý thuyết viết lại và tính dừng.

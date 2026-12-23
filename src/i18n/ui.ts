@@ -1,0 +1,183 @@
+export const languages = { en: 'English', vi: 'Tiếng Việt' } as const;
+export type Lang = keyof typeof languages;
+export const langs = Object.keys(languages) as Lang[];
+
+const en = {
+    'nav.home': 'Home',
+    'nav.about': 'About',
+    'nav.research': 'Research',
+    'nav.projects': 'Projects',
+    'nav.blog': 'Blog',
+    'nav.series': 'Tutorials',
+    'nav.menu': 'Menu',
+    'theme.toggle': 'Switch light or dark theme',
+    'post.draft': 'draft',
+    'home.role': 'Research engineer in formal methods',
+    'home.intro':
+      'I build tools that check programs and models: proof assistants, static analysers, model checkers. PhD in formal verification; Coq, OCaml, Rust and TypeScript day to day. Now at Télécom Paris.',
+    'home.now': 'Now',
+    'home.ruleConclusion': 'software you can trust',
+    'home.latest': 'Latest writing',
+    'home.selected': 'Selected projects',
+    'home.allProjects': 'All projects',
+    'home.allPosts': 'All posts',
+    'contact.email': 'Email',
+    'contact.cv': 'CV (PDF)',
+    'about.title': 'About',
+    'about.lede': 'Fifteen years between research labs and industry, across France, China and Vietnam.',
+    'about.experience': 'Experience',
+    'about.education': 'Education',
+    'about.languages': 'Languages',
+    'about.languagesList': 'Vietnamese (native), English (professional), French (elementary).',
+    'about.present': 'present',
+    'about.contact': 'Contact',
+    'research.title': 'Research',
+    'research.lede':
+      'Termination proofs, static analysis of rule-based models, and model checking of multi-agent systems.',
+    'research.publications': 'Publications',
+    'research.talks': 'Talks',
+    'research.software': 'Software',
+    'research.events': 'Conferences and schools attended',
+    'research.slides': 'Slides',
+    'research.archive': 'Archive of my former homepage at ENS',
+    'kind.paper': 'paper',
+    'kind.abstract': 'abstract',
+    'kind.thesis': 'thesis',
+    'kind.report': 'report',
+    'projects.title': 'Projects',
+    'projects.lede': 'Research tools, apps and the code I write to learn. Private ones have a description but no link.',
+    'projects.all': 'All',
+    'projects.research': 'Research',
+    'projects.app': 'Apps',
+    'projects.library': 'Libraries',
+    'projects.learning': 'Learning',
+    'projects.private': 'private',
+    'projects.code': 'Code',
+    'blog.title': 'Blog',
+    'blog.lede': 'Notes on programming, proofs and the things I build.',
+    'blog.empty': 'No posts yet. The first one is on its way.',
+    'blog.otherLang': 'Read in Vietnamese',
+    'blog.onlyIn': 'Written in English',
+    'blog.tagged': 'Tagged',
+    'series.title': 'Tutorials',
+    'series.lede': 'Programming series written to be read in order, one small step at a time.',
+    'series.empty': 'The first series is being written.',
+    'series.parts': 'parts',
+    'series.part': 'Part',
+    'series.prev': 'Previous',
+    'series.next': 'Next',
+    'series.contents': 'Contents',
+    'footer.built': 'Built with Astro, hosted on GitHub Pages.',
+    'notFound.title': 'Page not found',
+    'notFound.body': 'This page does not exist, or it moved.',
+    'notFound.home': 'Back to the home page',
+};
+
+export type UiKey = keyof typeof en;
+
+// Typed against the English keys, so a missing Vietnamese string is a type error.
+const vi: Record<UiKey, string> = {
+    'nav.home': 'Trang chủ',
+    'nav.about': 'Giới thiệu',
+    'nav.research': 'Nghiên cứu',
+    'nav.projects': 'Dự án',
+    'nav.blog': 'Blog',
+    'nav.series': 'Hướng dẫn',
+    'nav.menu': 'Menu',
+    'theme.toggle': 'Đổi giao diện sáng hoặc tối',
+    'post.draft': 'nháp',
+    'home.role': 'Kỹ sư nghiên cứu về phương pháp hình thức',
+    'home.intro':
+      'Tôi xây dựng công cụ kiểm tra chương trình và mô hình: trợ lý chứng minh, bộ phân tích tĩnh, bộ kiểm chứng mô hình. Tiến sĩ về kiểm chứng hình thức; hằng ngày làm việc với Coq, OCaml, Rust và TypeScript. Hiện làm tại Télécom Paris.',
+    'home.now': 'Hiện tại',
+    'home.ruleConclusion': 'phần mềm đáng tin cậy',
+    'home.latest': 'Bài viết mới',
+    'home.selected': 'Dự án tiêu biểu',
+    'home.allProjects': 'Tất cả dự án',
+    'home.allPosts': 'Tất cả bài viết',
+    'contact.email': 'Email',
+    'contact.cv': 'CV (PDF)',
+    'about.title': 'Giới thiệu',
+    'about.lede': 'Mười lăm năm giữa phòng thí nghiệm và doanh nghiệp, qua Pháp, Trung Quốc và Việt Nam.',
+    'about.experience': 'Kinh nghiệm',
+    'about.education': 'Học vấn',
+    'about.languages': 'Ngôn ngữ',
+    'about.languagesList': 'Tiếng Việt (bản ngữ), tiếng Anh (làm việc chuyên nghiệp), tiếng Pháp (cơ bản).',
+    'about.present': 'nay',
+    'about.contact': 'Liên hệ',
+    'research.title': 'Nghiên cứu',
+    'research.lede':
+      'Chứng minh tính dừng, phân tích tĩnh mô hình dựa trên luật, và kiểm chứng mô hình hệ đa tác tử.',
+    'research.publications': 'Bài báo',
+    'research.talks': 'Báo cáo',
+    'research.software': 'Phần mềm',
+    'research.events': 'Hội nghị và trường hè đã tham dự',
+    'research.slides': 'Slide',
+    'research.archive': 'Bản lưu trang cá nhân cũ tại ENS',
+    'kind.paper': 'bài báo',
+    'kind.abstract': 'tóm tắt',
+    'kind.thesis': 'luận án',
+    'kind.report': 'báo cáo',
+    'projects.title': 'Dự án',
+    'projects.lede': 'Công cụ nghiên cứu, ứng dụng và những đoạn code tôi viết để học. Dự án riêng tư chỉ có mô tả, không có link.',
+    'projects.all': 'Tất cả',
+    'projects.research': 'Nghiên cứu',
+    'projects.app': 'Ứng dụng',
+    'projects.library': 'Thư viện',
+    'projects.learning': 'Học tập',
+    'projects.private': 'riêng tư',
+    'projects.code': 'Code',
+    'blog.title': 'Blog',
+    'blog.lede': 'Ghi chép về lập trình, chứng minh và những thứ tôi làm.',
+    'blog.empty': 'Chưa có bài nào. Bài đầu tiên sắp ra.',
+    'blog.otherLang': 'Đọc bản tiếng Anh',
+    'blog.onlyIn': 'Viết bằng tiếng Việt',
+    'blog.tagged': 'Thẻ',
+    'series.title': 'Hướng dẫn',
+    'series.lede': 'Các series lập trình viết để đọc theo thứ tự, mỗi lần một bước nhỏ.',
+    'series.empty': 'Series đầu tiên đang được viết.',
+    'series.parts': 'bài',
+    'series.part': 'Bài',
+    'series.prev': 'Bài trước',
+    'series.next': 'Bài sau',
+    'series.contents': 'Mục lục',
+    'footer.built': 'Làm bằng Astro, chạy trên GitHub Pages.',
+    'notFound.title': 'Không tìm thấy trang',
+    'notFound.body': 'Trang này không tồn tại hoặc đã được chuyển đi.',
+    'notFound.home': 'Về trang chủ',
+};
+
+const ui: Record<Lang, Record<UiKey, string>> = { en, vi };
+
+export function translator(lang: Lang) {
+  return (key: UiKey): string => ui[lang][key];
+}
+
+export function otherLang(lang: Lang): Lang {
+  return lang === 'en' ? 'vi' : 'en';
+}
+
+/** Main sections in menu order; the position gives each page its § mark. */
+export const sections = [
+  { key: 'nav.about', path: 'about' },
+  { key: 'nav.research', path: 'research' },
+  { key: 'nav.projects', path: 'projects' },
+  { key: 'nav.blog', path: 'blog' },
+  { key: 'nav.series', path: 'series' },
+] as const satisfies readonly { key: UiKey; path: string }[];
+
+export type SectionPath = (typeof sections)[number]['path'];
+
+export function sectionMark(path: SectionPath): string {
+  return `§${sections.findIndex((section) => section.path === path) + 1}`;
+}
+
+/** getStaticPaths for a page that exists once per language. */
+export function langPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+export function parseLang(value: string | undefined): Lang {
+  if (value !== undefined && value in languages) return value as Lang;
+  throw new Error(`Unknown language "${value}"; expected one of ${langs.join(', ')}`);
+}

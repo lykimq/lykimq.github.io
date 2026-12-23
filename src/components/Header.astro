@@ -1,0 +1,115 @@
+---
+import { site } from '../site';
+import { languages, otherLang, sectionMark, sections, translator, type Lang } from '../i18n/ui';
+import { pagePath } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  /** Same page in the other language; null sends the switch to the other home page. */
+  alternate: string | null;
+}
+
+const { lang, alternate } = Astro.props;
+const t = translator(lang);
+const other = otherLang(lang);
+const current = Astro.url.pathname;
+const isCurrent = (path: string) => current.startsWith(pagePath(lang, path));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={pagePath(lang)} aria-label={t('nav.home')}>
+      <span class="turnstile" aria-hidden="true">⊢</span>
+      <span class="brand-name">{site.name[lang]}</span>
+    </a>
+
+    <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" hidden>
+        {t('nav.menu')}
+      </button>
+      <ol id="nav-list">
+        {sections.map((section) => (
+          <li>
+            <a href={pagePath(lang, section.path)} aria-current={isCurrent(section.path) ? 'page' : undefined}>
+              <span class="num" aria-hidden="true">{sectionMark(section.path)}</span>{t(section.key)}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="tools">
+      <a class="lang" href={alternate ?? pagePath(other)} hreflang={other} lang={other}>{languages[other]}</a>
+      <button class="theme" type="button" aria-label={t('theme.toggle')} title={t('theme.toggle')}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.site-header .theme');
+  button?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    // Blocked storage only means the choice is not remembered on the next page.
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+
+  // Without JS the toggle stays hidden and the menu stays open.
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header .menu-toggle');
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+
+  .brand { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; }
+  .turnstile { font-family: var(--font-mono); color: var(--accent); font-weight: 700; font-size: 1.2rem; }
+  .brand-name {
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+
+  nav { margin-left: auto; }
+  #nav-list { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  #nav-list a { text-decoration: none; font-size: 0.95rem; display: inline-flex; gap: 0.35rem; align-items: baseline; }
+  #nav-list a[aria-current='page'] { color: var(--accent); }
+  .menu-toggle {
+    display: none; background: none; border: 0; padding: 0 0 0.6rem; cursor: pointer;
+    color: var(--ink); font-family: var(--font-mono); font-size: 0.85rem;
+  }
+  .menu-toggle::before { content: '≡ '; color: var(--accent); }
+  .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+  .tools { display: flex; align-items: center; gap: 0.8rem; }
+  .lang { font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; border-bottom: 1.5px solid var(--accent); }
+  .theme {
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    border: 1.5px solid var(--rule); background: transparent; color: var(--ink);
+    cursor: pointer; display: grid; place-items: center; padding: 0;
+  }
+  .theme:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 52rem) {
+    .bar { flex-wrap: wrap; gap: 0.75rem; }
+    nav { order: 3; margin-left: 0; width: 100%; }
+    .tools { margin-left: auto; }
+    .menu-toggle:not([hidden]) { display: inline-block; }
+    #nav-list { flex-direction: column; gap: 0.6rem; padding-bottom: 1rem; }
+    .menu-toggle:not([hidden])[aria-expanded='false'] + #nav-list { display: none; }
+  }
+</style>

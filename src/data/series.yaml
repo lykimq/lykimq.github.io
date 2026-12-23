@@ -1,0 +1,9 @@
+# One entry per tutorial series. Its posts live in src/content/series/<id>/<lang>/.
+- id: ocaml-from-zero
+  language: OCaml
+  title:
+    en: OCaml from zero
+    vi: OCaml từ con số không
+  desc:
+    en: A step-by-step introduction to OCaml and functional programming, with small programs you can run.
+    vi: Học OCaml và lập trình hàm từng bước, với những chương trình nhỏ chạy được ngay.

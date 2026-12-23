@@ -1,0 +1,37 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import PostList from '../../../../components/PostList.astro';
+import { langs, otherLang, sectionMark, translator, type Lang } from '../../../../i18n/ui';
+import { getBlogPosts, pagePath, type BlogPost } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    langs.map(async (lang) => {
+      const posts = await getBlogPosts(lang);
+      const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+      return tags.map((tag) => ({
+        params: { lang, tag },
+        props: { lang, tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+      }));
+    }),
+  );
+  return perLang.flat();
+}
+
+interface Props {
+  lang: Lang;
+  tag: string;
+  posts: BlogPost[];
+}
+
+const { lang, tag, posts } = Astro.props;
+const t = translator(lang);
+// The same tag may not exist in the other language, so the switch goes to its blog index.
+---
+<Base lang={lang} title={`#${tag}`} altPath={pagePath(otherLang(lang), 'blog')}>
+  <PageHead mark={`${sectionMark('blog')} ${t('blog.title')}`} markHref={pagePath(lang, 'blog')} title={`${t('blog.tagged')} #${tag}`} />
+  <section class="wrap">
+    <PostList lang={lang} posts={posts} />
+  </section>
+</Base>

@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { translator, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { lang, projects } = Astro.props;
+const t = translator(lang);
+---
+<ul class="grid">
+  {projects.map(({ data }) => (
+    <li data-kind={data.kind}>
+      <p class="meta top">
+        <span>{data.languages.join(' · ')}</span>
+        <span>{data.year}</span>
+      </p>
+      <h3>{data.repo ? <a href={data.repo}>{data.name}</a> : data.name}</h3>
+      <p class="desc">{data.desc[lang]}</p>
+      <p class="foot">
+        <span class="tag">{t(`projects.${data.kind}`)}</span>
+        {data.private && <span class="tag private">{t('projects.private')}</span>}
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+  li {
+    padding: 1.1rem 1.2rem 1.2rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex; flex-direction: column;
+  }
+  li[hidden] { display: none; }
+  .top { display: flex; justify-content: space-between; margin: 0 0 0.6rem; }
+  h3 { font-size: 1.25rem; margin-bottom: 0.3rem; overflow-wrap: anywhere; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ' ↗'; font-family: var(--font-mono); font-size: 0.7em; color: var(--accent); }
+  h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .desc { color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
+  .foot { display: flex; gap: 0.4rem; margin: 0; }
+  .private { border-style: dashed; }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator } from '../i18n/ui';
+import { pagePath } from '../lib/content';
+
+// GitHub Pages serves one 404 page for both languages, so it shows both and has no translation.
+const en = translator('en');
+const vi = translator('vi');
+---
+<Base lang="en" title={en('notFound.title')} altPath={null}>
+  <section class="wrap page-head">
+    <p class="section-mark">404</p>
+    <h1>{en('notFound.title')}</h1>
+    <p class="lede">{en('notFound.body')} <a href={pagePath('en')}>{en('notFound.home')}</a></p>
+    <p class="lede" lang="vi">{vi('notFound.body')} <a href={pagePath('vi')}>{vi('notFound.home')}</a></p>
+  </section>
+</Base>

@@ -1,0 +1,77 @@
+# Newest first. Files under public/files/ are linked as /files/...
+- id: sasb2017-bngl
+  title: "Translating BNGL models into Kappa, our experience"
+  authors: [Kim Quyen Ly]
+  venue: SASB 2017, 8th International Workshop on Static Analysis and Systems Biology
+  year: 2017
+  kind: abstract
+
+- id: cmsb2017-kade
+  title: "KaDE: a Tool to Compile Kappa Rules into (Reduced) ODE Models"
+  authors: [Ferdinanda Camporesi, Jérôme Feret, Kim Quyen Ly]
+  venue: CMSB 2017, Computational Methods in Systems Biology (tool paper), LNCS/LNBI, Springer
+  year: 2017
+  kind: paper
+  links:
+    - label: { en: Paper page, vi: Trang bài báo }
+      url: http://www.di.ens.fr/~feret/CMSB2017-tool-paper/
+
+- id: cmsb2016-local-traces
+  title: "Local traces: an over-approximation of the behaviour of the proteins in rule-based models"
+  authors: [Jérôme Feret, Kim Quyen Ly]
+  venue: CMSB 2016, Computational Methods in Systems Biology, LNCS/LNBI, Springer
+  year: 2016
+  kind: paper
+  links:
+    - label: { en: Paper page, vi: Trang bài báo }
+      url: http://www.di.ens.fr/~feret/publications/cmsb2016.shtml
+
+- id: sasb2016-reachability
+  title: "Reachability analysis via orthogonal sets of patterns"
+  authors: [Jérôme Feret, Kim Quyen Ly]
+  venue: SASB 2016 post-proceedings, ENTCS, Elsevier
+  year: 2016
+  kind: paper
+  links:
+    - label: { en: Paper page, vi: Trang bài báo }
+      url: http://www.di.ens.fr/~feret/publications/sasb2016.shtml
+
+- id: phd-thesis
+  title: "Automated verification of termination certificates"
+  authors: [Kim Quyen Ly]
+  venue: PhD thesis, Université Joseph Fourier, Grenoble
+  year: 2014
+  kind: thesis
+  links:
+    - label: { en: PDF, vi: PDF }
+      url: /files/papers/2014-phd-thesis.pdf
+
+- id: hanoi2012
+  title: "Automated verification of termination certificates"
+  authors: [Frédéric Blanqui, Kim Quyen Ly]
+  venue: 15th Vietnamese National Symposium on Selected ICT Problems, Hanoi
+  year: 2012
+  kind: paper
+  links:
+    - label: { en: PDF, vi: PDF }
+      url: /files/papers/2012-termination-certificates-note.pdf
+
+- id: internship-2010
+  title: "The certification of polynomial interpretations on rationals"
+  authors: [Kim Quyen Ly]
+  venue: Internship report, Tsinghua University, Beijing (supervisor Frédéric Blanqui)
+  year: 2010
+  kind: report
+  links:
+    - label: { en: PDF, vi: PDF }
+      url: /files/papers/2010-internship-polynomial-interpretations.pdf
+
+- id: internship-2009
+  title: "Studying and implementing 3D geometric routing algorithm and spanners"
+  authors: [Kim Quyen Ly]
+  venue: Internship report, Inria Bordeaux and Université Bordeaux 1
+  year: 2009
+  kind: report
+  links:
+    - label: { en: PDF, vi: PDF }
+      url: /files/papers/2009-internship-3d-geometric-routing.pdf

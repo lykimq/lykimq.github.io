@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import { langPaths, parseLang, sectionMark, translator } from '../../../i18n/ui';
+import { getBlogPosts, pagePath, rssPath } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const lang = parseLang(Astro.params.lang);
+const t = translator(lang);
+const posts = await getBlogPosts(lang);
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+---
+<Base lang={lang} title={t('blog.title')}>
+  <PageHead mark={sectionMark('blog')} title={t('blog.title')} lede={t('blog.lede')}>
+    <p><a class="meta" href={rssPath(lang)}>RSS</a></p>
+  </PageHead>
+  <section class="wrap">
+    {tags.length > 0 && (
+      <p class="tags">{tags.map((tag) => <a class="tag" href={pagePath(lang, 'blog', 'tags', tag)}>#{tag}</a>)}</p>
+    )}
+    {posts.length > 0 ? <PostList lang={lang} posts={posts} /> : <p class="empty">{t('blog.empty')}</p>}
+  </section>
+</Base>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+</style>

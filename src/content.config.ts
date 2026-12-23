@@ -1,0 +1,124 @@
+import { defineCollection, z } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { projectKinds } from './lib/project-kinds';
+
+// Every visible sentence exists in both languages; a missing one fails the build.
+const text = z.object({ en: z.string().min(1), vi: z.string().min(1) });
+// YAML reads a bare 2008 as a number, so coerce before checking the format.
+const yearMonth = z.coerce.string().regex(/^\d{4}(-\d{2})?$/, 'use YYYY or YYYY-MM');
+const link = z.object({ label: text, url: z.string() });
+
+const yaml = (name: string) => file(`src/data/${name}.yaml`);
+
+const experience = defineCollection({
+  loader: yaml('experience'),
+  schema: z.object({
+    org: z.string(),
+    orgUrl: z.string().url().optional(),
+    role: text,
+    start: yearMonth,
+    end: yearMonth.nullable(),
+    place: text,
+    summary: text.optional(),
+    highlights: z.array(text).default([]),
+  }),
+});
+
+const education = defineCollection({
+  loader: yaml('education'),
+  schema: z.object({
+    school: z.string(),
+    degree: text,
+    start: yearMonth,
+    end: yearMonth,
+    note: text.optional(),
+  }),
+});
+
+const publications = defineCollection({
+  loader: yaml('publications'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()).min(1),
+    venue: z.string(),
+    year: z.number().int(),
+    kind: z.enum(['paper', 'abstract', 'thesis', 'report']),
+    links: z.array(link).default([]),
+  }),
+});
+
+const talks = defineCollection({
+  loader: yaml('talks'),
+  schema: z.object({
+    title: z.string(),
+    event: z.string(),
+    place: z.string(),
+    date: z.coerce.date(),
+    slides: z.string().optional(),
+  }),
+});
+
+const events = defineCollection({
+  loader: yaml('events'),
+  schema: z.object({
+    name: z.string(),
+    full: z.string(),
+    date: z.coerce.date(),
+    place: z.string(),
+    url: z.string().url().optional(),
+  }),
+});
+
+const software = defineCollection({
+  loader: yaml('software'),
+  schema: z.object({
+    name: z.string(),
+    desc: text,
+    language: z.string(),
+    url: z.string().url(),
+  }),
+});
+
+const projects = defineCollection({
+  loader: yaml('projects'),
+  schema: z.object({
+    name: z.string(),
+    desc: text,
+    kind: z.enum(projectKinds),
+    languages: z.array(z.string()).min(1),
+    year: z.number().int(),
+    repo: z.string().url().optional(),
+    private: z.boolean().default(false),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const seriesInfo = defineCollection({
+  loader: yaml('series'),
+  schema: z.object({ title: text, desc: text, language: z.string() }),
+});
+
+const post = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  // Tags become URLs (/en/blog/tags/<tag>/), so they are lowercase words joined by dashes.
+  tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'tags are lowercase-with-dashes')).default([]),
+  draft: z.boolean().default(false),
+});
+
+// Files live at blog/<lang>/<slug>.md; the same slug in both folders links the two translations.
+const blog = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: 'src/content/blog' }),
+  schema: post,
+});
+
+// Files live at series/<series-id>/<lang>/<NN-slug>.md; NN sets the reading order.
+const series = defineCollection({
+  loader: glob({ pattern: '*/*/*.md', base: 'src/content/series' }),
+  schema: post,
+});
+
+export const collections = {
+  experience, education, publications, talks, events, software, projects, seriesInfo, blog, series,
+};

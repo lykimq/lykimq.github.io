@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../site';
+import { langPaths, parseLang, sectionMark, translator } from '../../i18n/ui';
+import { byDateDesc, formatDate } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const lang = parseLang(Astro.params.lang);
+const t = translator(lang);
+const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const talks = byDateDesc(await getCollection('talks'));
+const events = byDateDesc(await getCollection('events'));
+const software = await getCollection('software');
+---
+<Base lang={lang} title={t('research.title')}>
+  <PageHead mark={sectionMark('research')} title={t('research.title')} lede={t('research.lede')} />
+
+  <section class="section wrap" aria-labelledby="publications">
+    <h2 id="publications">{t('research.publications')}</h2>
+    <ol class="bib" reversed>
+      {publications.map(({ id, data }) => (
+        <li id={id}>
+          <span class="year meta">{data.year}</span>
+          <div>
+            <p class="title">{data.title}</p>
+            <p class="authors">{data.authors.join(', ')}</p>
+            <p class="venue">{data.venue}</p>
+            <p class="links">
+              <span class="tag">{t(`kind.${data.kind}`)}</span>
+              {data.links.map((link) => <a class="meta" href={link.url}>{link.label[lang]} ↗</a>)}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="software">
+    <h2 id="software">{t('research.software')}</h2>
+    <dl class="software">
+      {software.map(({ data }) => (
+        <div>
+          <dt><a href={data.url}>{data.name}</a> <span class="meta">{data.language}</span></dt>
+          <dd>{data.desc[lang]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section wrap" aria-labelledby="talks">
+    <h2 id="talks">{t('research.talks')}</h2>
+    <ul class="rows">
+      {talks.map(({ data }) => (
+        <li>
+          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          <span>
+            <strong>{data.title}</strong><br />
+            <span class="muted">{data.event}, {data.place}</span>
+          </span>
+          {data.slides && <a class="meta" href={data.slides}>{t('research.slides')} ↗</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="events">
+    <h2 id="events">{t('research.events')}</h2>
+    <ul class="rows">
+      {events.map(({ data }) => (
+        <li>
+          <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          <span>
+            <strong>{data.url ? <a href={data.url}>{data.name}</a> : data.name}</strong>, {data.full}<br />
+            <span class="muted">{data.place}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="meta archive"><a href={site.oldHomepage}>{t('research.archive')} ↗</a></p>
+  </section>
+</Base>
+
+<style>
+  .bib { list-style: none; margin: 0; padding: 0; }
+  .bib li {
+    display: grid; grid-template-columns: 4rem 1fr; gap: 1rem;
+    padding-block: 1.1rem; border-bottom: 1px solid var(--rule);
+  }
+  .bib .year { font-size: 0.95rem; color: var(--accent); padding-top: 0.2rem; }
+  .bib p { margin: 0; }
+  .title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 560; line-height: 1.3; }
+  .authors { color: var(--ink-soft); }
+  .venue { font-style: italic; color: var(--muted); font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 0.4rem !important; }
+
+  .software { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin: 0; }
+  .software dt { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+  .software dd { margin: 0.3rem 0 0; color: var(--ink-soft); }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li {
+    display: grid; grid-template-columns: 8rem 1fr max-content; gap: 1rem; align-items: baseline;
+    padding-block: 0.8rem; border-bottom: 1px dashed var(--rule);
+  }
+  .muted { color: var(--muted); font-size: 0.93rem; }
+  .archive { margin-top: 1.5rem; }
+  @media (max-width: 40rem) {
+    .rows li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .bib li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>
