@@ -89,6 +89,7 @@ const projects = defineCollection({
     group: z.enum(projectGroups),
     family: z.enum(Object.keys(projectFamilies) as [ProjectFamily, ...ProjectFamily[]]).optional(),
     role: text.optional(),
+    status: text.optional(),
     languages: z.array(z.string()).min(1),
     year: z.number().int(),
     repo: z.string().url().optional(),

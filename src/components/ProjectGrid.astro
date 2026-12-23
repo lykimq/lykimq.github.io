@@ -16,6 +16,7 @@ const { projects } = Astro.props;
       </p>
       <h3>{data.repo ? <a href={data.repo}>{data.name}</a> : data.name}</h3>
       {data.role && <p class="role">{data.role}</p>}
+      {data.status && <p class="role">{data.status}</p>}
       <p class="desc">{data.desc}</p>
       {data.private && <p class="foot"><span class="tag private">private</span></p>}
     </li>

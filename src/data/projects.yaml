@@ -1,6 +1,7 @@
-# group: telecom | past-research | mobile | apps | libraries | learning (page order in src/lib/project-groups.ts).
+# group: one of projectGroups in src/lib/project-groups.ts, which also sets the page order.
 # family: vitamin shows the project in the VITAMIN block. year: last active year.
 # private: true shows the description only, with no link to the code. role: my part in a team project.
+# status: release state of an app, such as its Google Play stage.
 
 # Telecom Paris
 - id: vitamin-model-checker
@@ -119,6 +120,7 @@
 - id: bible-daily
   name: Bible Fieldbook
   group: mobile
+  status: In testing on Google Play
   languages: [Kotlin, Python]
   year: 2026
   private: true
@@ -127,6 +129,7 @@
 - id: french-nationality
   name: Naturalisation Test Civique
   group: mobile
+  status: Preparing for Google Play release
   languages: [TypeScript]
   year: 2026
   repo: https://github.com/lykimq/French_nationality_questions
@@ -135,6 +138,7 @@
 - id: moneywise
   name: MoneyWise
   group: mobile
+  status: Test project
   languages: [TypeScript]
   year: 2025
   repo: https://github.com/lykimq/MoneyWise
@@ -207,9 +211,10 @@
   repo: https://github.com/lykimq/DEX_platform
   desc: Design notes and technical specification for a decentralized exchange with AMM and cross-chain support.
 
+# AI coding setup
 - id: claude-config
   name: claude-config
-  group: libraries
+  group: ai-tooling
   languages: [Python]
   year: 2026
   repo: https://github.com/lykimq/claude-config
