@@ -47,10 +47,13 @@
     - Tests, documentation and feature development in the Tezos node.
     - Training sessions, conferences and master classes.
     - text: >-
-        Taught in the 2019 Tezos blockchain course at the Faculty of IT, VNU University of Engineering
-        and Technology in Hanoi, run with Tezos Southeast Asia: blockchains, Tezos and Michelson,
-        functional programming and formal verification tools, with exercises on node setup, RPC and smart contracts.
+        Lecturer in the Tezos blockchain course of 8 to 12 July 2019 at the Faculty of IT, VNU University of
+        Engineering and Technology in Hanoi, run with Tezos Southeast Asia, with Vincent Botbol and
+        Diego Fernandez Pons. Taught Michelson, and with them functional programming, formal verification,
+        setting up a Tezos node, and delegation and baking.
       links:
+        - label: Course schedule
+          url: https://docs.google.com/spreadsheets/d/1xIunCZHItxN6A5b2qK6YZdryEY9SNJdWTMq3ksVJ_WE/edit?gid=0#gid=0
         - label: Course announcement
           url: https://www.fit.uet.vnu.edu.vn/en/290-2/
         - label: Course materials
