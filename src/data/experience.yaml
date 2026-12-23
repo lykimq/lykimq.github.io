@@ -90,24 +90,6 @@
   workMode: On site
   summary: Static analysis of biological networks. Main developer of KaSa, the static analyser for Kappa rule-based models, in OCaml, with Jérôme Feret.
 
-- id: tsinghua
-  org: Tsinghua University, LIAMA
-  orgAbout: Tsinghua is a public research university in Beijing and one of the top-ranked universities in China. LIAMA is the Sino-French laboratory created in 1997 by Inria and the Chinese Academy of Sciences.
-  role: Research intern, on a scholarship
-  start: 2010-05
-  end: 2010-10
-  place: Beijing, China
-  summary: Certification of polynomial interpretations on rationals, in Coq, supervised by Frédéric Blanqui. My PhD started here right after, in January 2011.
-
-- id: inria-bordeaux
-  org: Inria Bordeaux
-  orgAbout: Inria's research centre in Bordeaux.
-  role: Research master internship (M2), on a scholarship
-  start: 2009-06
-  end: 2009-11
-  place: Bordeaux, France
-  summary: Internship of the research master, funded by a scholarship. Studied and implemented 3D geometric routing algorithms and spanners.
-
 - id: iami
   org: Institute of Applied Mechanics and Informatics
   orgAbout: Research institute of the Vietnam Academy of Science and Technology.

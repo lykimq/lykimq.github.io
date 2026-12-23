@@ -34,13 +34,30 @@
       start: 2014-04
       end: 2014-10
 
+- id: tsinghua
+  school: Tsinghua University, LIAMA
+  schoolAbout: Tsinghua is a public research university in Beijing and one of the top-ranked universities in China. LIAMA is the Sino-French laboratory created in 1997 by Inria and the Chinese Academy of Sciences.
+  degree: Research internship, on a scholarship
+  place: Beijing, China
+  start: 2010-05
+  end: 2010-10
+  note: Certification of polynomial interpretations on rationals, in Coq, supervised by Frédéric Blanqui. My PhD started here right after, in January 2011.
+
 - id: msc
   school: Université Bordeaux 1
   schoolAbout: Bordeaux's university of science and technology, home of the LaBRI computer science lab; it merged into the University of Bordeaux in 2014.
   degree: Research master (MSc) in Computer Science, Software Engineering
   start: 2008
   end: 2009
-  note: Admitted directly to the second year (M2) on academic record, skipping the first. Graduated with distinction, then a scholarship funded the master's research internship at Inria Bordeaux.
+  note: Admitted directly to the second year (M2) on academic record, skipping the first. Graduated with distinction.
+  stages:
+    - org: Inria Bordeaux
+      orgAbout: >-
+        Inria's research centre in Bordeaux. Research internship of the master, funded by a scholarship:
+        studied and implemented 3D geometric routing algorithms and spanners.
+      place: Bordeaux, France
+      start: 2009-06
+      end: 2009-11
 
 - id: niit
   school: NIIT Vietnam

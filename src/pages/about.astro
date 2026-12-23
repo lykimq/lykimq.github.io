@@ -31,6 +31,7 @@ const education: TimelineItem[] = byStartDesc(await getDataCollection('education
   title: data.school,
   about: data.schoolAbout,
   subtitle: data.degree,
+  place: data.place,
   period: period(data.start, data.end),
   body: data.note,
   stages: data.stages.map((stage) => ({

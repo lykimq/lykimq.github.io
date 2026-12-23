@@ -39,6 +39,7 @@ const education = defineCollection({
     school: z.string(),
     schoolAbout: text.optional(),
     degree: text,
+    place: text.optional(),
     start: yearMonth,
     end: yearMonth,
     note: text.optional(),
