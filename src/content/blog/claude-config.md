@@ -1,11 +1,11 @@
 ---
 title: How I make Claude Code check its own work, and when I make it stop
-description: How claude-config keeps AI-written code planned, small, tested and reviewed, so I can read it and know how far to trust it, and why every review has a fixed number of rounds.
+description: How claude-config keeps AI-written code planned, small, tested and reviewed, so I can review it and know how far to trust it, and why every review has a fixed number of rounds.
 date: 2026-12-24
 tags: [claude-code, tooling]
 ---
 
-I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, how each part works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want to read, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
+I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, how each part works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want to review, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
 
 ## Contents
 
@@ -20,7 +20,9 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [A tester that uses the app](#a-tester-that-uses-the-app)
 - [Tester or reviewer: what each one catches](#tester-or-reviewer-what-each-one-catches)
 - [One setup, many languages](#one-setup-many-languages)
+- [Research that quotes its sources](#research-that-quotes-its-sources)
 - [Writing docs without repeating](#writing-docs-without-repeating)
+- [Keeping a record of mistakes](#keeping-a-record-of-mistakes)
 - [When it is worth it](#when-it-is-worth-it)
 - [What is inside](#what-is-inside)
 - [Install](#install)
@@ -29,7 +31,7 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 
 ## What goes wrong with AI-written code
 
-An AI agent writes code faster than I can read it. That speed is the problem as much as the gain:
+An AI agent writes code faster than I can review it. That speed is the problem as much as the gain:
 
 - Volume: one request can produce hundreds of lines across many files. I can review a small diff line by line. A large one I can only skim, and a series of large ones I cannot review at all.
 - Tests without a guide: asked to "add tests", an agent writes tests that pass. A test written after the code, by the same reasoning, often checks what the code does rather than what it should do, so it passes even when the code is wrong.
@@ -46,7 +48,7 @@ More rules in `CLAUDE.md` did not stop all three, so I added reviewers that cann
 
 ## What the setup is for
 
-The goal of claude-config is code that was written by AI and that I can still read, understand and trust, and know how far I can trust it. Concretely, every change that reaches me should be:
+The goal of claude-config is code that was written by AI and that I can still review, understand and trust, and know how far I can trust it. Concretely, every change that reaches me should be:
 
 - planned: I approved what it does and how before any code was written;
 - small enough to check, one step at a time;
@@ -201,6 +203,34 @@ When a project names no check commands, `/verify:verify-change` reads the build 
 
 For any other language, Claude uses the project's own commands and reports the jobs that have none as gaps. I wrote language rules only for the four I use; [Change it to fit your work](#change-it-to-fit-your-work) shows how to add one.
 
+## Research that quotes its sources
+
+Part of my work is research code, so Claude also reads papers for me. This is where an AI agent goes wrong most quietly, because the answer reads well whether or not it is true.
+
+Two things make it worse. The first is memory. Everything Claude reads stays in the session's context until the context fills up and is compacted, which replaces the full text with a summary. After that, Claude still remembers that a paper said something, but no longer has the exact sentence, the page, or the conditions behind a number. The second is that a summary of a summary drifts: each retelling rounds a number, drops a condition, or turns "suggests" into "shows".
+
+So research goes to the `researcher` agent, with rules that each answer one of these failures. Table 3 pairs them.
+
+**Table 3: How AI reading goes wrong, and the rule in the `researcher` agent that answers it.**
+
+| What goes wrong | What the researcher must do |
+| :--- | :--- |
+| A claim with no source, or a source that does not say it | quote the sentence or table entry behind each point, with its page, section or table number |
+| A number read off a figure, or made up to sound precise | report only numbers the source states in its text or tables; for a figure, describe it in words and say no number is stated |
+| Five papers repeating one result counted as five | trace a repeated number to the study that first reported it, and count several papers citing one study as one source |
+| "Suggests" turned into "shows" | separate what the source shows from what it suggests or assumes, and give the weight of each source (experiment, simulation, preprint, commentary) |
+| A confident answer where the literature has none | say plainly when the literature does not answer the question; a sub-question with no results is a finding |
+| A wrong reference | give the full reference and mark anything it could not confirm |
+
+Its report starts with a short answer, then the evidence per source, then what is still open. Because the quotes and pages are in the report, I can check any point myself. If a finding must last, I save the report to a file, because the report itself sits in the chat and is summarized when the context is compacted.
+
+Two more pieces guard the other end:
+
+- The `statistician` agent reviews the design of an experiment before a long run: whether it can answer the question, its assumptions, its sample size, how many outcomes were tried. It names the weakest link and says how far the conclusion would move if that link were fixed. It keeps "could not tell" apart from "no effect".
+- A hook in the `research` plugin flags paper citations in the comments and docstrings of code files (such as "from Lemma 3"), so Claude must fix them: a comment says what the code does, and papers, definitions and pages belong in the docs.
+
+The global rule behind all this is short: Claude never states a fact about code, an API or a paper that it has not opened or run; if the sources do not settle it, it says it does not know.
+
 ## Writing docs without repeating
 
 A generated doc can read well and still carry a number without its conditions, or say the same thing as another doc in slightly different words. When the two copies drift apart, a reader cannot tell which one is right. So the setup keeps one home for each fact:
@@ -212,6 +242,24 @@ A generated doc can read well and still carry a number without its conditions, o
 
 After Claude writes a doc, two agents that cannot edit read it. `doc-reviewer` reads it cold, as someone who has not seen the code: it lists undefined terms, skipped steps, and text that repeats another doc or section and should be a link to its one source. For a doc with results, `verifier` traces every number and claim to the command, file or paper page behind it. The `doc-style` skill gives every Markdown doc one format and a checklist of signs of AI-written prose; a generic sentence is replaced by a fact from a source, or cut.
 
+## Keeping a record of mistakes
+
+Claude does not remember the last session. A mistake it made yesterday, it can make again today, unless the mistake is written down somewhere it reads. Even within one session, once the context is compacted, the details of an earlier fix can be gone. So nothing that must last is kept only in the chat: it goes into a file, and each kind of mistake has its own file (Figure 4).
+
+![Three kinds of mistakes, the file each one is written to, and that all of them are read before the next piece of work](../../assets/blog/claude-config/mistake-record.svg)
+
+**Figure 4: Where each kind of mistake is written down.** Where the project keeps these files, each record is read before the next write, review or session, so a mistake found once is checked for again.
+
+- Marks: left boxes are where a mistake is found, right boxes are where it is written.
+
+Each record has its own readers:
+
+- Mistakes in results and docs: a project can keep `.claude/error_log.md`, one row per mistake with its pattern. Claude adds the row when a doc checker or an audit finds a mistake in a result or doc. `doc-writer` reads it before changing a result, and `doc-reviewer`, `verifier` and `docs-auditor` tag each finding with the past pattern it matches, or "new".
+- Bugs in features: the tester writes one row per bug in `.claude/qa/bugs.md` and one line per bug class in `classes.md`, and the code review of every later change checks against those classes ([A tester that uses the app](#a-tester-that-uses-the-app)).
+- Mistakes in how Claude works: when I give the same instruction twice, it becomes one line in `CLAUDE.md`. A rule that has no exceptions becomes a hook, so it no longer depends on Claude remembering it.
+
+The same idea covers the work in progress. The plan file holds what is done, the commit of each step, the decisions and the next step, so a new session starts from the file and not from a memory of the old chat. Agents get the `CLAUDE.md` and rules files but not my memory, so a preference that must reach them goes into a rules file.
+
 ## When it is worth it
 
 I use it on real repositories where a wrong change costs more than a slower session: libraries, apps, data pipelines, research code and its reports. For a quick prototype or a throwaway script, the checks cost more than they save.
@@ -222,9 +270,9 @@ The rest of this post is a reference: what is in the repository, how to install 
 
 The repository has two parts. The plugins hold the skills, agents and hooks; you install each one on its own from inside Claude Code. The starter is a set of plain files (rules and guides) that a script copies into `~/.claude`.
 
-A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 3 lists the plugins.
+A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 4 lists the plugins.
 
-**Table 3: The eleven plugins.**
+**Table 4: The eleven plugins.**
 
 | Plugin | Skills (commands) | Agents | Hooks |
 | :--- | :--- | :--- | :--- |
@@ -240,9 +288,9 @@ A skill is a written procedure that you start with a slash command, or that Clau
 | `qa` | `/qa:explore` | `explorer` | keeps the explorer's writes under `.claude/qa/` |
 | `android-ui` | `/android-ui:android-ui` | none | none |
 
-`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 4 lists the starter files and when each one loads.
+`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 5 lists the starter files and when each one loads.
 
-**Table 4: The starter files, copied into `~/.claude`.**
+**Table 5: The starter files, copied into `~/.claude`.**
 
 | File | What it holds | When it loads |
 | :--- | :--- | :--- |
@@ -308,9 +356,9 @@ The skills follow the `SKILL.md` format, which other agents read too. A script t
 python3 scripts/build_zips.py
 ```
 
-Table 5 lists the five packages.
+Table 6 lists the five packages.
 
-**Table 5: Skill packages built for other agents.**
+**Table 6: Skill packages built for other agents.**
 
 | Package | Skills inside |
 | :--- | :--- |
