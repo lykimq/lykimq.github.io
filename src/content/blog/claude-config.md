@@ -25,7 +25,7 @@ So I made the process slower at the right places. Every change that reaches me s
 
 For a large task (more than about 3 files or 100 changed lines, shared code or a public interface), my rules send Claude to Plan mode, where it can read but not edit. It writes the steps in order, the files each one touches and the check that proves each step. For a plan that commits the project to a design, Codex CLI (OpenAI) and Antigravity (Google) read the draft and list its weak points.
 
-Only after I approve does Claude write code, in small steps, each with the command that proves it. A small step that fails points to its cause; a large one hides it. The plan file records what is done and decided, so a new session picks up from the file, not from memory. I review the design once, in the plan, and then each small diff against it.
+After I approve, Claude writes code in small steps, each with its own check. If a small step's check fails, the bug is in the few lines it changed; after a large change it could be anywhere. The plan file records what is done and decided, so a new session picks up from the file. I review the design once, in the plan, and then each small diff against it.
 
 ## Rules are text, hooks are scripts
 
