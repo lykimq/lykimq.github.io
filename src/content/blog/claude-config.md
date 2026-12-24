@@ -7,6 +7,24 @@ tags: [claude-code, tooling]
 
 I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I needed it, how it works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want what it hands back to be tested and reviewed, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
 
+## Contents
+
+- [Why I built it](#why-i-built-it)
+- [Scripts for the limits that must hold](#scripts-for-the-limits-that-must-hold)
+- [One check before every hand-off](#one-check-before-every-hand-off)
+- [Reviewers that cannot edit](#reviewers-that-cannot-edit)
+- [Why I limit the number of reviews](#why-i-limit-the-number-of-reviews)
+- [Rules that stay short](#rules-that-stay-short)
+- [A tester that uses the app](#a-tester-that-uses-the-app)
+- [Tester or reviewer: what each one catches](#tester-or-reviewer-what-each-one-catches)
+- [One setup, many languages](#one-setup-many-languages)
+- [Writing docs without repeating](#writing-docs-without-repeating)
+- [When it is worth it](#when-it-is-worth-it)
+- [What is inside](#what-is-inside)
+- [Install](#install)
+- [Change it to fit your work](#change-it-to-fit-your-work)
+- [Use it with other agents](#use-it-with-other-agents)
+
 ## Why I built it
 
 Three things kept happening in my sessions:
@@ -89,9 +107,78 @@ A finished step is closed. Later steps do not review it again unless I give feed
 
 Each rule is written so that a command or a file check can verify it. When I give Claude the same instruction twice, it becomes one line in `CLAUDE.md`. `/config-audit:config-audit`, which can also run on a weekly timer, checks the size of each file and looks for duplicates, contradictions and broken references across rules, agents, skills and memory.
 
-## Docs get their own checks
+## A tester that uses the app
 
-A generated doc can read well and still carry a number without its conditions, or a summary stronger than the result. After Claude writes a doc, two agents that cannot edit read it: `doc-reviewer` reads it as someone who has not seen the code and lists undefined terms and skipped steps, and for a doc with results, `verifier` traces every number and claim to the command, file or paper page behind it. The `doc-style` skill gives every Markdown doc one format and a checklist of signs of AI-written prose. A generic sentence is replaced by a fact from a source, or cut.
+The tester came from a bug that no test and no review caught. In my Bible app, a chapter's People list showed "Ephraim, aged 1737". The data had linked the town Ephraim of John 11:54 to Joseph's son, and nothing put an upper bound on an age. Only someone looking at the screen would see that no person is 1737 years old.
+
+So I added `/qa:explore <feature>`. It hands a finished feature to the `explorer` agent, which works like a human tester in three steps, cheapest first (Figure 2):
+
+1. Probes: it reruns the feature's saved scripts in `.claude/qa/probes/`. Each script prints nothing when all is fine, so a clean rerun costs almost nothing to read.
+2. Sweep: it computes every value the feature's screens would show, for every item and not only the one on screen, and checks each value against plausibility oracles. An oracle is a simple test of whether a value makes sense: a range (for example, an age between 0 and 150), the kind of thing a name refers to (a person, not a town), an order, an empty or duplicated label. A sweep that finds a bug is saved as a new probe.
+3. UI walk: on an emulator or a phone, through `/android-ui:android-ui`, it does what a user would do, tries the edge cases and the ways in from other features, and takes a screenshot to confirm what it found.
+
+![Flow of the tester through probes, sweep and UI walk, and how a bug it finds reaches the next code review](../../assets/blog/claude-config/qa-tester.svg)
+
+**Figure 2: How the tester checks a finished feature.** Each bug it finds becomes a row in `bugs.md`, and its bug class (a one-line pattern of that kind of bug, kept in `classes.md`) goes to every later code review.
+
+- Marks: square boxes are steps, the dashed box is a probe saved for the next run.
+
+The tester never fixes anything. It writes one row per bug in `.claude/qa/bugs.md` and one line per bug class in `.claude/qa/classes.md`, and a hook keeps its Edit and Write calls inside `.claude/qa/`, while `git-safety` blocks its shell writes. I decide what gets fixed. The bug classes then work as a memory: `/verify:verify-change` gives them to its code review, so new code is checked against the bugs this project has already had.
+
+## Tester or reviewer: what each one catches
+
+A reviewer and a tester look at different things, so each catches bugs the other misses. Table 1 compares them.
+
+**Table 1: Reviewer and tester side by side.**
+
+| | Reviewer (`/code-review`, auditors) | Tester (`/qa:explore`) |
+| :--- | :--- | :--- |
+| Looks at | the diff: the lines that changed | the running feature and every value it shows |
+| Asks | is this code correct for the inputs it handles? | does what the user sees make sense? |
+| Catches | a wrong condition, a missing check, a security hole | a wrong value from correct code, such as an age of 1737 from bad data |
+| When | after every code change | when a feature is finished or a change touches what it shows |
+| Leaves behind | findings in the report | rows in `bugs.md`, saved probes, bug classes for later reviews |
+
+The Ephraim bug shows the difference: the wrong link was in the data, so it showed only on the screen.
+
+## One setup, many languages
+
+The global `CLAUDE.md` never names a tool. It says "the formatter, linter, type checker and tests pass", and each language rule and each project's own `CLAUDE.md` say which commands those are. That is why the same global file works in a Python, Rust, OCaml or Kotlin repository.
+
+What Claude knows about a language comes from a rule that loads only when a file of that language opens. Figure 3 shows what happens when Claude opens a Python file, and where the check commands come from at hand-off.
+
+![Rules loaded for a Python file, and the order in which verify-change finds the check commands](../../assets/blog/claude-config/languages.svg)
+
+**Figure 3: Rules and check commands for a Python file.** Only the Python rule loads with the general ones, so a Kotlin session never carries the Rust rules.
+
+- Marks: square boxes are files or steps, the rounded box is a question.
+
+When a project names no check commands, `/verify:verify-change` reads the build files (`Makefile`, `package.json`, `pyproject.toml`, `Cargo.toml` and others), and then the `verify-tools` skill. That skill is the one list of tools per language, and Table 2 shows its first row. The same skill also lists, per language, the tools for profiling, benchmarks, property tests, mutation testing, dead code, coverage and fuzzing, which `/verify:harden`, `/verify:speedup` and the auditors use.
+
+**Table 2: Default format, lint, type and test commands per language, from `verify-tools`.**
+
+| Language | Commands |
+| :--- | :--- |
+| Python | `ruff format --check`, `ruff check`, `basedpyright`, `pytest -q` |
+| Rust | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
+| OCaml | `dune build @fmt`, `dune build`, `dune runtest` |
+| Kotlin (Android) | Gradle tasks `lintDebug testDebugUnitTest assembleDebug` |
+| TypeScript / JavaScript | `prettier --check .`, `eslint .`, `tsc --noEmit`, the project's `vitest run` or `jest` |
+| Go | `gofmt -l .`, `go vet ./...`, `staticcheck ./...`, `go test ./...` |
+| Java | `spotlessCheck` or `mvn spotless:check`, compile, then `gradle test` or `mvn test` |
+
+For any other language, Claude uses the project's own commands and reports the jobs that have none as gaps. I wrote language rules only for the four I use; [Change it to fit your work](#change-it-to-fit-your-work) shows how to add one.
+
+## Writing docs without repeating
+
+A generated doc can read well and still carry a number without its conditions, or say the same thing as another doc in slightly different words. When the two copies drift apart, a reader cannot tell which one is right. So the setup keeps one home for each fact:
+
+- One doc is the source of each number. Other docs copy it with its conditions or link to it, and after a number changes, Claude searches every doc for the old value.
+- One copy of each instruction. A rule lives in the one place that loads at the right time: `CLAUDE.md` for every session, a rule file for one file type, a guide for on-demand reading. `/config-audit:config-audit` finds the same instruction written twice across `CLAUDE.md`, rules, guides, agents and memory.
+- One copy of each piece of logic, in code and in config: Claude searches for an existing one and extends it before adding a new one.
+- One source for the skill ZIPs: `scripts/build_zips.py` builds them from `plugins/`, so I never edit two copies.
+
+After Claude writes a doc, two agents that cannot edit read it. `doc-reviewer` reads it cold, as someone who has not seen the code: it lists undefined terms, skipped steps, and text that repeats another doc or section and should be a link to its one source. For a doc with results, `verifier` traces every number and claim to the command, file or paper page behind it. The `doc-style` skill gives every Markdown doc one format and a checklist of signs of AI-written prose; a generic sentence is replaced by a fact from a source, or cut.
 
 ## When it is worth it
 
@@ -103,9 +190,9 @@ The rest of this post is a reference: what is in the repository, how to install 
 
 The repository has two parts. The plugins hold the skills, agents and hooks; you install each one on its own from inside Claude Code. The starter is a set of plain files (rules and guides) that a script copies into `~/.claude`.
 
-A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 1 lists the plugins.
+A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 3 lists the plugins.
 
-**Table 1: The eleven plugins.**
+**Table 3: The eleven plugins.**
 
 | Plugin | Skills (commands) | Agents | Hooks |
 | :--- | :--- | :--- | :--- |
@@ -121,9 +208,9 @@ A skill is a written procedure that you start with a slash command, or that Clau
 | `qa` | `/qa:explore` | `explorer` | keeps the explorer's writes under `.claude/qa/` |
 | `android-ui` | `/android-ui:android-ui` | none | none |
 
-`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 2 lists the starter files and when each one loads.
+`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 4 lists the starter files and when each one loads.
 
-**Table 2: The starter files, copied into `~/.claude`.**
+**Table 4: The starter files, copied into `~/.claude`.**
 
 | File | What it holds | When it loads |
 | :--- | :--- | :--- |
@@ -189,9 +276,9 @@ The skills follow the `SKILL.md` format, which other agents read too. A script t
 python3 scripts/build_zips.py
 ```
 
-Table 3 lists the five packages.
+Table 5 lists the five packages.
 
-**Table 3: Skill packages built for other agents.**
+**Table 5: Skill packages built for other agents.**
 
 | Package | Skills inside |
 | :--- | :--- |
