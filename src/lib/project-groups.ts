@@ -1,6 +1,6 @@
 // Shared by the content schema and the Projects page, which shows the groups in this order.
 export const projectGroups = [
-  'telecom', 'past', 'mobile', 'ai-tooling', 'games', 'libraries', 'learning', 'apps',
+  'telecom', 'past', 'mobile', 'desktop', 'ai-tooling', 'games', 'libraries', 'learning', 'apps',
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
@@ -18,6 +18,7 @@ export const projectGroupText: Record<ProjectGroup, { title: string; lede: strin
     lede: 'Tezos from my years at Nomadic Labs and Marigold; KaSa from Inria and ENS Paris; Rainbow and CoLoR from my master internship and PhD.',
   },
   mobile: { title: 'Mobile apps', lede: 'Offline Android apps, each with its own SQLite database, so they work without a network.' },
+  desktop: { title: 'Desktop apps', lede: 'Python apps with a Qt window for my own use on Ubuntu.' },
   apps: { title: 'Web', lede: 'Web services and demos.' },
   games: {
     title: 'Games',

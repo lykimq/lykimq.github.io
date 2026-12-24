@@ -231,6 +231,37 @@
     - Questions and answers read aloud, with an optional Google cloud voice.
     - Light and dark themes, text size and line spacing; the questions live in a local SQLite database.
 
+# Desktop apps
+- id: wattpad-reader
+  name: wpread
+  group: desktop
+  platform: Ubuntu
+  languages: [Python]
+  year: 2026
+  private: true
+  desc: >-
+    Desktop app (Qt) that downloads the stories saved in my Wattpad account and reads them offline,
+    using the Firefox login so it never asks for a password.
+  features:
+    - Library with shelves (reading, read, exported), search, sorting, favourite authors and a trash with restore.
+    - Chapters read aloud by an AI voice and exported as MP3 or MP4, with English and Vietnamese voices that run online or on the computer.
+    - A whole story exported as one PDF for a tablet.
+
+- id: ytdl
+  name: ytdl
+  group: desktop
+  platform: Ubuntu
+  languages: [Python]
+  year: 2026
+  private: true
+  desc: >-
+    Desktop app (Qt) that downloads a YouTube video or a whole playlist as MP4 or MP3, with yt-dlp
+    and a bundled ffmpeg.
+  features:
+    - A playlist goes to one folder, numbered in playlist order; a video that fails is listed and the rest continue.
+    - Resume after an error or a cancel, skipping finished videos and continuing a partial file.
+    - Optional browser cookies (Brave or Chrome) for videos that ask to sign in.
+
 # Web
 - id: manage-expense-urweb
   name: Expense workflow in Ur/Web
