@@ -225,11 +225,11 @@
     Offline Android app (React Native, Expo) to learn the questions of the 2026 livret du citoyen
     for the French naturalisation interview.
   features:
-    - The questions chapter by chapter and section by section, plus the personal interview questions, each with an explained answer.
-    - One search over questions and answers, with a chapter filter and a filter for the questions public sources report as asked at the interview.
-    - About 170 questions show a diagram, such as the institutions, local government, a timeline of French history or the symbols of the Republic; others show a map of France, Europe or the overseas territories.
-    - Questions and answers read aloud, with an optional Google cloud voice.
-    - Light and dark themes, text size and line spacing; the questions live in a local SQLite database.
+    - 689 questions on the livret, from the foreword through the five parts to the annexes, read section by section, each with an explained answer; plus 126 personal interview questions with sample answers.
+    - One search over questions and answers, with a chapter filter and a filter for the questions that several public sources or an interview account name.
+    - 169 questions show a figure, such as a timeline of French history, the symbols of the Republic, the institutions, the levels of local government, or a map of France, Europe or the overseas territories.
+    - Questions and answers read aloud with the phone's voice, or with a Google cloud voice when online.
+    - Light, dark or system theme, text size and line spacing; the questions live in a local SQLite database.
 
 - id: tin-lanh-cho-nguoi-viet
   name: Tin Lành cho người Việt
