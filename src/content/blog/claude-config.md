@@ -1,15 +1,17 @@
 ---
 title: How I make Claude Code check its own work, and when I make it stop
-description: Why I built claude-config, how hooks and read-only reviewers catch what Claude misses, and why every review has a fixed number of rounds.
+description: How claude-config keeps AI-written code planned, small, tested and reviewed, so I can read it and know how far to trust it, and why every review has a fixed number of rounds.
 date: 2026-12-24
 tags: [claude-code, tooling]
 ---
 
-I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I needed it, how it works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want what it hands back to be tested and reviewed, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
+I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, how each part works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want to read, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
 
 ## Contents
 
-- [Why I built it](#why-i-built-it)
+- [What goes wrong with AI-written code](#what-goes-wrong-with-ai-written-code)
+- [What the setup is for](#what-the-setup-is-for)
+- [A plan before any code or test](#a-plan-before-any-code-or-test)
 - [Scripts for the limits that must hold](#scripts-for-the-limits-that-must-hold)
 - [One check before every hand-off](#one-check-before-every-hand-off)
 - [Reviewers that cannot edit](#reviewers-that-cannot-edit)
@@ -25,15 +27,45 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [Change it to fit your work](#change-it-to-fit-your-work)
 - [Use it with other agents](#use-it-with-other-agents)
 
-## Why I built it
+## What goes wrong with AI-written code
 
-Three things kept happening in my sessions:
+An AI agent writes code faster than I can read it. That speed is the problem as much as the gain:
+
+- Volume: one request can produce hundreds of lines across many files. I can review a small diff line by line. A large one I can only skim, and a series of large ones I cannot review at all.
+- Tests without a guide: asked to "add tests", an agent writes tests that pass. A test written after the code, by the same reasoning, often checks what the code does rather than what it should do, so it passes even when the code is wrong.
+- No proof it works: the code compiles and looks right, but nobody ran the checks, so nobody knows.
+- Design drift: without a plan, each change solves the problem in front of it. The same logic appears twice, helpers pile up, and the design gets harder to follow with every session.
+
+And three things kept happening in my own sessions:
 
 - Claude said "done" when the work was not done. The tests had not run, or a step was skipped.
-- Claude agreed with itself. When I asked it to review code it had just written, it accepted the same reasoning that had produced the code, so the review found nothing.
+- Claude agreed with itself. When I asked it to review code it had just written, it accepted the same reasoning that had produced the code.
 - Claude sometimes ignored a rule in `CLAUDE.md`, the instruction file Claude Code loads at the start of every session.
 
-Writing more rules did not fix any of these. So I split the jobs: Claude writes the code. Reviewers that cannot edit check it, a second AI from another vendor reads the risky parts, and scripts enforce the few limits that must always hold.
+More rules in `CLAUDE.md` did not stop all three, so I added reviewers that cannot edit and hooks for the limits that must hold.
+
+## What the setup is for
+
+The goal of claude-config is code that was written by AI and that I can still read, understand and trust, and know how far I can trust it. Concretely, every change that reaches me should be:
+
+- planned: I approved what it does and how before any code was written;
+- small enough to check, one step at a time;
+- well designed and readable: one copy of each piece of logic, no dead code, comments that say why;
+- tested by tests that fail without the change, so they test something;
+- reviewed by someone other than the writer;
+- reported with the commands that ran, their output, and what was not verified.
+
+To get there, I split the jobs. Claude writes the code. Reviewers that cannot edit check it, a second AI from another vendor reads the risky parts, a tester uses the finished feature, and scripts enforce the few limits that must always hold. The sections below take these one by one.
+
+## A plan before any code or test
+
+Most of the control happens before the first line of code. For a large task (more than about 3 files or 100 changed lines, a change to shared code or a public interface, or several separate behaviours), my rules tell Claude to switch to Plan mode, a Claude Code mode where it can read the code but not edit it. There it writes a plan: the steps in order, the files each one touches, the check that proves each step, and what could go wrong.
+
+For a complex plan, or one that commits the project to a design, Codex CLI (OpenAI) and Antigravity (Google) read the draft in parallel through `/delegate:delegate` and list its weak points and missing cases before I approve it. Since a run sends the repository to them, a hook asks me first, unless I have agreed to all runs. If the idea itself is still loose, `/interview-me:interview-me` asks me questions until I can say what I will build and what I will not.
+
+Only after I approve does Claude write code, and then in small steps, each with the command that proves it, run before the next step. A small step that fails points to its cause; a large one hides it. The plan file records what is done, the commit of each step, the decisions made and what is still missing, so a new session can pick up from it.
+
+I review the design once, in the plan, and then each small diff against it.
 
 ## Scripts for the limits that must hold
 
