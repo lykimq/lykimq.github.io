@@ -251,7 +251,7 @@
   status: In development
   languages: [Kotlin]
   year: 2026
-  repo: https://github.com/lykimq/Travel-Mobile
+  private: true
   desc: >-
     Android app (Kotlin, Jetpack Compose, Room) to plan trips, with Google sign-in and Firebase.
   features:
