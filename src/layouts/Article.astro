@@ -8,9 +8,10 @@ interface Props {
   description: string;
   date: Date;
   draft: boolean;
+  minutes: number;
 }
 
-const { title, description, date, draft } = Astro.props;
+const { title, description, date, draft, minutes } = Astro.props;
 ---
 <Base title={title} description={description}>
   <article class="wrap">
@@ -19,6 +20,7 @@ const { title, description, date, draft } = Astro.props;
       <h1>{title}</h1>
       <p class="meta">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span>{minutes} min read</span>
         <DraftTag isDraft={draft} />
       </p>
       <slot name="meta" />
@@ -32,4 +34,5 @@ const { title, description, date, draft } = Astro.props;
 
 <style>
   h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 22ch; }
+  .page-head > .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
 </style>

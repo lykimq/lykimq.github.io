@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import SectionIcon from '../../components/SectionIcon.astro';
-import { entryPath, getBlogPosts, pagePath, type BlogPost } from '../../lib/content';
+import { entryPath, getBlogPosts, pagePath, readingMinutes, type BlogPost } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getBlogPosts()).map((post) => ({ params: { slug: entryPath(post.id).slug }, props: { post } }));
@@ -15,7 +15,7 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Article {...post.data}>
+<Article {...post.data} minutes={readingMinutes(post)}>
   <p slot="kicker" class="section-mark"><a href={pagePath('blog')}><SectionIcon section="blog" />Blog</a></p>
   <p slot="meta" class="meta extra">
     {post.data.tags.map((tag) => <a class="tag" href={pagePath('blog', 'tags', tag)}>#{tag}</a>)}

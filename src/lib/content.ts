@@ -28,6 +28,16 @@ export function formatDate(date: Date): string {
   return date.toLocaleDateString(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
+// A common figure for adults reading prose on screen; code and tables read slower, so this errs short.
+const WORDS_PER_MINUTE = 230;
+
+/** Minutes to read a Markdown entry, rounded up, at least 1. */
+export function readingMinutes(entry: { id: string; body?: string }): number {
+  if (entry.body === undefined) throw new Error(`Content entry "${entry.id}" has no Markdown body to time`);
+  const wordCount = entry.body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE));
+}
+
 /** Formats "YYYY" or "YYYY-MM" for display; null means the job is ongoing. */
 export function formatYearMonth(value: string | null, presentLabel: string): string {
   if (value === null) return presentLabel;

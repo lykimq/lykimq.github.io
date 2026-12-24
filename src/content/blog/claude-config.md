@@ -7,7 +7,8 @@ tags: [claude-code, tooling]
 
 I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, how each part works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want to review, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
 
-## Contents
+<details>
+<summary>Contents</summary>
 
 - [What goes wrong with AI-written code](#what-goes-wrong-with-ai-written-code)
 - [What the setup is for](#what-the-setup-is-for)
@@ -20,6 +21,7 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [A tester that uses the app](#a-tester-that-uses-the-app)
 - [Tester or reviewer: what each one catches](#tester-or-reviewer-what-each-one-catches)
 - [One setup, many languages](#one-setup-many-languages)
+- [How I want the code written](#how-i-want-the-code-written)
 - [Research that quotes its sources](#research-that-quotes-its-sources)
 - [Writing docs without repeating](#writing-docs-without-repeating)
 - [Keeping a record of mistakes](#keeping-a-record-of-mistakes)
@@ -28,6 +30,8 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [Install](#install)
 - [Change it to fit your work](#change-it-to-fit-your-work)
 - [Use it with other agents](#use-it-with-other-agents)
+
+</details>
 
 ## What goes wrong with AI-written code
 
@@ -203,15 +207,58 @@ When a project names no check commands, `/verify:verify-change` reads the build 
 
 For any other language, Claude uses the project's own commands and reports the jobs that have none as gaps. I wrote language rules only for the four I use; [Change it to fit your work](#change-it-to-fit-your-work) shows how to add one.
 
+## How I want the code written
+
+Review is easier when the code is easy to read, so the starter's `rules/code.md` tells Claude how to write it. It loads when a Python, TypeScript, Rust, OCaml, shell or Kotlin file opens, and its rules do not depend on the language.
+
+Before writing, Claude reads the surrounding code and matches its naming and structure. It takes the first option that fully works, in this order: code already in the repository, then the standard library, then a dependency already installed, and only then new code. No new dependency for a few lines.
+
+Names carry most of the meaning, so they have rules of their own. Table 3 lists them with the examples from the rule file.
+
+**Table 3: Naming rules.**
+
+| Kind of name | Rule | Example |
+| :--- | :--- | :--- |
+| Function | a verb and what it acts on, so a reader can call it without reading the body; a name that needs "and" means two functions | `parse_invoice` |
+| Variable, type, module | the domain's words, spelled out | `order_count`, not `oc` (`i`, `db`, `url` are fine) |
+| Boolean | reads as a question | `is_paid`, `has_children` |
+| Value with a unit the type does not carry | the unit in the name | `timeout_s` |
+| File | one concept per file, and the name says which | `parse_invoice.py`, `OrderList.kt` |
+
+Size has rules too, but as a guide rather than a target:
+
+- A function does one thing and fits on one screen, about 30 lines. At 40 or more, Claude looks for a part it can name and extract. It splits by meaning, not to reach a number: a 35-line function that reads straight through can stay, and a 15-line one that mixes parsing and I/O should not.
+- A function works at one level. Read in order, the names of the steps it calls tell what it does. Claude does not extract a helper that only restates its lines under a name like `step2`.
+- A file holds one concept. Past about 500 lines, Claude looks for a concept to split out.
+- A file starts with its settings (named constants with units and sources), then small helpers, then the main units, so a change to one output is made in one visible place.
+
+The rest keeps the code small and honest: one copy of each piece of logic (a second copy is extracted and both callers use it), no dead code (no unused functions, parameters or imports, no commented-out code; delete instead of disabling), and invalid input fails loudly with a message that names the value. A comment says why, in two lines at most; the `comment-limit` hook blocks longer comment blocks in Python and Kotlin.
+
+### Refactor, speed up, shrink
+
+Changing code that already works is where AI-written changes can break things without any error showing. So a refactor, a speed-up and a deletion all follow the same loop (Figure 4): pin the behaviour first, change one thing, show the behaviour is the same, and only then keep the step.
+
+![Loop for a refactor, a speed-up or a deletion: pin behaviour, change one thing, compare, then commit or undo](../../assets/blog/claude-config/safe-change.svg)
+
+**Figure 4: One loop for changing code that works.** Each step is kept only if the behaviour is unchanged, so a difference always points to the last step.
+
+- Marks: square boxes are steps, the rounded box is a question, dashed arrows go back to the next step or, after an undo, to a new attempt. "Faster" applies to a speed-up and "smaller" to a shrink; a refactor needs only the same behaviour.
+
+The three differ in what they change and how they prove it:
+
+- Refactor: it changes structure, never behaviour. Claude pins the behaviour with the tests or a golden comparison (saved outputs of the old code that the new code must match: pixels for plots, rows for result tables, bytes for files), extracts one piece at a time and reruns the checks after each. It keeps the public signature, the edge cases, the error messages and the side effects and their order. A behaviour change is a separate step with its own check. When code it touches is poorly structured, Claude refactors it as part of the work if the fix is small, and proposes it if it is large.
+- `/verify:speedup`: Claude keeps a copy of the old code, so a differential check can compare old and new outputs on the same inputs, and benchmarks a release build (at least 5 runs, median and spread). The read-only `perf-auditor` agent lists the likely causes from the profile (a report of where the time goes). Claude then changes one thing per step, in this order: algorithm, data structure, avoided work (caching, batching, one query instead of many), allocation and I/O, then parallel or native code. A step stays only if the outputs match and the benchmark shows the gain. It never changes outputs, rounding, ordering or error messages to gain speed.
+- `/verify:shrink`: Claude lists the features to keep with a check for each, measures the size, and collects candidates with the read-only `code-auditor` agent and the language's dead-code tools: unused code, unused dependencies, duplicate logic, abstractions with only one caller. It shows me the whole list once and I pick. Then it removes one candidate per step, reruns every feature check, and commits each step on its own when my Git rules allow it (otherwise it asks first).
+
 ## Research that quotes its sources
 
 Part of my work is research code, so Claude also reads papers for me. This is where an AI agent goes wrong most quietly, because the answer reads well whether or not it is true.
 
 Two things make it worse. The first is memory. Everything Claude reads stays in the session's context until the context fills up and is compacted, which replaces the full text with a summary. After that, Claude still remembers that a paper said something, but no longer has the exact sentence, the page, or the conditions behind a number. The second is that a summary of a summary drifts: each retelling rounds a number, drops a condition, or turns "suggests" into "shows".
 
-So research goes to the `researcher` agent, with rules that each answer one of these failures. Table 3 pairs them.
+So research goes to the `researcher` agent, with rules that each answer one of these failures. Table 4 pairs them.
 
-**Table 3: How AI reading goes wrong, and the rule in the `researcher` agent that answers it.**
+**Table 4: How AI reading goes wrong, and the rule in the `researcher` agent that answers it.**
 
 | What goes wrong | What the researcher must do |
 | :--- | :--- |
@@ -244,11 +291,11 @@ After Claude writes a doc, two agents that cannot edit read it. `doc-reviewer` r
 
 ## Keeping a record of mistakes
 
-Claude does not remember the last session. A mistake it made yesterday, it can make again today, unless the mistake is written down somewhere it reads. Even within one session, once the context is compacted, the details of an earlier fix can be gone. So nothing that must last is kept only in the chat: it goes into a file, and each kind of mistake has its own file (Figure 4).
+Claude does not remember the last session. A mistake it made yesterday, it can make again today, unless the mistake is written down somewhere it reads. Even within one session, once the context is compacted, the details of an earlier fix can be gone. So nothing that must last is kept only in the chat: it goes into a file, and each kind of mistake has its own file (Figure 5).
 
 ![Three kinds of mistakes, the file each one is written to, and that all of them are read before the next piece of work](../../assets/blog/claude-config/mistake-record.svg)
 
-**Figure 4: Where each kind of mistake is written down.** Where the project keeps these files, each record is read before the next write, review or session, so a mistake found once is checked for again.
+**Figure 5: Where each kind of mistake is written down.** Where the project keeps these files, each record is read before the next write, review or session, so a mistake found once is checked for again.
 
 - Marks: left boxes are where a mistake is found, right boxes are where it is written.
 
@@ -270,9 +317,9 @@ The rest of this post is a reference: what is in the repository, how to install 
 
 The repository has two parts. The plugins hold the skills, agents and hooks; you install each one on its own from inside Claude Code. The starter is a set of plain files (rules and guides) that a script copies into `~/.claude`.
 
-A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 4 lists the plugins.
+A skill is a written procedure that you start with a slash command, or that Claude loads when your request matches its description. An agent is a helper Claude starts for one job, with its own model and its own list of tools. Table 5 lists the plugins.
 
-**Table 4: The eleven plugins.**
+**Table 5: The eleven plugins.**
 
 | Plugin | Skills (commands) | Agents | Hooks |
 | :--- | :--- | :--- | :--- |
@@ -288,9 +335,9 @@ A skill is a written procedure that you start with a slash command, or that Clau
 | `qa` | `/qa:explore` | `explorer` | keeps the explorer's writes under `.claude/qa/` |
 | `android-ui` | `/android-ui:android-ui` | none | none |
 
-`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 5 lists the starter files and when each one loads.
+`verify` calls the agents in `auditors`, so installing `verify` installs `auditors` with it. Table 6 lists the starter files and when each one loads.
 
-**Table 5: The starter files, copied into `~/.claude`.**
+**Table 6: The starter files, copied into `~/.claude`.**
 
 | File | What it holds | When it loads |
 | :--- | :--- | :--- |
@@ -356,9 +403,9 @@ The skills follow the `SKILL.md` format, which other agents read too. A script t
 python3 scripts/build_zips.py
 ```
 
-Table 6 lists the five packages.
+Table 7 lists the five packages.
 
-**Table 6: Skill packages built for other agents.**
+**Table 7: Skill packages built for other agents.**
 
 | Package | Skills inside |
 | :--- | :--- |
