@@ -220,7 +220,7 @@
   status: Preparing for Google Play release
   languages: [TypeScript]
   year: 2026
-  repo: https://github.com/lykimq/French_nationality_questions
+  private: true
   desc: >-
     Offline Android app (React Native, Expo) to learn the questions of the 2026 livret du citoyen
     for the French naturalisation interview.
