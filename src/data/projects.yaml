@@ -3,7 +3,7 @@
 # private: true shows the description only, with no link to the code. role: my part in a team project.
 # platform: what the first language runs on, such as an RTOS; shown after the languages, not listed as a language on Skills.
 # status: release state of an app, such as its Google Play stage.
-# site: a public website of the project. pypi: the package name on PyPI. Both show as links on the card.
+# site: a public website of the project. pypi: the package name on PyPI. post: the slug of a blog post about it. All show as links on the card.
 # since: YYYY-MM start of an ongoing project; the card shows "start – present" and groups list them oldest first.
 # features: what an app lets its user do, one line each, listed under the description.
 # directions: main parts or lines of work inside one project (name, desc, optional repo), listed on the card.
@@ -386,19 +386,10 @@
   languages: [Python]
   year: 2026
   repo: https://github.com/lykimq/claude-config
+  post: claude-config
   desc: >-
-    The Claude Code setup I use every day, packaged as eleven plugins and a starter ~/.claude config.
-    I built it because Claude kept saying "done" when it was not, agreed with itself when reviewing
-    its own work, and sometimes ignored a rule. Here Claude writes, while read-only agents, other AIs
-    and hooks check, so what reaches me has been tested and reviewed, with the evidence attached.
-  features:
-    - /verify:verify-change after every code change runs the project checks, a test that must fail without the change, a code review of the final diff, and performance, security or docs checks as the diff needs; a Stop hook sends Claude back if it skips this.
-    - Read-only review and audit agents (security, design, code, tests, docs, performance) with no Edit or Write tool, briefed with the code rather than Claude's conclusion.
-    - git-safety hooks that deny push, rebase, amend, --no-verify, git add . and commands that delete work, with tests on sample commands.
-    - Second opinions from Codex CLI and Antigravity on plans and debugging, and from Codex CLI on security-relevant diffs.
-    - /verify:harden adds property and mutation tests; /verify:speedup keeps only speed-ups a benchmark measures, with the output unchanged.
-    - Rules written so a command or file check can verify them; the global CLAUDE.md stays under 50 lines, and language rules load only when a matching file opens.
-    - Docs agents and a style skill, with a writer, a cold reviewer, and a verifier that traces every number to its source.
+    The Claude Code setup I use every day, packaged as eleven plugins and a starter ~/.claude config:
+    Claude writes, while read-only agents, other AIs and git-safety hooks check its work.
 
 # Learning languages
 - id: mini-chain

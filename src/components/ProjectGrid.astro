@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatYearMonth } from '../lib/content';
+import { formatYearMonth, pagePath } from '../lib/content';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -34,9 +34,10 @@ const { projects, list = false } = Astro.props;
           ))}
         </ul>
       )}
-      {(data.private || data.site || data.pypi) && (
+      {(data.private || data.site || data.pypi || data.post) && (
         <p class="foot">
           {data.private && <span class="tag private">private</span>}
+          {data.post && <a class="tag" href={pagePath('blog', data.post)}>Blog post</a>}
           {data.site && <a class="tag" href={data.site}>Website ↗</a>}
           {data.pypi && <a class="tag" href={`https://pypi.org/project/${data.pypi}/`}>PyPI ↗</a>}
         </p>

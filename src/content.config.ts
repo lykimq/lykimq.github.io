@@ -114,6 +114,7 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
     pypi: z.string().regex(/^[A-Za-z0-9._-]+$/, 'pypi must be a package name').optional(),
+    post: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'post must be a blog slug').optional(),
     private: z.boolean().default(false),
     featured: z.boolean().default(false),
     features: z.array(text).default([]),
