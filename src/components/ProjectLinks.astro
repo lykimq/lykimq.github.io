@@ -1,0 +1,32 @@
+---
+import { pagePath, type Project } from '../lib/content';
+
+interface Props {
+  id: Project['id'];
+  data: Project['data'];
+  /** Link to the project's own page; the card sets it, the page itself does not. */
+  hasPage?: boolean;
+  /** Link to the code; the card links it from the project name instead. */
+  showCode?: boolean;
+  /** Placement class for the caller, which styles it with :global. */
+  class?: string;
+}
+
+const { id, data, hasPage = false, showCode = false, class: className } = Astro.props;
+const links: { label: string; href: string }[] = [];
+if (hasPage) links.push({ label: 'Project page', href: pagePath('projects', id) });
+if (showCode && data.repo) links.push({ label: 'Code ↗', href: data.repo });
+if (data.post) links.push({ label: 'Blog post', href: pagePath('blog', data.post) });
+if (data.site) links.push({ label: 'Website ↗', href: data.site });
+if (data.pypi) links.push({ label: 'PyPI ↗', href: `https://pypi.org/project/${data.pypi}/` });
+---
+{(data.private || links.length > 0) && (
+  <p class={className}>
+    {data.private && <span class="tag private">private</span>}
+    {links.map((link) => <a class="tag" href={link.href}>{link.label}</a>)}
+  </p>
+)}
+
+<style>
+  p { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+</style>

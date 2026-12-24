@@ -9,9 +9,11 @@ interface Props {
   date: Date;
   draft: boolean;
   minutes: number;
+  /** Words before the date, such as "Updated" on a page that keeps changing. */
+  dateLabel?: string;
 }
 
-const { title, description, date, draft, minutes } = Astro.props;
+const { title, description, date, draft, minutes, dateLabel } = Astro.props;
 ---
 <Base title={title} description={description}>
   <article class="wrap">
@@ -19,7 +21,8 @@ const { title, description, date, draft, minutes } = Astro.props;
       <slot name="kicker" />
       <h1>{title}</h1>
       <p class="meta">
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {dateLabel ? <span>{dateLabel} <time datetime={date.toISOString()}>{formatDate(date)}</time></span>
+          : <time datetime={date.toISOString()}>{formatDate(date)}</time>}
         <span>{minutes} min read</span>
         <DraftTag isDraft={draft} />
       </p>

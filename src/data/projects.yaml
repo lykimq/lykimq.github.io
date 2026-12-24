@@ -4,6 +4,7 @@
 # platform: what the first language runs on, such as an RTOS; shown after the languages, not listed as a language on Skills.
 # status: release state of an app, such as its Google Play stage.
 # site: a public website of the project. pypi: the package name on PyPI. post: the slug of a blog post about it. All show as links on the card.
+# A living page about a project goes in src/content/projects/<id>.md; the card then links to /projects/<id>/.
 # since: YYYY-MM start of an ongoing project; the card shows "start – present" and groups list them oldest first.
 # features: what an app lets its user do, one line each, listed under the description.
 # directions: main parts or lines of work inside one project (name, desc, optional repo), listed on the card.

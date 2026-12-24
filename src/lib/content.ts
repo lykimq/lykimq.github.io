@@ -4,6 +4,8 @@ export type BlogPost = CollectionEntry<'blog'>;
 export type SeriesPart = CollectionEntry<'series'>;
 export type SeriesInfo = CollectionEntry<'seriesInfo'>;
 export type SeriesWithParts = { series: SeriesInfo; parts: SeriesPart[] };
+export type Project = CollectionEntry<'projects'>;
+export type ProjectPage = CollectionEntry<'projectPages'>;
 
 const LOCALE = 'en-GB';
 
@@ -69,6 +71,23 @@ export function entryPath(id: string): { group: string | undefined; slug: string
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
   return byDateDesc(await getCollection('blog', isVisible));
+}
+
+/** Visible project pages, each with its project; fails the build when a file names no project. */
+export async function getProjectPages(): Promise<{ page: ProjectPage; project: Project }[]> {
+  const [pages, projects] = await Promise.all([getCollection('projectPages'), getCollection('projects')]);
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  // Drafts are checked too, so a wrong file name fails before the page is published.
+  return pages.flatMap((page) => {
+    const project = projectById.get(page.id);
+    if (!project) throw new Error(`src/content/projects/${page.id}.md: no project with id "${page.id}" in projects.yaml`);
+    return isVisible(page) ? [{ page, project }] : [];
+  });
+}
+
+/** Ids of the projects whose page is visible, for links from the project cards. */
+export async function getProjectPageIds(): Promise<Set<string>> {
+  return new Set((await getCollection('projectPages', isVisible)).map((page) => page.id));
 }
 
 /** Every series with its visible parts, parts in file-name order. */

@@ -1,17 +1,18 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatYearMonth, pagePath } from '../lib/content';
+import ProjectLinks from './ProjectLinks.astro';
+import { formatYearMonth, getProjectPageIds, type Project } from '../lib/content';
 
 interface Props {
-  projects: CollectionEntry<'projects'>[];
+  projects: Project[];
   /** One full-row card per project, in the given order. */
   list?: boolean;
 }
 
 const { projects, list = false } = Astro.props;
+const pageIds = await getProjectPageIds();
 ---
 <ul class="grid">
-  {projects.map(({ data }) => (
+  {projects.map(({ id, data }) => (
     <li class:list={{ wide: list || data.directions.length > 0 || data.features.length > 0 }}>
       <p class="meta top">
         <span>{data.languages.map((language, index) => index === 0 && data.platform ? `${language} (${data.platform})` : language).join(' · ')}</span>
@@ -34,14 +35,7 @@ const { projects, list = false } = Astro.props;
           ))}
         </ul>
       )}
-      {(data.private || data.site || data.pypi || data.post) && (
-        <p class="foot">
-          {data.private && <span class="tag private">private</span>}
-          {data.post && <a class="tag" href={pagePath('blog', data.post)}>Blog post</a>}
-          {data.site && <a class="tag" href={data.site}>Website ↗</a>}
-          {data.pypi && <a class="tag" href={`https://pypi.org/project/${data.pypi}/`}>PyPI ↗</a>}
-        </p>
-      )}
+      <ProjectLinks id={id} data={data} hasPage={pageIds.has(id)} class="foot" />
     </li>
   ))}
 </ul>
@@ -82,6 +76,6 @@ const { projects, list = false } = Astro.props;
   .directions h4 { font-family: var(--font-mono); font-size: 0.85rem; margin: 0 0 0.2rem; }
   .directions h4 a { text-decoration-color: var(--accent); }
   .directions p { color: var(--ink-soft); font-size: 0.9rem; margin: 0; }
-  .foot { display: flex; gap: 0.4rem; margin: auto 0 0; }
-  .private { border-style: dashed; }
+  /* The links paragraph is ProjectLinks' own element, so the card reaches it with :global. */
+  li > :global(.foot) { margin: auto 0 0; }
 </style>

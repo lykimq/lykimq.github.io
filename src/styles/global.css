@@ -139,6 +139,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.88em; }
   text-decoration: none;
 }
 a.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.private { border-style: dashed; }
 
 .button {
   display: inline-flex; align-items: center; gap: 0.4em;

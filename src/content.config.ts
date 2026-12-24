@@ -152,6 +152,16 @@ const series = defineCollection({
   schema: post,
 });
 
+// Files live at projects/<project-id>.md, one living page per project in projects.yaml, which gives its
+// name, description and links; `updated` is the date of the last real change to the text.
+const projectPages = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/projects' }),
+  schema: z.object({
+    updated: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
-  experience, education, publications, talks, events, collaborators, projects, seriesInfo, blog, series,
+  experience, education, publications, talks, events, collaborators, projects, projectPages, seriesInfo, blog, series,
 };

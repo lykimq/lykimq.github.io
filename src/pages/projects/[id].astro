@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import SectionIcon from '../../components/SectionIcon.astro';
+import { getProjectPages, pagePath, readingMinutes } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProjectPages()).map((props) => ({ params: { id: props.page.id }, props }));
+}
+
+type Props = Awaited<ReturnType<typeof getProjectPages>>[number];
+
+const { page, project } = Astro.props;
+const { data } = project;
+const stage = data.status ?? data.role;
+const { Content } = await render(page);
+---
+<Article
+  title={data.name}
+  description={data.desc}
+  date={page.data.updated}
+  dateLabel="Updated"
+  draft={page.data.draft}
+  minutes={readingMinutes(page)}
+>
+  <p slot="kicker" class="section-mark"><a href={pagePath('projects')}><SectionIcon section="projects" />Projects</a></p>
+  <div slot="meta">
+    <p class="lede">{data.desc}</p>
+    <p class="meta">
+      <span>{data.languages.join(' · ')}</span>
+      {stage && <span>{stage}</span>}
+    </p>
+    <ProjectLinks id={project.id} data={data} showCode />
+  </div>
+  <Content />
+</Article>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+</style>
