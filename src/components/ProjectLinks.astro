@@ -10,11 +10,14 @@ interface Props {
   showCode?: boolean;
   /** Placement class for the caller, which styles it with :global. */
   class?: string;
+  /** The project's sub pages, such as a user guide; the project page lists them. */
+  subpages?: { label: string; href: string }[];
 }
 
-const { id, data, hasPage = false, showCode = false, class: className } = Astro.props;
+const { id, data, hasPage = false, showCode = false, class: className, subpages = [] } = Astro.props;
 const links: { label: string; href: string }[] = [];
 if (hasPage) links.push({ label: 'Project page', href: pagePath('projects', id) });
+links.push(...subpages);
 if (showCode && data.repo) links.push({ label: 'Code ↗', href: data.repo });
 if (data.post) links.push({ label: 'Blog post', href: pagePath('blog', data.post) });
 if (data.site) links.push({ label: 'Website ↗', href: data.site });

@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Article from '../../../layouts/Article.astro';
+import SectionIcon from '../../../components/SectionIcon.astro';
+import { entryPath, getProjectSubpages, pagePath, readingMinutes } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProjectSubpages()).map((props) => ({
+    params: { id: props.project.id, page: entryPath(props.page.id).slug },
+    props,
+  }));
+}
+
+type Props = Awaited<ReturnType<typeof getProjectSubpages>>[number];
+
+const { page, project } = Astro.props;
+const { Content } = await render(page);
+---
+<Article
+  title={page.data.title}
+  description={page.data.description}
+  date={page.data.updated}
+  dateLabel="Updated"
+  draft={page.data.draft}
+  minutes={readingMinutes(page)}
+>
+  <p slot="kicker" class="section-mark">
+    <a href={pagePath('projects', project.id)}><SectionIcon section="projects" />{project.data.name}</a>
+  </p>
+  <p slot="meta" class="lede">{page.data.description}</p>
+  <Content />
+</Article>

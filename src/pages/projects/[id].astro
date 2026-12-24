@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import SectionIcon from '../../components/SectionIcon.astro';
-import { getProjectPages, pagePath, readingMinutes } from '../../lib/content';
+import { getProjectPages, getProjectSubpages, pagePath, readingMinutes } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getProjectPages()).map((props) => ({ params: { id: props.page.id }, props }));
@@ -15,6 +15,9 @@ const { page, project } = Astro.props;
 const { data } = project;
 const stage = data.status ?? data.role;
 const { Content } = await render(page);
+const subpages = (await getProjectSubpages())
+  .filter((subpage) => subpage.project.id === project.id)
+  .map(({ page: subpage }) => ({ label: subpage.data.label, href: pagePath('projects', subpage.id) }));
 ---
 <Article
   title={data.name}
@@ -31,7 +34,7 @@ const { Content } = await render(page);
       <span>{data.languages.join(' · ')}</span>
       {stage && <span>{stage}</span>}
     </p>
-    <ProjectLinks id={project.id} data={data} showCode />
+    <ProjectLinks id={project.id} data={data} subpages={subpages} showCode />
   </div>
   <Content />
 </Article>

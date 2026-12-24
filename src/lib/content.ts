@@ -6,6 +6,7 @@ export type SeriesInfo = CollectionEntry<'seriesInfo'>;
 export type SeriesWithParts = { series: SeriesInfo; parts: SeriesPart[] };
 export type Project = CollectionEntry<'projects'>;
 export type ProjectPage = CollectionEntry<'projectPages'>;
+export type ProjectSubpage = CollectionEntry<'projectSubpages'>;
 
 const LOCALE = 'en-GB';
 
@@ -73,16 +74,38 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   return byDateDesc(await getCollection('blog', isVisible));
 }
 
-/** Visible project pages, each with its project; fails the build when a file names no project. */
-export async function getProjectPages(): Promise<{ page: ProjectPage; project: Project }[]> {
-  const [pages, projects] = await Promise.all([getCollection('projectPages'), getCollection('projects')]);
-  const projectById = new Map(projects.map((project) => [project.id, project]));
+/** Visible pages of a projects collection, each with its project; fails the build when a file names no project. */
+async function withProjects<P extends ProjectPage | ProjectSubpage>(
+  pages: P[],
+  projectIdOf: (page: P) => string,
+): Promise<{ page: P; project: Project }[]> {
+  const projectById = new Map((await getCollection('projects')).map((project) => [project.id, project]));
   // Drafts are checked too, so a wrong file name fails before the page is published.
   return pages.flatMap((page) => {
-    const project = projectById.get(page.id);
-    if (!project) throw new Error(`src/content/projects/${page.id}.md: no project with id "${page.id}" in projects.yaml`);
+    const id = projectIdOf(page);
+    const project = projectById.get(id);
+    if (!project) throw new Error(`src/content/projects/${page.id}.md: no project with id "${id}" in projects.yaml`);
     return isVisible(page) ? [{ page, project }] : [];
   });
+}
+
+export async function getProjectPages(): Promise<{ page: ProjectPage; project: Project }[]> {
+  return withProjects(await getCollection('projectPages'), (page) => page.id);
+}
+
+/** Visible sub pages (projects/<project-id>/<slug>.md) whose project page is visible, each with its project. */
+export async function getProjectSubpages(): Promise<{ page: ProjectSubpage; project: Project }[]> {
+  const [subpages, parents] = await Promise.all([getCollection('projectSubpages'), getCollection('projectPages')]);
+  const projectIdOf = (page: ProjectSubpage) => entryPath(page.id).group ?? page.id;
+  // A sub page links back to its project page, so it is built only with that page.
+  for (const page of subpages) {
+    const id = projectIdOf(page);
+    if (!parents.some((parent) => parent.id === id)) {
+      throw new Error(`src/content/projects/${page.id}.md: no project page src/content/projects/${id}.md`);
+    }
+  }
+  const visibleParentIds = new Set(parents.filter(isVisible).map((parent) => parent.id));
+  return (await withProjects(subpages, projectIdOf)).filter(({ project }) => visibleParentIds.has(project.id));
 }
 
 /** Ids of the projects whose page is visible, for links from the project cards. */

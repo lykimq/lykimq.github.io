@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" width="680" height="560" role="img" aria-labelledby="title">
+  <title id="title">From public sources to the app: two build steps on my machine, no network on the phone</title>
+  <style>
+    .node { fill: #1f5f99; stroke: #4a90d9; stroke-width: 1.5; }
+    .on { fill: #ffffff; }
+    .label { font: 15px system-ui, sans-serif; text-anchor: middle; }
+    .small { font-size: 13px; }
+    .note { fill: none; stroke: #75808f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .grey { fill: #75808f; }
+    .line { stroke: #75808f; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#75808f" />
+    </marker>
+  </defs>
+
+  <text class="label grey" x="340" y="22">On my machine</text>
+
+  <rect class="node" x="40" y="40" width="260" height="56" rx="8" />
+  <text class="label on" x="170" y="64">Bible text and study data</text>
+  <text class="label on small" x="170" y="84">WEB, Theographic, OpenBible, Aquifer</text>
+
+  <rect class="node" x="380" y="40" width="260" height="56" rx="8" />
+  <text class="label on" x="510" y="64">OpenFreeMap</text>
+  <text class="label on small" x="510" y="84">planet map archive</text>
+
+  <rect class="node" x="40" y="130" width="260" height="56" rx="8" />
+  <text class="label on" x="170" y="154">bibledb.build (Python)</text>
+  <text class="label on small" x="170" y="174">parse, patch, map verses, verify</text>
+
+  <rect class="node" x="380" y="130" width="260" height="56" rx="8" />
+  <text class="label on" x="510" y="154">bibledb.basemap (Python)</text>
+  <text class="label on small" x="510" y="174">cut three zoom tiers</text>
+
+  <rect class="node" x="40" y="220" width="260" height="56" rx="8" />
+  <text class="label on" x="170" y="244">web.db</text>
+  <text class="label on small" x="170" y="264">SQLite, read only in the app</text>
+
+  <rect class="node" x="380" y="220" width="260" height="56" rx="8" />
+  <text class="label on" x="510" y="244">Base map</text>
+  <text class="label on small" x="510" y="264">PMTiles file, style, fonts</text>
+
+  <rect class="node" x="210" y="320" width="260" height="56" rx="8" />
+  <text class="label on" x="340" y="344">Android app (Kotlin)</text>
+  <text class="label on small" x="340" y="364">both files packed in the APK</text>
+
+  <text class="label grey" x="340" y="412">On the phone, no network</text>
+
+  <rect class="node" x="210" y="430" width="260" height="56" rx="8" />
+  <text class="label on" x="340" y="454">On first use: copy to storage</text>
+  <text class="label on small" x="340" y="474">again only when they change</text>
+
+  <rect class="note" x="490" y="430" width="160" height="56" rx="8" />
+  <text class="label grey small" x="570" y="454">user.db: your notes,</text>
+  <text class="label grey small" x="570" y="474">kept apart</text>
+
+  <path class="line" d="M170,96 V128" />
+  <path class="line" d="M510,96 V128" />
+  <path class="line" d="M170,186 V218" />
+  <path class="line" d="M510,186 V218" />
+  <path class="line" d="M170,276 V298 H300 V318" />
+  <path class="line" d="M510,276 V298 H380 V318" />
+  <path class="line" d="M340,376 V428" />
+  <line x1="20" y1="396" x2="660" y2="396" stroke="#75808f" stroke-width="1" stroke-dasharray="3 4" />
+</svg>

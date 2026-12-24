@@ -162,6 +162,20 @@ const projectPages = defineCollection({
   }),
 });
 
+// Files live at projects/<project-id>/<slug>.md and show at /projects/<project-id>/<slug>/, linked from the
+// project page by `label`, such as a user guide kept apart from the technical page.
+const projectSubpages = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: 'src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    label: z.string(),
+    updated: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
-  experience, education, publications, talks, events, collaborators, projects, projectPages, seriesInfo, blog, series,
+  experience, education, publications, talks, events, collaborators, projects, projectPages, projectSubpages,
+  seriesInfo, blog, series,
 };
