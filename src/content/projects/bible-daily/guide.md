@@ -5,7 +5,7 @@ label: User guide
 updated: 2026-12-24
 ---
 
-Bible Fieldbook is an Android app for reading and studying the Bible offline. It holds the World English Bible, a Bible dictionary, people, places, journeys and a timeline, all inside the app, so it works with no network and no account. Your notes and highlights are kept on your phone, and copied only into backups you make or Android's own backup. The app is in closed testing on Google Play, so only invited testers can install it for now; to ask to join, use the [contact links](/about/#contact). How I built it is on the [project page](/projects/bible-daily/).
+Bible Fieldbook is an Android app for reading and studying the Bible offline. It holds the World English Bible, a Bible dictionary, people, places, journeys and a timeline, all inside the app, so it works with no network and no account. Your notes and highlights are kept on your phone, and copied only into backups you make or Android's own backup. The app is in closed testing on Google Play, so only invited testers can install it for now. How I built it is on the [project page](/projects/bible-daily/).
 
 This guide takes the app one feature at a time, in the order of its five tabs at the bottom of the screen: Read, Explore, Search, Notes and Settings. Each clip plays when you tap it.
 
