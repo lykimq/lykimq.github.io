@@ -2,7 +2,7 @@
 # workMode: On site, Hybrid or Fully remote; shown after the place.
 - id: telecom-paris
   org: Télécom Paris
-  orgUrl: https://aces.telecom-paris.fr/
+  orgUrl: https://www.telecom-paris.fr/
   orgAbout: Engineering school founded in 1878, part of Institut Polytechnique de Paris.
   role: Research & Development Engineer
   start: 2025-10
