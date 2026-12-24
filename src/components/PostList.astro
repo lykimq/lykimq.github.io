@@ -1,6 +1,6 @@
 ---
 import DraftTag from './DraftTag.astro';
-import { entryPath, formatDate, pagePath, type BlogPost } from '../lib/content';
+import { entryPath, formatDate, pagePath, readingMinutes, type BlogPost } from '../lib/content';
 
 interface Props {
   posts: BlogPost[];
@@ -11,7 +11,10 @@ const { posts } = Astro.props;
 <ul class="posts">
   {posts.map((post) => (
     <li>
-      <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <p class="meta when">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span>{readingMinutes(post)} min read</span>
+      </p>
       <div>
         <a class="title" href={pagePath('blog', entryPath(post.id).slug)}>{post.data.title}</a>
         <DraftTag isDraft={post.data.draft} />
@@ -27,7 +30,7 @@ const { posts } = Astro.props;
     display: grid; grid-template-columns: 8rem 1fr; gap: 1rem;
     padding-block: 1rem; border-bottom: 1px dashed var(--rule);
   }
-  time { padding-top: 0.35rem; }
+  .when { display: flex; flex-direction: column; margin: 0; padding-top: 0.35rem; color: var(--ink-soft); }
   .title {
     font-family: var(--font-display); font-size: 1.3rem; font-weight: 560;
     text-decoration: none;
