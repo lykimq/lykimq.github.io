@@ -27,10 +27,10 @@
   <text class="label on" x="170" y="233">Review, round 1</text>
 
   <rect class="node" x="40" y="290" width="260" height="56" rx="28" />
-  <text class="label on" x="170" y="323">Blocking finding?</text>
+  <text class="label on" x="170" y="323">Must-fix finding?</text>
 
   <rect class="node" x="40" y="380" width="260" height="56" rx="8" />
-  <text class="label on" x="170" y="404">Fix every blocking</text>
+  <text class="label on" x="170" y="404">Fix every must-fix</text>
   <text class="label on" x="170" y="424">finding together</text>
 
   <rect class="node" x="40" y="470" width="260" height="56" rx="8" />
@@ -38,7 +38,7 @@
   <text class="label on" x="170" y="514">round 2</text>
 
   <rect class="node" x="40" y="560" width="260" height="56" rx="28" />
-  <text class="label on" x="170" y="593">Still blocking?</text>
+  <text class="label on" x="170" y="593">Still a must-fix?</text>
 
   <rect class="node" x="40" y="650" width="260" height="56" rx="8" />
   <text class="label on" x="170" y="683">Stop and ask me</text>

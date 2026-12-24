@@ -53,11 +53,18 @@ For the same reason, I ask a second vendor on the parts where a shared blind spo
 
 A review always finds something. After Claude fixed the findings of a review, the next review found new ones, often about a rare input that would almost never happen, or a sentence that could read a little better. Claude fixed those too, and the round after found more. The session kept going, the diff grew, and each round cost time and tokens without making the change any safer.
 
-So every step now has a fixed budget, written in a guide that Claude reads before its first review:
+So I split the findings into two kinds. A must-fix finding is one that would make the change wrong or unsafe to accept, and Claude fixes it before the commit:
 
-- Code gets at most 2 review rounds. Claude reviews, fixes every blocking finding in one batch, then reviews only that fix, once. If the second round still finds something blocking, Claude stops and asks me.
-- Docs and content get 1 review round. After the blocking findings are fixed, only the checks run again (links, sources, quotes), not another reviewer.
-- If the first review finds nothing blocking, the review ends there.
+- In code: it makes a project check fail, breaks the behaviour the change adds on an input Claude can name, or opens a security hole in the changed lines.
+- In docs: the text says something its source does not, gives a wrong number or command, has a broken link, breaks a content rule of the project, or could harm a reader who follows it.
+
+Everything else (style, a smoother sentence, a bug in code the change did not touch, a problem with no concrete failing input) is listed in the report with its level and left alone. I read the list and pick by number what I want fixed.
+
+Then every step gets a fixed budget, written in a guide that Claude reads before its first review:
+
+- Code gets at most 2 review rounds. Claude reviews, fixes every must-fix finding in one batch, then reviews only that fix, once. If the second round still finds a must-fix finding, Claude stops and asks me.
+- Docs and content get 1 review round. After the must-fix findings are fixed, only the checks run again (links, sources, quotes), not another reviewer.
+- If the first review finds nothing that must be fixed, the review ends there.
 
 Figure 1 shows the path a code change takes.
 
@@ -65,9 +72,7 @@ Figure 1 shows the path a code change takes.
 
 **Figure 1: How a code change is checked.** A change gets at most two review rounds; after that, Claude stops and asks me instead of reviewing again.
 
-- Marks: square boxes are steps, rounded boxes are yes or no questions, the dashed box is where non-blocking findings go.
-
-The budget only works if "blocking" is narrow. In code, a finding blocks when it makes a project check fail, breaks the behaviour the change adds on an input Claude can name, or opens a security hole in the changed lines. In docs, it blocks when the text says something its source does not, gives a wrong number or command, has a broken link, breaks a content rule of the project, or could harm a reader who follows it. Everything else (style, a smoother sentence, a bug in code the change did not touch, a problem with no concrete failing input) is listed in the report with its level and left alone. I read the list and pick by number what I want fixed.
+- Marks: square boxes are steps, rounded boxes are yes or no questions, the dashed box is where the other findings go.
 
 A finished step is closed. Later steps do not review it again unless I give feedback on it or a check fails there. Without that rule, every new step would reopen the old ones.
 
@@ -127,7 +132,7 @@ A skill is a written procedure that you start with a slash command, or that Clau
 | `rules/python.md`, `rust.md`, `ocaml.md`, `kotlin.md` | formatter, linter, tests and idioms per language | when a file of that language opens |
 | `rules/docs.md` | load `doc-style` before writing a doc | when a Markdown file opens |
 | `guides/agents.md` | which agent to use and when | read before delegating or handing over docs |
-| `guides/stopping.md` | when a step is done, which findings block, the review budget | read before the first review of a task |
+| `guides/stopping.md` | when a step is done, which findings must be fixed, the review budget | read before the first review of a task |
 | `settings.json.new` | allows `git add` and `git commit`, denies history-changing git commands, notification hooks | merged by hand into your `settings.json` |
 
 ## Install
