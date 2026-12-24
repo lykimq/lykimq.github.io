@@ -5,7 +5,7 @@ date: 2026-12-24
 tags: [claude-code, tooling]
 ---
 
-I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, how each part works, and why I limit how many times Claude may review its own work. It is for developers who already use an AI coding agent and want to review, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
+I write code with Claude Code every day. Over time I packaged the way I work into [claude-config](https://github.com/lykimq/claude-config): eleven plugins and a starter `~/.claude` config. This post explains why I set it up this way, the problems I ran into, how each part works, how I work with it day to day, and what is still hard. It is for developers who already use an AI coding agent and want to review, understand and trust the code it writes, without the session running forever. The [README](https://github.com/lykimq/claude-config#readme) has the full reference.
 
 <details>
 <summary>Contents</summary>
@@ -15,9 +15,12 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [A plan before any code or test](#a-plan-before-any-code-or-test)
 - [Scripts for the limits that must hold](#scripts-for-the-limits-that-must-hold)
 - [One check before every hand-off](#one-check-before-every-hand-off)
+- [Which tests, and how many](#which-tests-and-how-many)
 - [Reviewers that cannot edit](#reviewers-that-cannot-edit)
 - [Why I limit the number of reviews](#why-i-limit-the-number-of-reviews)
+- [Security and design](#security-and-design)
 - [Rules that stay short](#rules-that-stay-short)
+- [Keeping tokens and context small](#keeping-tokens-and-context-small)
 - [A tester that uses the app](#a-tester-that-uses-the-app)
 - [Tester or reviewer: what each one catches](#tester-or-reviewer-what-each-one-catches)
 - [One setup, many languages](#one-setup-many-languages)
@@ -26,6 +29,7 @@ I write code with Claude Code every day. Over time I packaged the way I work int
 - [Writing docs without repeating](#writing-docs-without-repeating)
 - [Keeping a record of mistakes](#keeping-a-record-of-mistakes)
 - [When it is worth it](#when-it-is-worth-it)
+- [What is still hard](#what-is-still-hard)
 - [What is inside](#what-is-inside)
 - [Install](#install)
 - [Change it to fit your work](#change-it-to-fit-your-work)
@@ -42,13 +46,17 @@ An AI agent writes code faster than I can review it. That speed is the problem a
 - No proof it works: the code compiles and looks right, but nobody ran the checks, so nobody knows.
 - Design drift: without a plan, each change solves the problem in front of it. The same logic appears twice, helpers pile up, and the design gets harder to follow with every session.
 
-And three things kept happening in my own sessions:
+Then there is the way the agent works in a session. These kept happening to me:
 
 - Claude said "done" when the work was not done. The tests had not run, or a step was skipped.
 - Claude agreed with itself. When I asked it to review code it had just written, it accepted the same reasoning that had produced the code.
 - Claude sometimes ignored a rule in `CLAUDE.md`, the instruction file Claude Code loads at the start of every session.
+- Persona prompts did not help. Many shared setups open an agent with "You are a senior engineer" and a list of advice. The agent then sounds like a senior engineer, but nothing says what it must hand back or how anyone checks it.
+- Tokens ran out fast. Every file read, every agent report and every long test log stays in the context, and each turn pays for all of it again.
+- Claude forgot. A new session starts with no memory of the last one, and in a long session, once the context fills up and is compacted into a summary, a later step no longer knows what an earlier step decided or why.
+- Loading everything at the start wasted tokens. A setup with many skills, agents and long rule files puts all of it in the context before I have typed anything, including the parts this project will never use.
 
-More rules in `CLAUDE.md` did not stop all three, so I added reviewers that cannot edit and hooks for the limits that must hold.
+More rules in `CLAUDE.md` did not fix these. Each one needed its own answer, and the rest of this post goes through them: reviewers that cannot edit and hooks (scripts Claude Code runs that can refuse a command) for the limits that must hold, a context that starts small, and state that lives in files instead of in the chat.
 
 ## What the setup is for
 
@@ -60,6 +68,8 @@ The goal of claude-config is code that was written by AI and that I can still re
 - tested by tests that fail without the change, so they test something;
 - reviewed by someone other than the writer;
 - reported with the commands that ran, their output, and what was not verified.
+
+This means working slower on purpose. Code generation is already fast; what AI coding agents lack is a process that slows down at the right places: a plan before code, one step at a time, a check after each step, a reviewer who is not the writer. There are many shared skills and agents to install, but not every skill fits the project in front of me, and more output does not mean a better result. So each plugin is small and installs on its own, and the heavy skills (such as `harden`, `speedup`, `shrink` and `audit`) start only when I type their command, never on their own.
 
 To get there, I split the jobs. Claude writes the code. Reviewers that cannot edit check it, a second AI from another vendor reads the risky parts, a tester uses the finished feature, and scripts enforce the few limits that must always hold. The sections below take these one by one.
 
@@ -97,6 +107,21 @@ The rest of my guidance stays as rules. When a rule turns out to have no excepti
 
 At the end, Claude gives me a table with one row per step: the command and its exit code, or the findings. The last line, `verify-change: done`, is written only when no step failed or was skipped without a reason. The Stop hook looks for that exact line.
 
+## Which tests, and how many
+
+Left alone, an agent asked for tests writes many: one per function, one per branch, tests of getters and formatting, tests that mock the code's own internals. They all pass, they slow every run, and most would still pass if the code were wrong. So the rules say which tests to write, and the answer is few:
+
+- Test critical behaviour only: what would silently corrupt results or data if it broke. That means invariants (rules that must always hold, such as "sorting keeps every item"), known cases from a source, and a regression test for each fixed bug that could recur.
+- One test per behaviour the change adds or fixes, not one per code path that shares it. Not every change needs a new test.
+- A new test must fail without the change. Claude shows the failure first, then the pass, so I know the test checks the change and not something that was already true.
+- When the behaviour is a general rule (a round-trip, an order, a range), the test is a property test: it checks the rule on many generated inputs instead of a few examples I picked.
+- No tests of trivial getters, formatting or mocked internals. One behaviour per test, named after it.
+- When the source changes, the tests it affects change in the same commit. A test is never weakened to make it pass; if a test looks wrong, Claude says so.
+
+For a module that matters, `/verify:harden` strengthens the suite while keeping it small. It turns past bug fixes into property tests, checks the invariants the code relies on (the `invariant-finder` agent lists them), and runs mutation testing: it plants small bugs in the code and checks that some test fails for each one. A planted bug that no test notices marks a gap. It lists the tests it would add or delete and waits for my OK.
+
+Unit tests check that each piece does what its test asks. They do not check what a user sees on the screen. That is the tester's job, in [A tester that uses the app](#a-tester-that-uses-the-app).
+
 ## Reviewers that cannot edit
 
 The review and audit agents (security, design, code, tests, docs, performance) have no Edit or Write tool. With `git-safety` installed, a hook also denies shell writes from them. A reviewer reports a finding, and the code stays as it was until Claude, the writer, fixes it.
@@ -107,9 +132,21 @@ For the same reason, I ask a second vendor on the parts where a shared blind spo
 
 ## Why I limit the number of reviews
 
-A review always finds something. After Claude fixed the findings of a review, the next review found new ones, often about a rare input that would almost never happen, or a sentence that could read a little better. Claude fixed those too, and the round after found more. The session kept going, the diff grew, and each round cost time and tokens without making the change any safer.
+### The diff, not the whole code
 
-So I split the findings into two kinds. A must-fix finding is one that would make the change wrong or unsafe to accept, and Claude fixes it before the commit:
+Each review after a change reads the diff (the lines that changed, plus new files), not the whole repository. The diff is what can be wrong because of this change, and a reviewer reading a small diff looks at every line. Asked to review a whole codebase, a reviewer skims, and its findings are mostly about old code the change did not touch: real or not, they are not this change's problem and they bury the ones that are. A review of the whole repository also costs far more tokens.
+
+The whole codebase still gets read, but separately and less often. `/auditors:audit` runs the six auditors over the whole repository before a release or before a repository goes public, and its report is a list for me to decide on, not a set of fixes.
+
+### Review once, fix once, review the fix
+
+My first way of working was a loop per finding: review, fix one finding, review again, fix the next. A review always finds something. After Claude fixed the findings of a review, the next review found new ones, often about a rare input that would almost never happen, or a sentence that could read a little better. Claude fixed those too, and the round after found more. Each fix was reviewed together with the whole change again, so every round reread the same lines. The session kept going, the diff grew, and each round cost time and tokens without making the change any safer.
+
+The way I work now has three moves. Claude reviews the whole diff once and collects every finding. It fixes together, in one batch, all the findings that must be fixed (defined below). Then it reviews only the fix: the lines that changed since the first review, not the whole change again. That second review is the last.
+
+### What must be fixed, and the budget
+
+For this to end, I split the findings into two kinds. A must-fix finding (the guide calls these "blocking") is one that would make the change wrong or unsafe to accept, and Claude fixes it before the commit:
 
 - In code: it makes a project check fail, breaks the behaviour the change adds on an input Claude can name, or opens a security hole in the changed lines.
 - In docs: the text says something its source does not, gives a wrong number or command, has a broken link, breaks a content rule of the project, or could harm a reader who follows it.
@@ -132,9 +169,38 @@ Figure 1 shows the path a code change takes.
 
 A finished step is closed. Later steps do not review it again unless I give feedback on it or a check fails there. Without that rule, every new step would reopen the old ones.
 
+## Security and design
+
+These two get their own process, because a mistake in either costs the most to undo.
+
+### Design
+
+Design is decided before code, in the plan ([A plan before any code or test](#a-plan-before-any-code-or-test)). When the work is a design choice (a new algorithm, parser, data model or schema, concurrency), Codex CLI reads the draft plan or the diff as well, because a second model sees mistakes that Claude's reading shares with its earlier reasoning.
+
+Before a large change, or now and then on a project that has grown, the `design-auditor` agent reads the whole repository. It starts from the project's design docs and builds a module map: the main parts, what each owns, which imports which. Then it checks:
+
+- dependency direction: a lower layer importing a higher one, import cycles, a core that depends on I/O or the command line;
+- responsibilities: one module doing several jobs, or two modules doing the same job;
+- change cost: a likely change (a new metric, a new output) that would need edits in many files;
+- the code against the docs: where the code no longer matches the documented design;
+- over-design: abstractions with one implementation and no planned second, settings nobody sets.
+
+For each structural fix, it names what the fix gives up and how easy it is to reverse. It edits nothing; I decide what to change, and the change then goes through a plan like any other.
+
+### Security
+
+Security is checked at two levels, each matched to its cost:
+
+- Each change: when a diff touches input parsing, files, network, SQL, permissions or secrets, `/verify:verify-change` runs `/security-review` (built into Claude Code) and asks Codex CLI for a separate review at its heavy tier (each outside tool has three tiers, light, standard and heavy, that map to a model; heavy is the slowest and costs the most). Claude checks every finding in the code before acting on it, and a security hole in the changed lines is always a must-fix finding.
+- The whole repository: before a repository goes public, the `security-auditor` agent starts with a short threat model (what the program reads from outside, who controls those inputs, what it writes or runs) and ranks every finding by whether an outside input can reach it. It looks for injection, unsafe deserialisation, path traversal, secrets in files and in recent git history, text from outside reaching an LLM, and vulnerable dependencies. It never prints a secret, and its fix for a leaked secret always includes rotating it, because deleting it leaves it in the history.
+
+The hooks guard the third side: `git-safety` stops commands that would push, rewrite history or delete work, and `delegate` asks before a repository is sent to another vendor.
+
 ## Rules that stay short
 
-`CLAUDE.md` stays in the context for the whole session, so each line costs tokens on every turn, and a long file buries the rules that matter. My global file stays under 50 lines. Detail lives in files that load only when needed:
+`CLAUDE.md` stays in the context for the whole session, so each line costs tokens on every turn, and a long file buries the rules that matter. This matters more because Claude itself writes long. Asked to add a rule, it tends to add a paragraph with an example, a reason and a reminder in capitals, and the file grows with every session. A long file goes wrong in three ways: Claude follows some rules and misses others, and nobody can tell in advance which; two rules written months apart say slightly different things, and Claude picks one; and every session pays for all of it, including rules for languages the project does not use.
+
+My global file stays under 50 lines. Detail lives in files that load only when needed:
 
 ```text
 ~/.claude/CLAUDE.md          global rules, under 50 lines, every session
@@ -144,6 +210,21 @@ A finished step is closed. Later steps do not review it again unless I give feed
 ```
 
 Each rule is written so that a command or a file check can verify it. When I give Claude the same instruction twice, it becomes one line in `CLAUDE.md`. `/config-audit:config-audit`, which can also run on a weekly timer, checks the size of each file and looks for duplicates, contradictions and broken references across rules, agents, skills and memory.
+
+The same limit applies to what Claude writes back to me: a report says what changed, what stayed and why, with the command and its result, and nothing else.
+
+## Keeping tokens and context small
+
+Every token that enters the session stays in the context until it is compacted, and every turn pays for it again. So the setup decides what enters, and when:
+
+- A small start: at the beginning of a session only the short `CLAUDE.md` files and a one-line description of each skill and agent load. The body of a skill or agent loads only when it is called. The six heavy skills (`harden`, `speedup`, `shrink`, `audit`, `config-audit`, `interview-me`) start only when I type their command, so Claude cannot pull them in by itself.
+- Agents only when they pay off: an agent costs a full model instance plus its brief. For a lookup, one file or a diff under about 50 lines, Claude does the work itself.
+- A fixed shape for every agent answer, such as "at most 5 findings, each with file:line and one line of evidence", so a report does not fill the context.
+- The cheapest model that can do the job: each agent's file fixes its model. Sonnet does lookups, code checks and the cold read of docs; Opus does design, security, research and the final check of numbers.
+- Quiet commands: tests and builds run quiet, the narrowest test first, long logs go to a file, and the report quotes the summary line (for example `82 passed in 0.56s`).
+- Read once: a file is read once, only the part needed, and searched with grep before it is opened.
+
+Memory is handled the same way: what must survive goes into a file, not the chat. The plan file's status line holds the done items with their commits, the decisions and the next step, so the next step and the next session start from the file. When a session gets long, it ends with a hand-off prompt I can paste into a new session: the goal, the files to read first, what is decided, and the first step. A fresh session with that prompt costs less than a long one carrying everything before it.
 
 ## A tester that uses the app
 
@@ -310,6 +391,17 @@ The same idea covers the work in progress. The plan file holds what is done, the
 ## When it is worth it
 
 I use it on real repositories where a wrong change costs more than a slower session: libraries, apps, data pipelines, research code and its reports. For a quick prototype or a throwaway script, the checks cost more than they save.
+
+## What is still hard
+
+The setup does not solve everything, and some limits are built in:
+
+- Rules are still rules. Only hooks refuse; everything in `CLAUDE.md` and the rule files is guidance that Claude can still skip. I move a rule into a hook only when it has no exceptions, so most of the guidance stays soft.
+- The hooks guard against mistakes, not a hostile command. `git-safety` cannot see a command built from variables (`g=git; $g push`), a script that calls git, or a command that runs while the hook itself cannot. Its README lists what it misses.
+- Outside reviews cost money and time: one Codex review took about 35,000 tokens and 1.5 minutes at the standard tier, and about 56,000 tokens and 3 minutes at the heavy tier that security reviews use (measured on a 4-file text diff), charged to that tool's plan. That is why they run only on complex logic, design choices and security-relevant diffs.
+- The review budget means some findings stay unfixed. A must-fix finding is fixed; the rest is a list I read and pick from, and some of it I leave for later.
+- The tester walks the UI only on Android, through the `android-ui` skill; without an emulator or a phone it stops after the sweep.
+- In other agents, the skills run but the hooks and tool limits do not, so the "cannot edit" and "must verify" parts depend on the agent following the text.
 
 The rest of this post is a reference: what is in the repository, how to install it, how to change it, and how to use it with other agents.
 
