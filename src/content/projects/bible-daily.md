@@ -29,7 +29,7 @@ The app needs no network: it has no account, no server and no Internet permissio
 `bibledb.build` reads the sources, applies patches, maps verse numbers, writes a temporary database, runs its checks and only then renames it into place, so a failed build never leaves a half-written `web.db`. A few rules keep the data honest:
 
 - The verse text stays as the source has it. Paragraph breaks and the words of Jesus are stored beside the text as positions, never by editing it.
-- A mistake in a source is fixed only by a patch file that names the exact text, must match once and gives a reason. Psalm 119 in the French text writes verse 115 as "11 5"; one patch rewrites that string as "115" and names the typo as its reason.
+- A mistake in a source is fixed only by a patch file that names the exact text, must match once and gives a reason. One dictionary article cites Acts 26:3 where it means Acts 26:31, the verse where Felix, Festus and Agrippa agree Paul has done nothing worthy of death; one patch rewrites that reference and says so.
 - Verse numbers are anchored to the King James Version. A table lists the verses a translation numbers differently: the WEB prints at Romans 14:24-26 what the KJV numbers 16:25-27, and those three verses are the whole table for the WEB.
 - Places come only from OpenBible.info, and people and events only from Theographic. A place with no coordinates shows as "Location unknown", never a guess.
 - The base map is cut from the OpenFreeMap planet archive with `pmtiles extract`, never fetched tile by tile, as their terms ask. It has three tiers: the whole Bible world at zoom 0-6, the Near East at 7-8, and Israel and its neighbours at 9-11.
@@ -95,7 +95,7 @@ Table 1 lists the choices a reader is most likely to question:
 
 | Decision | Why | Cost |
 | :--- | :--- | :--- |
-| One translation (WEB) bundled | Public domain; the French text has no licence text and the Vietnamese one needs written permission | No other languages in the app |
+| One translation (WEB) bundled | Public domain; the name "World English Bible" may be used while the text is unchanged | No other languages in the app |
 | Everything offline, no account | Nothing to run or secure; notes leave the phone only in a backup or export the user makes, or in Android's own backup if it is on | A 33 MB database and a 52 MB map in the app; no sync between phones |
 | Notes in a separate `user.db` | `web.db` is replaced whole on every data update | Two databases to open and test |
 | No Room migrations while in testing | The app is unreleased; code for old formats would be dead on release | Testers uninstall and reinstall when the `user.db` schema changes |
