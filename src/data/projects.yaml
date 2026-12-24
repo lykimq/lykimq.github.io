@@ -231,6 +231,46 @@
     - Questions and answers read aloud, with an optional Google cloud voice.
     - Light and dark themes, text size and line spacing; the questions live in a local SQLite database.
 
+- id: tin-lanh-cho-nguoi-viet
+  name: Tin Lành cho người Việt
+  group: mobile
+  status: In development
+  languages: [TypeScript, Python]
+  year: 2026
+  private: true
+  desc: >-
+    Offline Android app (React Native, Expo), in Vietnamese, that explains the Bible and the Gospel to
+    Vietnamese readers who did not grow up in a Protestant family, with the Bible text and every page in
+    one SQLite database built in Python.
+  features:
+    - Gospel lessons in order, questions Vietnamese people often ask, grouped by topic, guided readings, and selected passages with cultural notes.
+    - The whole Bible (Kinh Thánh Hiện Đại) by book and chapter, with search, sharing and the words of Jesus in red.
+    - A daily page, prayer guides and sample prayers, and reminders to read and to pray.
+
+- id: travel-mobile
+  name: TravelSync
+  group: mobile
+  status: In development
+  languages: [Kotlin]
+  year: 2026
+  repo: https://github.com/lykimq/Travel-Mobile
+  desc: >-
+    Android app (Kotlin, Jetpack Compose, Room) to plan trips, with Google sign-in and Firebase.
+  features:
+    - Trips with activities, a budget and packing lists.
+    - A places map (MapLibre, OpenStreetMap) with online place search and walking, cycling and driving routes.
+
+- id: daily-notes
+  name: Daily Notes
+  group: mobile
+  status: In development
+  languages: [Kotlin]
+  year: 2026
+  private: true
+  desc: >-
+    Private notes app for Android, iOS and the web (Kotlin Multiplatform, Compose Multiplatform), with
+    notes, folders and tags kept in Firebase; split from the notes part of Bible Fieldbook.
+
 # Desktop apps
 - id: wattpad-reader
   name: wpread
@@ -347,7 +387,7 @@
   year: 2026
   repo: https://github.com/lykimq/claude-config
   desc: >-
-    The Claude Code setup I use every day, packaged as ten plugins and a starter ~/.claude config.
+    The Claude Code setup I use every day, packaged as eleven plugins and a starter ~/.claude config.
     I built it because Claude kept saying "done" when it was not, agreed with itself when reviewing
     its own work, and sometimes ignored a rule. Here Claude writes, while read-only agents, other AIs
     and hooks check, so what reaches me has been tested and reviewed, with the evidence attached.
@@ -355,7 +395,7 @@
     - /verify:verify-change after every code change runs the project checks, a test that must fail without the change, a code review of the final diff, and performance, security or docs checks as the diff needs; a Stop hook sends Claude back if it skips this.
     - Read-only review and audit agents (security, design, code, tests, docs, performance) with no Edit or Write tool, briefed with the code rather than Claude's conclusion.
     - git-safety hooks that deny push, rebase, amend, --no-verify, git add . and commands that delete work, with tests on sample commands.
-    - Second opinions from Codex CLI and Antigravity on plans, debugging and security-relevant diffs.
+    - Second opinions from Codex CLI and Antigravity on plans and debugging, and from Codex CLI on security-relevant diffs.
     - /verify:harden adds property and mutation tests; /verify:speedup keeps only speed-ups a benchmark measures, with the output unchanged.
     - Rules written so a command or file check can verify them; the global CLAUDE.md stays under 50 lines, and language rules load only when a matching file opens.
     - Docs agents and a style skill, with a writer, a cold reviewer, and a verifier that traces every number to its source.

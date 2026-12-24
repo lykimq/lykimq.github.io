@@ -17,7 +17,7 @@ export const projectGroupText: Record<ProjectGroup, { title: string; lede: strin
     title: 'Past projects',
     lede: 'Tezos from my years at Nomadic Labs and Marigold; KaSa from Inria and ENS Paris; Rainbow and CoLoR from my master internship and PhD.',
   },
-  mobile: { title: 'Mobile apps', lede: 'Offline Android apps, each with its own SQLite database, so they work without a network.' },
+  mobile: { title: 'Mobile apps', lede: 'Android apps, most of them offline with their own SQLite database; some still in development.' },
   desktop: { title: 'Desktop apps', lede: 'Python apps with a Qt window for my own use on Ubuntu.' },
   apps: { title: 'Web', lede: 'Web services and demos.' },
   games: {
