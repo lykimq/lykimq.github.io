@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GroupProjects from '../components/GroupProjects.astro';
 import PageHead from '../components/PageHead.astro';
-import { projectsPageGroups, projectGroupText } from '../lib/project-groups';
+import { listGroups, projectsPageGroups, projectGroupText } from '../lib/project-groups';
 ---
 <Base title="Projects">
   <PageHead
@@ -15,7 +15,7 @@ import { projectsPageGroups, projectGroupText } from '../lib/project-groups';
     <section class="section wrap" aria-labelledby={group}>
       <h2 id={group}>{projectGroupText[group].title}</h2>
       <p class="group-lede">{projectGroupText[group].lede}</p>
-      <GroupProjects group={group} />
+      <GroupProjects group={group} list={listGroups.has(group)} />
     </section>
   ))}
 </Base>

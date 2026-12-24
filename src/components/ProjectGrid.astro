@@ -71,8 +71,7 @@ const { projects, list = false } = Astro.props;
   /* The top rule closes the row above, which may end in empty cells. */
   .wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-top: -1px; }
   .wide:first-child { border-top: 0; margin-top: 0; }
-  .wide .desc { max-width: var(--measure-wide); }
-  .features { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; max-width: var(--measure-wide); color: var(--ink-soft); font-size: 0.92rem; }
+  .features { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.92rem; }
   .features li { padding: 0.1rem 0; border: 0; display: list-item; }
   .features li::marker { content: '⊢  '; color: var(--accent); font-family: var(--font-mono); font-size: 0.8em; }
   .directions {

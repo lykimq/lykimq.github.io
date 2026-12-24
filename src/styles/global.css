@@ -155,7 +155,6 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); }
 .button.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Markdown articles */
-.article { max-width: var(--measure); }
 .article h2 { margin-top: 2em; }
 .article h3 { margin-top: 1.6em; }
 .article img { max-width: 100%; height: auto; border-radius: 6px; }

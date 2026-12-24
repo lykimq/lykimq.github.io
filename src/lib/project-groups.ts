@@ -1,12 +1,15 @@
 // Shared by the content schema and the Projects page, which shows the groups in this order.
 export const projectGroups = [
-  'telecom', 'past', 'mobile', 'desktop', 'ai-tooling', 'games', 'libraries', 'learning', 'apps',
+  'telecom', 'mobile', 'desktop', 'ai-tooling', 'games', 'libraries', 'learning', 'apps', 'past',
 ] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
 // The current work is shown on the Research page, so the Projects page leaves it out.
 export const researchGroup: ProjectGroup = 'telecom';
 export const projectsPageGroups = projectGroups.filter((group) => group !== researchGroup);
+
+// These groups show one full-row card per project; the others keep a grid of columns.
+export const listGroups: ReadonlySet<ProjectGroup> = new Set(['mobile', 'desktop', 'ai-tooling', 'games']);
 
 export const projectGroupText: Record<ProjectGroup, { title: string; lede: string }> = {
   telecom: {
