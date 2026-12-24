@@ -183,18 +183,18 @@
 - id: rainbow
   name: Rainbow
   group: past
-  languages: [OCaml, Coq]
+  languages: [OCaml, Rocq Prover]
   year: 2014
   repo: https://github.com/fblanqui/rainbow
-  desc: Verifier of termination certificates, an OCaml program extracted from Coq proofs.
+  desc: Verifier of termination certificates, an OCaml program extracted from Rocq Prover proofs.
 
 - id: color
   name: CoLoR
   group: past
-  languages: [Coq]
+  languages: [Rocq Prover]
   year: 2014
   repo: https://github.com/fblanqui/color
-  desc: Coq library on rewriting theory and termination.
+  desc: Rocq Prover library on rewriting theory and termination.
 
 # Mobile apps
 - id: bible-daily

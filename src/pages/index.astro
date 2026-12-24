@@ -14,7 +14,7 @@ const LATEST_POST_COUNT = 3;
 const areas = [
   {
     name: 'Formal methods',
-    text: 'Model checking of multi-agent systems (VITAMIN), static analysis of Kappa models (KaSa), termination proofs in Coq (Rainbow, CoLoR).',
+    text: 'Model checking of multi-agent systems (VITAMIN), static analysis of Kappa models (KaSa), termination proofs in Rocq Prover (Rainbow, CoLoR).',
     href: pagePath('research'),
   },
   {
@@ -66,7 +66,7 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
     </div>
     <div class="rule-box">
       <InferenceRule
-        premises={['Coq', 'OCaml', 'Rust', 'PhD ’14']}
+        premises={['Rocq Prover', 'OCaml', 'Rust', 'PhD ’14']}
         conclusion="software you can trust"
         name="(Quyên)"
       />
