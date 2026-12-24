@@ -51,7 +51,41 @@ The rules that need care, such as an age shown only when both dates follow the s
 
 Both databases use Room on its bundled SQLite driver, which gives the same SQLite with FTS5 on Android 8 and on Android 14. Room's own "create from asset" cannot be combined with that driver, so the app copies `web.db` itself and keeps its checksum beside it: the copy runs again only when the checksum changes. Python writes the schema and Kotlin reads it, so a test compares the Python schema with the one Room exports; a mismatch fails the Python tests, not the app at start.
 
-The map is MapLibre, with the bundled base map. MapLibre 13.0.2 reads PMTiles only from a file, not from the APK, so the map file is copied to storage on first use and takes its 52 MB twice.
+## Reading and searching the text
+
+The reader never changes the verse text. Each verse comes from `web.db` with its marks (where a paragraph or a poetry line starts, where the words of Jesus begin and end), and the screen builds paragraphs or one verse per line and the red letters from those marks. A layout switch in Settings only draws the same rows another way.
+
+Search uses SQLite's full-text index (FTS5) over the verses. FTS5 ignores case and accents but keeps `Đ` apart from `D`, so the build folds `Đ` into `D` before indexing, and the app folds what the reader types the same way before it asks. The index keeps no copy of the text, only the words; the verse itself comes from the verse table.
+
+## Notes, prayers and backups
+
+Everything the reader writes lives in `user.db`, in nine tables plus the note search index: notes, the passages a note is about, folders, tags, the tag of each note, links from a note to a person, place or other note, photos, the days a prayer was ticked, and highlights.
+
+- A note's passage is stored in KJV verse numbers, together with a copy of the verse text and the translation it came from. The note still points at the right verses if the bundled text or its numbering changes.
+- The body is HTML from the rich text editor. The creation time is stored with the time zone the note was written in, so "On this day" and the writing streak count the day where the note was written, not where the phone is now.
+- A deleted note goes to the trash first (a date on the row), so a slip can be undone.
+- Photos are files in the app's storage, named in a table; a file that no row names is removed.
+- Notes have a search index of their own, with no English word stemming, because notes may be in any language.
+- A prayer is a note with a status (Praying, Waiting, Answered, Surrendered). Each tick adds a row with the calendar day; the calendar and the "Prayers today" widget count those days, and also the days of sheet rows that link to the prayer.
+
+A backup is a zip with `backup.json`, which restore reads, a `notes.html` copy that a person can read in a browser without the app, and the photos. The JSON carries a format name and version, and restore refuses any other version instead of guessing. Restore also caps the sizes it accepts, so a damaged or hostile zip cannot fill the phone.
+
+## The offline map
+
+The map is MapLibre, the open map library, drawing the bundled base map. The style file that ships with the app points at the tiles inside the APK; when the map first opens, the app rewrites that address to the copy in its storage, because MapLibre 13.0.2 reads PMTiles only from a file. That copy is why the 52 MB map takes its size twice.
+
+- The map opens over 28-43 E and 30-38 N, from the Nile delta to Mesopotamia.
+- Tiles stop at zoom 11 around Israel; MapLibre may enlarge them up to zoom 13, and the camera is held back where no tiles exist, so a pinch never shows a blank map.
+- A pin is full or hollow by the weight of OpenBible's evidence for the location, with a cutoff I chose. A place with no coordinates gets no pin, only "Location unknown" and a list of its own.
+- A journey draws its route under the pins and a moving dot over them. The camera follows the dot at one scale per leg, so both ends of a leg stay in view. The route is straight lines between stops, and the screen says so, because the sources give the stops, not the roads.
+
+## People: ages, family trees and relations
+
+People and events come from Theographic, whose dates follow one of two chronologies, F. N. Jones or T. Atwood. Every date on screen names the one it follows (only the year a book was written has none), and an age is shown only when the birth and the event follow the same one, since the two disagree. On the lifespans chart and in a chapter's list of people, a person with no death year lives until their last dated event; the "Ephraim, aged 1737" bug described below was an age with no such end.
+
+The family tree is built in the app from stored relations (father, mother, spouse, brother or sister and a few more), with children and spouses in the order the Bible first names them. "Related to..." finds the shortest path between two people through parents, children and spouses, a breadth-first search over that graph. Brothers and sisters are not steps on purpose: through James, a brother of Jesus, the search would make Jesus a son of Joseph, which Matthew 1:16 does not say.
+
+The app also remembers, per person, the tab left open and the verses opened from their page, so a reader working through Abraham's 277 verses picks up where they stopped. That record stays on the phone and is not in backups.
 
 ## Decisions and trade-offs
 
@@ -67,21 +101,6 @@ Table 1 lists the choices a reader is most likely to question:
 | No Room migrations while in testing | The app is unreleased; code for old formats would be dead on release | Testers uninstall and reinstall when the `user.db` schema changes |
 | Kotlin 2.0.0 kept for now | The app builds and passes its checks on it | MapLibre, the rich text editor and biometric are pinned to their last releases for Kotlin 2.0, and billing uses its Java library |
 | Base map cut from one archive | The OpenFreeMap terms forbid fetching tiles one by one | Map tiles stop at zoom 11 around Israel, 8 in the Near East and 6 elsewhere |
-
-## Project structure
-
-One repository holds both sides:
-
-```text
-src/bibledb/   Python: USFM parser, schema, build, verify, places, people and events, dictionary, base map
-tests/         pytest
-data/          sources list, canon, patches, versification (committed); downloads (not committed)
-app/           Android app: ui/ (screens by feature), core/domain, core/data, core/di
-build/         generated databases and base map (not committed)
-docs/          privacy policy; sources and renders of the drawings
-```
-
-The pipeline is 6276 lines of Python in 33 files; the app, without its tests, is 296 Kotlin files under `app/app/src/main`, 35,741 lines.
 
 ## Tests and checks
 
@@ -108,11 +127,3 @@ Rules live in the repository and load by path: the data rules when Claude opens 
 After each change Claude runs the checks above, a review of the diff, and for a visible change, the app on the emulator, driven by a script that taps, types and takes screenshots. The clips in the user guide were recorded the same way.
 
 The best bug finder was a separate tester agent that uses the app the way a reader does and checks each shown value against what a reader knows. Its first find was "Ephraim, aged 1737" on John 11: an age with no upper bound, for a person with no death year. It has recorded 23 bugs so far, 22 of them fixed. Each bug's kind goes into a list of bug classes (8 so far, such as "same name, other thing", where the town of Ephraim was linked to the man), and Claude reads that list before writing new code.
-
-## Changes
-
-- 2026-12-23, 0.3.4: namesakes told apart on era pages; wrong stops taken off the journeys of Abraham, Lot and Philip; misprinted references in dictionary articles fixed.
-- 2026-12-22, 0.3.3: every verse of a quoted Old Testament range shown on its card; a shared ancestor drawn once per row of a family tree; people who made no journey left out of Journeys.
-- 2026-12-21, 0.3.2: verses about a tribe, land or town no longer listed under the person of that name; chapter ages kept within a person's life.
-- 2026-12-15, 0.3.0 and 0.3.1: first closed test release; four home screen widgets.
-- 2026-12-12, 0.2.0: optional tips through Google Play.
