@@ -269,7 +269,7 @@
   private: true
   desc: >-
     Private notes app for Android, iOS and the web (Kotlin Multiplatform, Compose Multiplatform), with
-    notes, folders and tags kept in Firebase; split from the notes part of Bible Fieldbook.
+    notes, folders and tags kept in Firebase.
 
 # Desktop apps
 - id: wattpad-reader
