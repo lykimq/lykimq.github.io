@@ -81,7 +81,7 @@ The map is MapLibre, the open map library, drawing the bundled base map. The sty
 
 ## People: ages, family trees and relations
 
-People and events come from Theographic, whose dates follow one of two chronologies, F. N. Jones or T. Atwood. Every date on screen names the one it follows (only the year a book was written has none), and an age is shown only when the birth and the event follow the same one, since the two disagree. On the lifespans chart and in a chapter's list of people, a person with no death year lives until their last dated event; the "Ephraim, aged 1737" bug described below was an age with no such end.
+People and events come from Theographic, whose dates follow one of two chronologies, F. N. Jones or T. Atwood. Every date on screen names the one it follows (only the year a book was written has none), and an age is shown only when the birth and the event follow the same one, since the two disagree. On the lifespans chart and in a chapter's list of people, a person with no death year lives until their last dated event; before that rule, John 11 showed "Ephraim, aged 1737", an age with no end for a man with no death year.
 
 The family tree is built in the app from stored relations (father, mother, spouse, brother or sister and a few more), with children and spouses in the order the Bible first names them. "Related to..." finds the shortest path between two people through parents, children and spouses, a breadth-first search over that graph. Brothers and sisters are not steps on purpose: through James, a brother of Jesus, the search would make Jesus a son of Joseph, which Matthew 1:16 does not say.
 
@@ -113,17 +113,3 @@ make verify-run                                              # app/: install on 
 ```
 
 There are also 96 instrumented tests in 11 files that run on a device, for the databases, backups and navigation among others. The data build checks itself too: it stops when a patch does not match exactly once, or when a KJV verse has no place in the translation and is not on the list of known gaps.
-
-Tests catch what I thought to test. Wrong values that look fine on screen took another kind of check, described next.
-
-## Working with Claude
-
-I built the app with [Claude Code](https://code.claude.com/): it planned, wrote and checked the code with me. How I make it check its own work is a [post of its own](/blog/claude-config/); here is how that played out on this project.
-
-Each larger feature (the redesign, the prayer tracker, the pictures and seasons) started as a plan file with a checklist; as each step was done, its line was ticked, mostly with its commit.
-
-Rules live in the repository and load by path: the data rules when Claude opens a file under `src/`, `data/` or `tests/`, the app rules for `app/`, and the decided look of the screens for the UI folders. A choice I made once, such as how dates name their chronology, is written there and not argued again.
-
-After each change Claude runs the checks above, a review of the diff, and for a visible change, the app on the emulator, driven by a script that taps, types and takes screenshots. The clips in the user guide were recorded the same way.
-
-The best bug finder was a separate tester agent that uses the app the way a reader does and checks each shown value against what a reader knows. Its first find was "Ephraim, aged 1737" on John 11: an age with no upper bound, for a person with no death year. It has recorded 23 bugs so far, 22 of them fixed. Each bug's kind goes into a list of bug classes (8 so far, such as "same name, other thing", where the town of Ephraim was linked to the man), and Claude reads that list before writing new code.
