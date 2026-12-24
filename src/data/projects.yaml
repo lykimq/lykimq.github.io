@@ -90,16 +90,14 @@
   languages: [Python, TypeScript]
   year: 2026
   since: 2026-09
-  repo: https://github.com/lykimq/HerdSim
+  private: true
   featured: true
   role: Researcher and developer
   desc: Research platform for multi-agent sheep herding, built for fair, repeatable comparison of herding methods. Two lines of work share one simulation engine.
   directions:
     - name: Platform
-      repo: https://github.com/lykimq/HerdSim
       desc: Web app to run a herding method live, compare two setups side by side with matched settings and seeds, and measure them with shared metrics.
     - name: Scaling study
-      repo: https://github.com/lykimq/HerdSim/tree/scaling-cli-v1
       desc: >-
         Command-line study of how many dogs a flock of N sheep needs: the smallest team that succeeds
         in at least 90% of trials at 99% confidence, for flocks of 25 to 566 sheep, four start layouts, three deadlines
