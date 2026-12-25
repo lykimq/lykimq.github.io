@@ -20,7 +20,7 @@
   repo: https://github.com/VITAMIN-organisation/vitamin-model-checker
   pypi: vitamin-model-checker
   featured: true
-  role: Main developer and admin
+  role: Developer and admin
   desc: Python library for model checking multi-agent systems against CTL, ATL, LTL and related logics. Given a model of agents that act together and a formula, it says whether the formula holds in the initial state and, for most logics, in which states it holds.
   directions:
     - name: Logics and models
@@ -45,7 +45,7 @@
   since: 2025-10
   site: https://vitamin.r2.enst.fr/
   featured: true
-  role: Main developer and admin
+  role: Developer and admin
   desc: Web application to define multi-agent models, write temporal-logic formulas and run the VITAMIN model checker (React UI, FastAPI backend), with a public HTTP API to run checks without the browser.
   directions:
     - name: Model checking
@@ -70,7 +70,7 @@
   year: 2026
   since: 2026-04
   private: true
-  role: Main developer and admin
+  role: Developer and admin
   desc: Tool that validates a new logic module (parser, checker, examples, tests) and wires it into the VITAMIN model checker.
 
 - id: vitamin-benchmark
@@ -81,7 +81,7 @@
   year: 2026
   since: 2025-12
   private: true
-  role: Main developer and admin
+  role: Developer and admin
   desc: Runs fixed model-checking cases and times each call, to see whether a new checker version changed the runtime.
 
 - id: herdsim

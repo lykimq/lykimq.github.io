@@ -7,7 +7,7 @@ export const site = {
     'Research engineer in formal methods at Télécom Paris: model checkers, static analysers and proof tools.',
   // Shown on the home page only, one paragraph per item.
   intro: [
-    "I build tools that check programs and models. At Télécom Paris I am the main developer of VITAMIN, a model checker for multi-agent systems, and its web workbench; I also work on a research platform for multi-agent sheep herding, the Rocq Prover's bot, Software Heritage graph tools and a LoRaWAN garden sensor.",
+    "I build tools that check programs and models. At Télécom Paris I am a developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench; I also work on a research platform for multi-agent sheep herding, the Rocq Prover's bot, Software Heritage graph tools and a LoRaWAN garden sensor.",
     "Before that: six years on the Tezos blockchain, as a core developer in the protocol teams of what became Nomadic Labs, from before the 2018 launch, and then of Marigold; static analysis of Kappa models at ENS; and a PhD on verified termination certificates in Rocq Prover. Python, OCaml, Rust and TypeScript day to day.",
     'On my own time I build offline mobile apps (a Bible reader in testing on Google Play and a study app for French naturalisation), OCaml 5 libraries for parallel pipelines and effect-based I/O, small games and tools in OCaml and Rust, and the Claude Code setup I use for review and verification.',
   ],

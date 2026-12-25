@@ -11,7 +11,7 @@
   workMode: Hybrid
   summary: ACES team (Autonomous and Critical Embedded Systems), LTCI lab, Institut Polytechnique de Paris. I support research on embedded and safety-critical systems and turn it into tools people can use.
   highlights:
-    - Main developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench.
+    - Developer and admin of VITAMIN, a model checker for multi-agent systems, and its web workbench.
     - Researcher and developer on HerdSim, a research platform for multi-agent sheep herding.
     - Developer on Software Heritage graph tools and a LoRaWAN garden sensor.
     - Maintainer and developer of the bot that syncs Rocq Prover pull requests with GitLab CI.
