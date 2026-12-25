@@ -2,7 +2,7 @@
 title: "Bible Fieldbook: how to use it"
 description: A short guide to the Bible Fieldbook Android app, one feature at a time, with a clip or screenshot for each.
 label: User guide
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 Bible Fieldbook is an Android app for reading and studying the Bible offline. It holds the World English Bible, a Bible dictionary, people, places, journeys and a timeline, all inside the app, so it works with no network and no account. Your notes and highlights are kept on your phone, and copied only into backups you make or Android's own backup. The app is in closed testing on Google Play, so only invited testers can install it for now. How I built it is on the [project page](/projects/bible-daily/).
@@ -108,15 +108,47 @@ The Notes tab shows how many days in a row you have written, a search field, Tem
 
 <figure class="phone"><img src="/media/bible-fieldbook/notes-home.webp" alt="The Notes tab with a streak, templates and the last chapter read" loading="lazy" /><figcaption>The Notes tab.</figcaption></figure>
 
+### Put a verse in your note by typing its reference
+
+You do not have to leave the note to copy a verse:
+
+1. In the text of the note, type a reference such as John 3:16. A card with the verse opens above the keyboard.
+2. Tap Insert. The verse goes into the note, under the line you typed.
+
+Open on the same card shows the verse in the reader instead, and the cross closes the card. You can also type a range, such as Phil 1:9-11, and the card works inside the boxes of a template (a ready-made page you fill in).
+
+<figure class="phone"><video controls muted playsinline preload="none" poster="/media/bible-fieldbook/verse-insert.webp" src="/media/bible-fieldbook/verse-insert.mp4"></video><figcaption>Typing John 3:16 in a note on Romans 5:8, then inserting the verse.</figcaption></figure>
+
 ## Prayers
 
-A prayer is a note with a status: Praying, Waiting, Answered or Surrendered.
+A prayer is a note with a status: Praying, Waiting, Answered or Surrendered. The app keeps the days you prayed for it, from the first day to the answer. The three clips below follow one example: praying for a brother, Minh, who has exams coming. A blue circle in a clip shows where to tap.
 
-1. In the Notes tab, tap Templates and choose a prayer template, such as For a loved one.
-2. The Prayers today card on the Notes tab lists the prayers you are praying for. Tap the circle beside one when you have prayed for it today.
-3. Tap All prayers on the card, then a prayer, to see the days you prayed on a calendar, change its status, or mark it answered.
+### Start a prayer
 
-<figure class="phone"><video controls muted playsinline preload="none" poster="/media/bible-fieldbook/prayers.webp" src="/media/bible-fieldbook/prayers.mp4"></video><figcaption>Marking a prayer as prayed today, then opening it.</figcaption></figure>
+1. In the Notes tab, tap Templates, then For a loved one. The label Starts as Praying at the bottom tells you that this template makes a prayer you can follow day by day; templates without it, such as Gratitude, make an ordinary note.
+2. Tap Use this template.
+3. Give it a title you will recognise in a list, here "My brother Minh".
+4. Fill in the boxes you need and leave the others empty. Here, What I ask says "Peace before his exams".
+5. Go back. The prayer is now on the Prayers today card in the Notes tab.
+
+<figure class="phone"><video controls muted playsinline preload="none" poster="/media/bible-fieldbook/prayer-start.webp" src="/media/bible-fieldbook/prayer-start.mp4"></video><figcaption>15 December: starting a prayer for Minh.</figcaption></figure>
+
+### Pray each day
+
+1. When you have prayed for Minh, tap the tick beside his name on the Prayers today card. The prayer leaves the card until tomorrow. The card shows up to three prayers at a time; All prayers shows the rest.
+2. To look back, tap All prayers, then My brother Minh. The filled days on the calendar are the days you prayed. If you ticked today by mistake, tap Prayed today on this page to undo it.
+
+<figure class="phone"><video controls muted playsinline preload="none" poster="/media/bible-fieldbook/prayer-daily.webp" src="/media/bible-fieldbook/prayer-daily.mp4"></video><figcaption>21 December: ticking today, then seeing the five days prayed.</figcaption></figure>
+
+### Mark it answered
+
+1. On the prayer's page, tap Mark answered, pick the day, and tap Answered.
+2. The app asks if you want to write how God answered. Tap Write to do it in a new note, or Not now to skip it.
+3. Under Journey, the prayer's page shows the day it started and the day it was answered. If you wrote a note, go back to see its link there too.
+
+<figure class="phone"><video controls muted playsinline preload="none" poster="/media/bible-fieldbook/prayer-answered.webp" src="/media/bible-fieldbook/prayer-answered.mp4"></video><figcaption>Marking the prayer answered and writing the story of the answer.</figcaption></figure>
+
+If a prayer is not answered but you want to stop praying for it daily, tap its status (Praying) at the top of the same page and choose Waiting or Surrendered. It leaves the Prayers today card. To find it again, scroll down the Notes tab to Prayers and tap Waiting or Surrendered; answered prayers are there too, under Answered.
 
 ## Widgets
 
