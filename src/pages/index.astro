@@ -122,7 +122,9 @@ const latest = (await getBlogPosts()).slice(0, LATEST_POST_COUNT);
   }
   @media (max-width: 60rem) { .hero { grid-template-columns: 1fr; } }
   h1 {
-    font-size: clamp(3rem, 10vw, 7.5rem);
+    /* One line: 15vw fits the narrowest phones, 9vw and 7.25rem leave room for the rule box. */
+    white-space: nowrap;
+    font-size: clamp(min(3rem, 15vw), 9vw, 7.25rem);
     line-height: 0.95;
     letter-spacing: -0.035em;
     margin: 0.2em 0 0.15em;
