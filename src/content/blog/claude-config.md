@@ -33,7 +33,7 @@ A rule in `CLAUDE.md` is text: Claude reads it and can decide it does not apply 
 
 - `git-safety` checks every shell command and denies push, rebase, amend, `--no-verify`, `git add .` and commands that delete work.
 - A Stop hook sends Claude back once when it tries to end its turn after editing code without finishing the check below.
-- `comment-limit` sends Claude back to shorten a comment over two lines in Python or Kotlin.
+- `comment-limit` sends Claude back to shorten a comment over two lines in Python, Kotlin, Rust, OCaml, TypeScript, JavaScript, Astro, shell or C.
 
 When I give the same instruction twice, it becomes one line in `CLAUDE.md`; when a rule turns out to have no exceptions, it becomes a hook.
 
