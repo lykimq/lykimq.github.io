@@ -4,6 +4,7 @@
   event: SASB 2017
   place: New York, USA
   date: 2017-08-29
+  slides: https://www.cs.cmu.edu/~sasb2017/slides/ly.pdf
 
 - id: cmsb2017
   title: "KaDE: a Tool to Compile Kappa Rules into (Reduced) ODE Models"

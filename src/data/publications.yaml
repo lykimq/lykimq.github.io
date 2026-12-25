@@ -8,8 +8,6 @@
   links:
     - label: PDF
       url: https://www.cs.cmu.edu/~sasb2017/files/sasb2017_abstract_ly.pdf
-    - label: Slides
-      url: https://www.cs.cmu.edu/~sasb2017/slides/ly.pdf
 
 - id: cmsb2017-kade
   title: "KaDE: a Tool to Compile Kappa Rules into (Reduced) ODE Models"
