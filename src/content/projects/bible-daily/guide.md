@@ -125,7 +125,7 @@ A prayer is a note with a status: Praying, Waiting, Answered or Surrendered. The
 
 ### Start a prayer
 
-1. In the Notes tab, tap Templates, then For a loved one. The label Starts as Praying at the bottom tells you that this template makes a prayer you can follow day by day; templates without it, such as Gratitude, make an ordinary note.
+1. In the Notes tab, tap Templates, then For a loved one. The label Starts as Praying at the bottom tells you that this template makes a prayer you can follow day by day. Surrender to God starts as Surrendered instead, so it is not on the Prayers today card; templates with no such label, such as Gratitude, make an ordinary note.
 2. Tap Use this template.
 3. Give it a title you will recognise in a list, here "My brother Minh".
 4. Fill in the boxes you need and leave the others empty. Here, What I ask says "Peace before his exams".
